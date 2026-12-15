@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PVLSE DAW — Peerk</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;background:#101010;color:#f1f0eb;font:15px Arial,sans-serif;max-width:1480px;padding:0 5vw}header,footer,.line,summary,.file{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header,footer,small,.line,summary{font: bold 13px monospace;letter-spacing:.04em;text-transform:uppercase}header,footer{padding:24px 0}a{color:inherit;text-underline-offset:4px}header b:before{content:'';display:inline-block;background:#ff4026;width:11px;height:11px;margin-right:10px}
+section{position:relative;background:#ff4026;color:#101010;padding:2vw;overflow:hidden}h1{font:bold min(21vw,310px)/.95 Arial;letter-spacing:-.088em;margin:2vw 0 2vw -.055em;transform:scaleX(1.26);transform-origin:left}svg{width:100%;height:clamp(70px,10vw,155px);display:block;margin-bottom:16px}
+main{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 40px}article{padding:24px;background:#232323;display:flex;flex-direction:column;min-width:0}h2{font-size:clamp(26px,3vw,48px);letter-spacing:-.055em;margin:20px 0 5px}p{line-height:1.55;color:#ccc;margin:8px 0 24px;white-space:pre-line;overflow-wrap:anywhere}article a{background:#eee;color:#101010;font-weight:bold;padding:18px;text-decoration:none;margin-top:auto;display:flex;justify-content:space-between}article:last-child a{background:#ff4026}article a:hover{background:white}details,footer{border-top:1px solid #555}summary{cursor:pointer;padding:20px 0}summary:after{content:'+'}details[open] summary:after{content:'−'}.file{margin:18px 0;overflow-wrap:anywhere}code{color:#aaa;overflow-wrap:anywhere;display:block;margin-bottom:20px}footer{margin-top:32px}#status{font:13px monospace;margin:14px 0}#status:empty{display:none}
+@media(max-width:720px){main{grid-template-columns:1fr}section{padding:4vw}h1{font-size:20vw;margin:7vw 0}header,footer,small,.line,summary{font-size:11px}article{padding:18px}}
+</style>
+<header><b>Peerk / PVLSE DAW</b><a href="#archivo">Versiones ↓</a></header>
+<section><div class="line"><span>Digital Audio Workstation</span><span>Windows / x64</span></div><h1>PVLSE</h1>
+<svg viewBox="0 0 1200 130" preserveAspectRatio="none" aria-hidden="true" id="wave"></svg>
+<div class="line"><span>↓ Descargas</span><span id="ver"></span></div></section>
+<div id="status" role="status"></div><main></main>
+<h2 id="archivo">Historial de versiones</h2><p>Abre cada versión para consultar los cambios y verificar la descarga.</p><div id="list"></div>
+<footer><span>PVLSE / Peerk</span><a id="github">GitHub Releases ↗</a></footer>
+<script>
+const repo='peerkmusic-create/PVLSE',url='https://github.com/'+repo+'/releases',q=s=>document.querySelector(s);
+q('#github').href=url;
+for(let i=0;i<300;i++){
+ let t=i%75,h=3+117*Math.exp(-t/22)*(.36+.64*Math.abs(Math.cos(t*.25)))+28*Math.exp(-Math.abs(t-38)/6)*Math.abs(Math.sin(i*12));
+ q('#wave').insertAdjacentHTML('beforeend','<rect x="'+i*4+'" y="'+(130-h)/2+'" width="3" height="'+h+'"/>')
+}
+const base=[['1.0.1','_Actualizacion',11291826,'a1224b0c803b248d96a2e2b007e211c71b98d45d3693ff510dbb5e206c5064aa','Actualización de F Loops para PVLSE 1.0.'],['1.0','',959459573,'c76db291b8debec5be6de84a5140e8356c767039448fe6a3720278ab3155d274','Instalación completa de PVLSE 1.0.']].map(([v,s,size,digest,body])=>{let name='PVLSE_'+v+s+'.exe';return {tag_name:'v'+v,body,assets:[{name,size,digest:'sha256:'+digest,browser_download_url:url+'/download/v'+v+'/'+name}]}})
+function add(parent,type,label,link){let el=document.createElement(type);el.textContent=label;if(link)el.href=link;parent.append(el);return el}
+function render(data){
+ const rows=data.filter(r=>!r.draft&&!r.prerelease).flatMap(r=>r.assets.filter(a=>/\.exe$/i.test(a.name)&&a.browser_download_url.startsWith(url+'/download/')).map(a=>({...a,v:r.tag_name,notes:r.body,patch:/actualizaci[oó]n|update|patch/i.test(a.name),mb:(a.size/1048576).toLocaleString('es-ES',{maximumFractionDigits:1})+' MiB'})));
+ if(!rows.length)throw Error();
+ q('main').replaceChildren();q('#list').replaceChildren();q('#ver').textContent=rows[0].v;
+ for(let patch of [false,true]){
+ let a=rows.find(x=>x.patch===patch);if(!a)continue;
+ let card=add(q('main'),'article','');add(card,'small',a.v+' / '+a.mb);add(card,'h2',patch?'Actualización':'Instalador completo');add(card,'p',patch?'Para equipos que ya tienen PVLSE instalado. Consulta los requisitos en el historial.':'Empieza por aquí si es tu primera instalación. Después, aplica las actualizaciones compatibles.');add(add(card,'a','Descargar '+a.v,a.browser_download_url),'span','↓')
+ }
+ for(let v of new Set(rows.map(a=>a.v))){
+ let d=add(q('#list'),'details','');add(d,'summary','PVLSE / '+v);let group=rows.filter(a=>a.v===v);if(group[0].notes)add(d,'p',group[0].notes);
+ for(let a of group){let f=add(d,'div','');f.className='file';add(f,'a',a.name,a.browser_download_url);add(f,'span',a.mb);if(a.digest)add(d,'code',a.digest)}
+ }}
+if(location.protocol==='file:'){render(base);q('#status').textContent='Vista previa local · Descargas disponibles tras publicar en GitHub.'}
+else fetch('https://api.github.com/repos/'+repo+'/releases?per_page=100',{signal:AbortSignal.timeout(9000)}).then(r=>r.json()).then(render).catch(()=>{render(base);q('#status').textContent='No se ha podido comprobar la última versión. ';add(q('#status'),'a','Consultar GitHub Releases',url)})
+</script></html>
