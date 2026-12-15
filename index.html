@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PVLSE DAW — Peerk · Descargas para Windows</title>
+<title>PVLSE DAW — Peerk · Windows x64</title>
 <meta name="description" content="Descarga PVLSE DAW de Peerk para Windows x64. Instalador completo, actualizaciones, capturas e historial de versiones.">
 <meta name="theme-color" content="#0b0b0c"><meta property="og:image" content="https://peerkmusic-create.github.io/PVLSE/f-loops.png">
 <link rel="icon" href="PVLSE_logo_transparente.png">
@@ -19,9 +19,9 @@ h1{margin:0;position:relative;overflow:hidden;aspect-ratio:1064/390}h1 img{posit
 .cap{color:var(--soft)}.cap b{color:#fff}.hero .cap{flex-wrap:wrap;gap:5px}
 .tally{border-top:var(--line);padding-top:18px;display:flex;align-items:center;gap:22px;position:relative}
 #total{font:700 clamp(46px,6.6vw,104px)/.9 Arial;letter-spacing:-.08em;font-variant-numeric:tabular-nums}
-.tally button{display:flex;align-items:center;gap:8px}.info{display:inline-grid;place-items:center;border:1px solid #969696;width:18px;height:18px;border-radius:50%;font:italic 13px Georgia;text-transform:none}
-#explain{position:absolute;bottom:calc(100% - 6px);left:0;z-index:5;background:#f2f1e9;color:#111;max-width:380px;padding:18px;font-size:14px;box-shadow:0 12px 40px #0008}
-#sync{display:block;color:var(--soft);font-size:12px;margin-top:5px}
+
+
+
 .right{background:linear-gradient(90deg,#28282866 1px,transparent 1px),linear-gradient(#28282866 1px,transparent 1px);background-size:8.33333% 12.5%;position:relative;border-left:var(--line);overflow:hidden;min-height:320px}
 .right canvas{width:100%;height:100%;position:absolute;inset:0}.cross{position:absolute;top:10px;left:12px;font:18px monospace;color:#aaa}.end{left:auto;top:auto;bottom:10px;right:12px}
 .right .micro{position:absolute;top:16px;right:18px;color:#c6c5c1}.play{position:absolute;bottom:12px;left:14px;gap:10px;background:#0b0b0c;border:1px solid #565656;padding:10px 15px;min-height:44px}.play:hover,.play[aria-pressed=true]{background:#eee;color:#101010}.play i{color:var(--r);font:16px Arial}.play span:last-child{padding-left:12px;border-left:1px solid #595959}
@@ -42,21 +42,50 @@ footer{padding:28px 0 48px;flex-wrap:wrap}.bars{height:22px;width:110px;backgrou
 @media(max-width:710px){header{height:60px}nav{gap:14px;font-size:10px}.id{font-size:14px}.mark{width:27px}.hero,#descargas{grid-template-columns:1fr}.left{padding:24px 0 20px;gap:22px}.right{border:var(--line);min-height:0;aspect-ratio:1.85}.tally{justify-content:space-between}.tally button{margin-left:auto}#total{font-size:58px}.play{bottom:8px;left:8px;padding:7px 12px}.right .micro{font-size:10px;top:10px;right:10px}.cross{top:4px}.end{top:auto;bottom:4px}.bars{display:none}.row{gap:18px}article h2{margin-top:20px}.tabs button{padding:12px 16px}.cap{font-size:11px}footer{font-size:10px}#descargas{padding:12px 0}article p{font-size:15px;margin-bottom:20px}}
 @media(max-width:420px){nav a:nth-child(2){display:none}.cap{font-size:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style><link rel="stylesheet" href="system.css"><style>
+html{scroll-padding-top:95px}.hero h1{line-height:1}.hero .right{border-bottom:0}
+.actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:var(--line)}
+.actions a{padding:18px 16px;display:flex;align-items:center;justify-content:space-between;font-size:clamp(16px,1.8vw,26px);font-weight:bold;letter-spacing:-.04em;border-right:var(--line);transition:background .18s}
+.actions a:first-child{padding-left:0}.actions a:last-child{border:0}.actions a span{color:var(--r);font-size:22px}.actions a:hover{background:#242424;color:#fff}
+#interfaz{border-top:var(--line)}.exhibit{display:grid;grid-template-columns:minmax(0,2fr) minmax(270px,1fr);gap:clamp(20px,4vw,70px);align-items:center}
+.stage{display:grid;place-items:center;position:relative;overflow:hidden;perspective:1200px;background:radial-gradient(ellipse at 42% 60%,#35363a,#141415 64%,#101010);aspect-ratio:1.55;border:var(--line);touch-action:pan-y}
+.stage:before{content:'';position:absolute;inset:-50%;background:linear-gradient(90deg,#ffffff22 1px,transparent 1px),linear-gradient(#ffffff22 1px,transparent 1px);background-size:50px 50px;transform:rotateX(67deg) translateZ(-92px);mask-image:linear-gradient(transparent 35%,#000)}
+.stack{position:relative;transform-style:preserve-3d;transform:rotateX(var(--x,9deg)) rotateY(var(--y,-19deg));transition:transform .45s cubic-bezier(.15,.55,.16,1);width:81%;aspect-ratio:1.77;cursor:zoom-in}
+.stack img,.stack:before,.stack:after{width:100%;height:100%;position:absolute;inset:0;box-shadow:0 12px 30px #0006;object-fit:contain;background:#161617;border:1px solid #ffffff50}
+.stack:before,.stack:after{content:'';transform:translate3d(-4%,-6%,-45px);background:#292a2b;border-color:#aaa}.stack:after{transform:translate3d(-8%,-12%,-90px);background:#ad1008;border-color:#f43}.stack img{transform:translateZ(1px)}.stage button#zoom{position:absolute;bottom:0;right:0;background:#eee;color:#111;padding:10px 16px;font-size:19px}
+#caption{font-size:clamp(32px,3.8vw,64px);margin:14px 0;letter-spacing:-.06em;line-height:1.02}#summary{font-size:clamp(16px,1.25vw,19px);margin-bottom:20px}.tabs{gap:4px;flex-wrap:wrap;border:none;justify-content:flex-start}.tabs button{border:var(--line);font-size:12px;padding:12px}
+#legend{margin-top:0;font:600 12px var(--mono);color:var(--r)}.route{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0 0}.route a{padding:10px 14px;background:#1a1a1c;border:var(--line);font-size:14px}.route a:hover{border-color:var(--r)}
+.portals{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:40px 0}
+.portal{display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative;background:#18181a;padding:clamp(18px,2.4vw,42px);isolation:isolate;border:var(--line);min-height:290px}.portal:hover{color:white;border-color:#aaa}.portal .tag{color:#ff7768}.portal h2{margin-bottom:20px;font-size:clamp(30px,3.2vw,52px)}.portal .sub{max-width:57%;margin:0}.portal .micro{margin-top:32px}.model{position:absolute;right:1%;width:40%;height:75%;top:10%;perspective:800px;z-index:-1}
+.model i{display:block;position:absolute;left:15%;width:75%;height:60%;top:19%;border:1px solid #ccc9;background:repeating-linear-gradient(0deg,#222 0 7px,#474747 7px 8px);transform:rotateX(54deg) rotateZ(-34deg) translateZ(calc(var(--i)*16px));transition:transform .55s}
+.model i:last-child{background:repeating-linear-gradient(90deg,#d82819 0 9px,#ff4533 9px 11px);border-color:#ff8a75}.portal:hover .model i{transform:rotateX(40deg) rotateZ(-16deg) translateZ(calc(var(--i)*24px))}
+.portal:last-child .model i{transform:rotateY(-42deg) rotateZ(11deg) translateZ(calc(var(--i)*12px));background:repeating-linear-gradient(0deg,#e1e1dc 0 6px,#999 6px 7px);border:4px solid #dcdad4}.portal:last-child .model i:last-child{background:linear-gradient(#e62f1d 0 25%,#151516 25% 80%,#e62f1d 80%);border-color:#e62f1d}
+.portal:last-child:hover .model i{transform:rotateY(-32deg) rotateZ(-7deg) translateZ(calc(var(--i)*20px))}
+dialog{width:auto;max-width:98vw;padding:0;max-height:98dvh}dialog img{max-height:85dvh}dialog button{padding:12px 20px}
+@media(max-width:850px){.exhibit{grid-template-columns:1fr}.stage{aspect-ratio:1.7}.portal{min-height:240px}.portal h2{max-width:70%}.tabs button{padding:10px}.actions a{padding:13px 10px}}
+@media(max-width:620px){.portals{grid-template-columns:1fr}.actions a{font-size:14px;gap:4px;padding:12px 6px}.actions a span{font-size:16px}.actions a:last-child{padding-right:0}.portal{min-height:200px}.stack:after{transform:translate3d(-5%,-8%,-50px)}.stack:before{transform:translate3d(-2.5%,-4%,-25px)}.tabs button{font-size:11px;padding:9px}.hero .right{border-bottom:var(--line)}html{scroll-padding-top:108px}}
+@media(prefers-reduced-motion:reduce){.stack{transform:none}.stack:before,.stack:after{display:none}.portal:hover .model{visibility:visible}}
 </style></head>
 <body id="top">
-<header><div class="id"><span class="mark"></span>PEERK</div><nav><a href="#descargas">Descargas</a><a href="#interfaz">Interfaz</a><a href="#archivo">Versiones</a></nav></header>
+<header><a class="id" href="./" aria-label="PVLSE inicio"><span class="mark"></span>PEERK</a><nav><a href="#interfaz">DAW</a><a href="vst.html">VST3</a><a href="#descargas">Descargas</a><a class="optional" href="#archivo">Versiones</a><a class="manual" href="manual.html">Manual ↗</a></nav></header>
 <main><section class="hero">
 <div class="left"><div class="cap"><b>Digital Audio Workstation</b><span>Windows / x64</span></div>
 <h1><img src="PVLSE_logo_transparente.png" alt="PVLSE DAW" width="1254" height="1254" fetchpriority="high"></h1>
-<div class="tally"><strong id="total" aria-live="polite">1.989</strong><div><button id="info" class="micro" aria-controls="explain" aria-expanded="false">Descargas <span class="info">i</span></button><span id="sync">Base inicial</span></div>
-<div id="explain" hidden>Base inicial fijada en 1.989. Se suma cada nueva descarga de instaladores y actualizaciones de Windows registrada por GitHub. <b id="delta"></b></div></div></div>
+<div class="tally"><strong id="total" aria-live="polite">1.989</strong><span class="micro">Descargas</span></div></div>
 <div class="right"><canvas aria-hidden="true"></canvas><span class="cross">+</span><span class="cross end">+</span><span class="micro">PVLSE / 140 BPM</span>
 <button class="play" aria-pressed="false"><i aria-hidden="true">▶</i><span>Escuchar demo</span><span id="time">00:00</span></button><audio src="pvlse-140.mp3" preload="none"></audio></div>
 </section>
-<section id="descargas" aria-label="Descargas"></section><div role="status" id="status"></div>
+<div class="actions"><a href="#interfaz">Explorar DAW <span>↓</span></a><a href="vst.html">VST3 <span>↗</span></a><a href="manual.html">Manual <span>↗</span></a></div><section id="descargas" aria-label="Descargas"></section><div role="status" id="status"></div>
 <noscript><a href="https://github.com/peerkmusic-create/PVLSE/releases">Descargar desde GitHub ↗</a></noscript>
-<section class="block" id="interfaz"><div class="row"><h2>Interfaz</h2><div class="tabs"><button aria-pressed="true" data-view="f-loops">F Loops</button><button aria-pressed="false" data-view="live">Live</button></div></div>
-<button class="shot" aria-label="Ampliar captura"><img src="f-loops.png" alt="Secuenciador, arreglo y mezclador de F Loops" loading="lazy"><span>⤢</span></button><div class="micro" id="legend">F Loops / v0.5.44</div></section>
+<section class="block" id="interfaz">
+<div class="row"><h2>El DAW</h2><div class="tabs" aria-label="Vistas del DAW"></div></div>
+<div class="exhibit"><div class="stage"><button class="stack" aria-label="Ampliar captura"><img src="arrangement.png" alt="Arrangement" loading="lazy"></button><button id="zoom" aria-label="Pantalla completa">⤢</button></div>
+<div><div id="legend"></div><h3 id="caption"></h3><p id="summary"></p><div class="tool"><button id="back" aria-label="Vista anterior">←</button><a class="hot" id="how">Cómo se usa ↗</a><button id="forward" aria-label="Vista siguiente">→</button></div></div></div>
+<div class="route"><a href="manual.html#p4">Audio y MIDI</a><a href="manual.html#p9">Warp</a><a href="manual.html#p12">Grabación</a><a href="manual.html#p13">Sampler y stems</a><a href="manual.html#p15">Racks</a><a href="manual.html#p16">Mezcla</a><a href="manual.html#p18">Automatización</a><a href="manual.html#p19">Congelar</a><a href="manual.html#p20">Exportar</a><a href="manual.html#p27">Control por voz</a></div></section>
+<div class="portals">
+<a href="vst.html" class="portal"><span class="tag">VST3 / x64</span><h2>Instrumentos<br>y efectos</h2><p class="sub">60 VST3 de fábrica, dispositivos nativos y efectos MIDI.</p><span class="micro">Abrir catálogo ↗</span><div class="model" aria-hidden="true"><i style="--i:-4"></i><i style="--i:-3"></i><i style="--i:-2"></i><i style="--i:-1"></i><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i></div></a>
+<a href="manual.html" class="portal"><span class="tag">PVLSE / ES</span><h2>Manual de<br>usuario</h2><p class="sub">Primeros pasos, atajos, solución de problemas y novedades por versión.</p><span class="micro">Consultar manual ↗</span><div class="model" aria-hidden="true"><i style="--i:-4"></i><i style="--i:-3"></i><i style="--i:-2"></i><i style="--i:-1"></i><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i></div></a></div>
+<div class="route"><a href="manual.html#novedades">Novedades</a><a href="manual.html#ml">F Loops ML</a><a href="manual.html#p36">Atajos</a><a href="manual.html#p22">Solución de problemas</a></div>
 <section class="block" id="archivo"><div class="row"><h2>Historial de versiones</h2><a class="micro" id="github" href="https://github.com/peerkmusic-create/PVLSE/releases">GitHub Releases ↗</a></div><div id="list"></div></section>
 </main><footer><span>PEERK / PVLSE DAW</span><span class="bars"></span><a href="#top">Volver arriba ↑</a></footer>
 <dialog><button class="micro">Cerrar ×</button><img alt=""></dialog>
@@ -74,12 +103,12 @@ function downloads(rows){
  }return start+n
 }
 function files(releases){
- return releases.filter(r=>!r.draft).sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at)).flatMap(r=>r.assets.filter(a=>/\.exe$/i.test(a.name)&&a.browser_download_url.startsWith(url+'/download/')).map(a=>({...a,v:r.tag_name,pre:!!r.prerelease,notes:r.body,patch:/actualizaci[oó]n|update|patch/i.test(a.name),mb:(a.size/1048576).toLocaleString('es-ES',{maximumFractionDigits:1})+' MiB'})))
+ return releases.filter(r=>!r.draft).sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at)).flatMap(r=>r.assets.filter(a=>/\.exe$/i.test(a.name)&&a.browser_download_url.startsWith(url+'/download/')).map(a=>({...a,v:r.tag_name,rid:r.id,pre:!!r.prerelease,notes:r.body,patch:/actualizaci[oó]n|update|patch/i.test(a.name),mb:(a.size/1048576).toLocaleString('es-ES',{maximumFractionDigits:1})+' MiB'})))
 }
 function add(parent,type,label,link){let el=document.createElement(type);el.textContent=label;if(link)el.href=link;parent.append(el);return el}
 let versionKey='';
 function paint(rows){
- const stable=rows.filter(a=>!a.pre),key=JSON.stringify(stable.map(a=>[a.browser_download_url,a.notes,a.digest]));
+ const stable=rows.filter(a=>!a.pre),key=JSON.stringify(stable.map(a=>[a.browser_download_url,a.notes,a.digest,a.rid]));
  if(!stable.length||key===versionKey)return;
  versionKey=key;
  const open=new Set(Array.from(document.querySelectorAll('details[open]'),d=>d.dataset.version));
@@ -92,7 +121,7 @@ function paint(rows){
  const link=add(card,'a','Descargar '+a.v,a.browser_download_url);link.className='dl';add(link,'b','↓').ariaHidden='true'
  }
  for(const v of new Set(stable.map(a=>a.v))){
- let d=add(q('#list'),'details','');d.dataset.version=v;d.open=open.has(v);let s=add(d,'summary','PVLSE / '+v);let group=stable.filter(a=>a.v===v);add(s,'small',group[0].patch?'Actualización':'Instalador');if(group[0].notes)add(d,'p',group[0].notes);
+ let d=add(q('#list'),'details','');d.dataset.version=v;d.open=open.has(v);let s=add(d,'summary','PVLSE / '+v);let group=stable.filter(a=>a.v===v);add(s,'small',group[0].patch?'Actualización':'Instalador');if(group[0].notes)add(d,'p',group[0].notes);add(add(d,'p',''),'a','Manual de esta versión ↗','manual.html#'+(group[0].rid?'release-'+group[0].rid:v==='v1.0'?'relic':'ml'));
  for(const a of group){let f=add(d,'div','');f.className='file';add(f,'a',a.name,a.browser_download_url);add(f,'span',a.mb);if(a.digest)add(d,'code',a.digest)}
  }
 }
@@ -101,7 +130,7 @@ let busy=false,last=0,latest=0,retry=0;
 function display(data){
  const rows=files(data.releases);if(!rows.length)throw Error();
  const n=downloads(rows);if(data.at<last)return;
- last=data.at;latest=n;paint(rows);q('#total').textContent=fmt(n);q('#delta').textContent='Nuevas descargas registradas desde el inicio del contador · '+fmt(n-start)+'.';q('#sync').textContent='Actualizado '+new Date(last).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});q('#status').textContent=''
+ last=data.at;latest=n;paint(rows);q('#total').textContent=fmt(n);q('#status').textContent=''
 }
 function cache(){try{const data=JSON.parse(localStorage.getItem(storeKey));if(data&&data.at>last&&data.at<=Date.now())display(data)}catch{}}
 async function refresh(force=false){
@@ -117,22 +146,42 @@ async function refresh(force=false){
  releases.push(...batch);if(batch.length<100)break
  }
  const data={releases,at:Date.now()};display(data);try{localStorage.setItem(storeKey,JSON.stringify(data))}catch{}
- }catch{q('#sync').textContent=latest?'Último dato guardado':'Solo base inicial';q('#status').textContent='No se ha podido actualizar el contador. ';add(q('#status'),'a','Consultar GitHub Releases ↗',url)}
+ }catch{q('#status').textContent='';add(q('#status'),'a','Consultar versiones en GitHub ↗',url)}
  finally{busy=false}
 }
 paint(files(base));refresh();setInterval(()=>refresh(),30000);
 window.addEventListener('storage',cache);document.addEventListener('visibilitychange',()=>refresh());
 let later;document.addEventListener('click',e=>{
  if(e.target.closest('a[href*="/releases/download/"]')){clearTimeout(later);later=setTimeout(()=>refresh(true),16000)}
- if(!e.target.closest('.tally'))explain(false)
+
 });
-function explain(on){q('#explain').hidden=!on;q('#info').setAttribute('aria-expanded',String(on))}
-q('#info').onclick=()=>explain(q('#explain').hidden);document.addEventListener('keydown',e=>{if(e.key==='Escape')explain(false)});
-const shot=q('.shot img'),dialog=q('dialog');
-document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{
- const live=b.dataset.view==='live';q('.tabs [aria-pressed=true]').setAttribute('aria-pressed','false');b.setAttribute('aria-pressed','true');shot.src=b.dataset.view+'.png';shot.alt=live?'Vista Live y mezclador de PVLSE':'Secuenciador, arreglo y mezclador de F Loops';q('#legend').textContent=live?'Live / v0.5.40':'F Loops / v0.5.44'
-});
-q('.shot').onclick=()=>{q('dialog img').src=shot.src;q('dialog img').alt=shot.alt;dialog.showModal()};dialog.onclick=()=>dialog.close();
+
+
+const shot=q('.stack img'),dialog=q('dialog'),stage=q('.stage'),stack=q('.stack');
+const views=[
+ ['Arrangement','arrangement','0.5.25','arr','Monta el tema en la línea temporal. Selecciona un fragmento, llévalo a otra pista y consolida los clips con Ctrl+J. Mantén Mayús al arrastrar un borde para estirar el audio.'],
+ ['Live','live','0.5.40','directo','Lanza clips y escenas desde el teclado o un controlador MIDI. Activa REC L para convertir los lanzamientos en clips editables de Arrangement.'],
+ ['F Loops','f-loops','0.5.44','fl','Programa la batería en el Channel rack. Escucha un patrón con PAT y monta la canción en la Playlist con SONG. El mezclador comparte las pistas y retornos del proyecto.'],
+ ['Piano roll','notas','0.5.45','notes','Dibuja notas, edita velocidad y probabilidad o ajusta la duración con Legato. Usa Solo guía para cambiar la escala de referencia sin transportar el clip.'],
+ ['Editor F Loops','editor','0.5.42','playlist','Abre un clip MIDI con doble clic. F7 muestra el piano roll, F5 recupera la Playlist y F9 abre el mezclador.'],
+ ['MAP','map','0.5.45','map','Asigna un LFO, Shaper o Envelope Follower a un máximo de ocho destinos. MOD suma movimiento al valor de partida. REMOTE fija el intervalo que recorrerá el control.']
+];
+let view=0;
+function selectView(i){
+ view=(i+views.length)%views.length;const [name,src,v,id,desc]=views[view];
+ [...q('.tabs').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===view));
+ shot.src=src+'.png';shot.alt='PVLSE / '+name;q('#caption').textContent=name;q('#summary').textContent=desc;q('#how').href='manual.html#'+id;q('#legend').textContent='0'+(view+1)+' / 06   ·   Captura v'+v;
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&stack.animate)stack.animate([{transform:'rotateY(-42deg) rotateX(10deg) scale(.8)',opacity:.4},{transform:'rotateY(-19deg) rotateX(9deg)',opacity:1}],{duration:420,easing:'ease-out'})
+}
+views.forEach(([n],i)=>add(q('.tabs'),'button',n).onclick=()=>selectView(i));selectView(0);
+q('#back').onclick=()=>selectView(view-1);q('#forward').onclick=()=>selectView(view+1);
+stack.onclick=q('#zoom').onclick=()=>{if(Date.now()<skipUntil)return;q('dialog img').src=shot.src;q('dialog img').alt=shot.alt;dialog.showModal()};dialog.onclick=()=>dialog.close();
+let touch,skipUntil=0;
+stage.onpointerdown=e=>{if(e.pointerType==='touch')touch=e.clientX};
+stage.onpointerup=e=>{if(touch!=null&&Math.abs(touch-e.clientX)>45){selectView(view+Math.sign(touch-e.clientX));skipUntil=Date.now()+320;}touch=null};
+stage.onpointercancel=()=>touch=null;
+stage.onpointermove=e=>{if(e.pointerType!=='mouse')return;const r=stage.getBoundingClientRect();stack.style.setProperty('--y',(-19+24*(e.clientX-r.left)/r.width)+'deg');stack.style.setProperty('--x',(14-18*(e.clientY-r.top)/r.height)+'deg')};stage.onpointerleave=()=>stack.removeAttribute('style');
+q('#interfaz').onkeydown=e=>{if(e.key==='ArrowRight')selectView(view+1);if(e.key==='ArrowLeft')selectView(view-1)};
 const audio=q('audio'),play=q('.play'),canvas=q('canvas'),ctx=canvas.getContext('2d'),tau=2*Math.PI;
 function draw(t=0){
  if(!ctx)return;
