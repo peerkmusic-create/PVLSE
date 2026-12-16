@@ -260,6 +260,6 @@ const audio=q('audio'),play=q('.play');
 play.onclick=async()=>{if(!audio.paused)return audio.pause();try{await audio.play()}catch{q('.play span').textContent='Audio no disponible'}};
 function player(){const on=!audio.paused;play.setAttribute('aria-pressed',String(on));q('.play i').textContent=on?'Ⅱ':'▶';q('.play span').textContent=on?'Pausar demo':'Escuchar demo';}
 audio.onplay=audio.onpause=player;audio.addEventListener('timeupdate',()=>q('.wave').querySelectorAll('i').forEach((el,i)=>el.classList.toggle('played',i<320*audio.currentTime/audio.duration)));audio.ontimeupdate=()=>q('#time').textContent='00:'+String(Math.floor(audio.currentTime)).padStart(2,'0');
-audio.onended=()=>{player();q('#time').textContent='00:00'};</script><script src="pv-geometry.js?v=1"></script></body></html>
+audio.onended=()=>{player();q('#time').textContent='00:00'};</script><script src="pv-geometry.js?v=2"></script></body></html>
 
 
