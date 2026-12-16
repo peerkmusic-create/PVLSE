@@ -42,7 +42,7 @@ footer{padding:28px 0 48px;flex-wrap:wrap}.bars{height:22px;width:110px;backgrou
 @media(max-width:710px){header{height:60px}nav{gap:14px;font-size:10px}.id{font-size:14px}.mark{width:27px}.hero,#descargas{grid-template-columns:1fr}.left{padding:24px 0 20px;gap:22px}.right{border:var(--line);min-height:0;aspect-ratio:1.85}.tally{justify-content:space-between}.tally button{margin-left:auto}#total{font-size:58px}.play{bottom:8px;left:8px;padding:7px 12px}.right .micro{font-size:10px;top:10px;right:10px}.cross{top:4px}.end{top:auto;bottom:4px}.bars{display:none}.row{gap:18px}article h2{margin-top:20px}.tabs button{padding:12px 16px}.cap{font-size:11px}footer{font-size:10px}#descargas{padding:12px 0}article p{font-size:15px;margin-bottom:20px}}
 @media(max-width:420px){nav a:nth-child(2){display:none}.cap{font-size:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style><link rel="stylesheet" href="system.css"><style>
+.updates{margin-top:auto;border:none}.updates summary{background:#efeee8;color:#101010;padding:15px 19px;font-size:14px}.updates summary:hover,.updates .dl:hover{background:#050505;color:#fff}.updates .dl{border-top:1px solid #444;color:white;background:#29292b}.updates .dl span{margin-left:auto;color:#ccc}.updates .dl b{color:var(--r)}</style><link rel="stylesheet" href="system.css"><style>
 html{scroll-padding-top:95px}.hero h1{line-height:1}.hero .right{border-bottom:0}
 .actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:var(--line)}
 .actions a{padding:18px 16px;display:flex;align-items:center;justify-content:space-between;font-size:clamp(16px,1.8vw,26px);font-weight:bold;letter-spacing:-.04em;border-right:var(--line);transition:background .18s}
@@ -108,20 +108,35 @@ function files(releases){
 function add(parent,type,label,link){let el=document.createElement(type);el.textContent=label;if(link)el.href=link;parent.append(el);return el}
 let versionKey='';
 function paint(rows){
+ if(!rows.some(a=>a.v==='v1.0.2'&&a.patch))rows=[{v:'v1.0.2',name:'PVLSE_1.0.2_Update.exe',patch:true,mb:'2,5 MiB',browser_download_url:'./PVLSE_1.0.2_Update.exe',digest:'sha256:d97a5f3278daf85dfcf278c02ba834ab17c23135f2d30f6da345cb7aad0306c2'},...rows];
  const stable=rows.filter(a=>!a.pre),key=JSON.stringify(stable.map(a=>[a.browser_download_url,a.notes,a.digest,a.rid]));
  if(!stable.length||key===versionKey)return;
  versionKey=key;
  const open=new Set(Array.from(document.querySelectorAll('details[open]'),d=>d.dataset.version));
  q('#descargas').replaceChildren();q('#list').replaceChildren();
  for(const patch of [false,true]){
+ if(patch){
+ const patches=stable.filter(x=>x.patch).sort((a,b)=>b.v.localeCompare(a.v,'en',{numeric:true}));
+ if(!patches.length)continue;
+ const card=add(q('#descargas'),'article','');
+ add(card,'small','PVLSE 1.0');
+ add(card,'h2','UPDATE');
+ const menu=add(card,'details','');menu.className='updates';menu.dataset.version='updates';menu.open=open.has('updates');
+ add(menu,'summary',patches[0].v);
+ for(const item of patches){
+ const link=add(menu,'a','UPDATE '+item.v,item.browser_download_url);link.className='dl';
+ add(link,'span',item.mb);add(link,'b','↓').ariaHidden='true'
+ }
+ continue
+ }
  let a=stable.find(x=>x.patch===patch);if(!a)continue;
  let card=add(q('#descargas'),'article',''),s=add(card,'small',a.v);add(s,'span',a.mb);
- add(card,'h2',patch?'Actualización':'Instalador completo');
- add(card,'p',patch?(a.v==='v1.0.1'?'Para PVLSE 1.0. Cierra el DAW antes de actualizar F Loops.':'Consulta la versión necesaria en el historial antes de instalar el parche.'):'Para instalar PVLSE por primera vez en Windows de 64 bits.');
+ add(card,'h2','Instalador completo');
+ add(card,'p','Para instalar PVLSE por primera vez en Windows de 64 bits.');
  const link=add(card,'a','Descargar '+a.v,a.browser_download_url);link.className='dl';add(link,'b','↓').ariaHidden='true'
  }
  for(const v of new Set(stable.map(a=>a.v))){
- let d=add(q('#list'),'details','');d.dataset.version=v;d.open=open.has(v);let s=add(d,'summary','PVLSE / '+v);let group=stable.filter(a=>a.v===v);add(s,'small',group[0].patch?'Actualización':'Instalador');if(group[0].notes)add(d,'p',group[0].notes);add(add(d,'p',''),'a','Manual de esta versión ↗','manual.html#'+(group[0].rid?'release-'+group[0].rid:v==='v1.0'?'inicio':'ml'));
+ let d=add(q('#list'),'details','');d.dataset.version=v;d.open=open.has(v);let s=add(d,'summary','PVLSE / '+v);let group=stable.filter(a=>a.v===v);add(s,'small',group[0].patch?'UPDATE':'Instalador');if(!group[0].patch&&group[0].notes)add(d,'p',group[0].notes);if(!group[0].patch)add(add(d,'p',''),'a','Manual de esta versión ↗','manual.html#'+(group[0].rid?'release-'+group[0].rid:v==='v1.0'?'inicio':'ml'));
  for(const a of group){let f=add(d,'div','');f.className='file';add(f,'a',a.name,a.browser_download_url);add(f,'span',a.mb);if(a.digest)add(d,'code',a.digest)}
  }
 }
@@ -210,3 +225,4 @@ function player(){const on=!audio.paused;play.setAttribute('aria-pressed',String
 audio.onplay=audio.onpause=player;audio.ontimeupdate=()=>q('#time').textContent='00:0'+Math.floor(audio.currentTime);
 audio.onended=()=>{player();draw();q('#time').textContent='00:00'};window.addEventListener('resize',()=>draw());draw();
 </script></body></html>
+
