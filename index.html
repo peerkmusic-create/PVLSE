@@ -144,7 +144,7 @@ function add(parent,type,label,link){let el=document.createElement(type);el.text
 let versionKey='';
 function paint(rows){
  if(!rows.some(a=>a.v==='v1.0.2'&&a.patch))rows=[{v:'v1.0.2',name:'PVLSE_1.0.2_Update.exe',patch:true,mb:'2,5 MiB',browser_download_url:'./PVLSE_1.0.2_Update.exe',digest:'sha256:d97a5f3278daf85dfcf278c02ba834ab17c23135f2d30f6da345cb7aad0306c2'},...rows];
- if(!rows.some(a=>a.v==='v1.0.3'&&a.patch))rows=[{v:'v1.0.3',name:'PVLSE_1.0.3_Update.exe',patch:true,mb:'64,2 MiB',browser_download_url:url+'/download/v1.0.3/PVLSE_1.0.3_Update.exe',digest:'sha256:9ca5655813bee3a6ee1e0630c3a9f934a00616d1a798bbe654eeabc85fbe3600'},...rows];
+ if(!rows.some(a=>a.v==='v1.0.3'&&a.patch))rows=[{v:'v1.0.3',name:'PVLSE_1.0.3_Update.exe',patch:true,mb:'64,2 MiB',browser_download_url:url+'/download/v1.0.3/PVLSE_1.0.3_Update.exe',digest:'sha256:8348c009754f714ecbef699a08eac112a71cde0f5efbd00c9e9459f2e196bbdd'},...rows];
  const stable=rows.filter(a=>!a.pre),key=JSON.stringify(stable.map(a=>[a.browser_download_url,a.notes,a.digest,a.rid]));
  if(!stable.length||key===versionKey)return;
  versionKey=key;
