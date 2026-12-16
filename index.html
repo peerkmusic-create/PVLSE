@@ -103,7 +103,7 @@ function downloads(rows){
  }return start+n
 }
 function files(releases){
- return releases.filter(r=>!r.draft).sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at)).flatMap(r=>r.assets.filter(a=>/\.exe$/i.test(a.name)&&a.browser_download_url.startsWith(url+'/download/')).map(a=>({...a,v:r.tag_name,rid:r.id,pre:!!r.prerelease,notes:r.body,patch:/actualizaci[oó]n|update|patch/i.test(a.name),mb:(a.size/1048576).toLocaleString('es-ES',{maximumFractionDigits:1})+' MiB'})))
+ return releases.filter(r=>!r.draft).sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at)).flatMap(r=>r.assets.filter(a=>/\.exe$/i.test(a.name)&&a.browser_download_url.startsWith(url+'/download/')).map(a=>({...a,v:r.tag_name,rid:r.id,pre:!!r.prerelease,notes:(s=>/\b(?:relic|riverflux|voxengo|span|rf-\w)/i.test(s))(r.body)?'':r.body,patch:/actualizaci[oó]n|update|patch/i.test(a.name),mb:(a.size/1048576).toLocaleString('es-ES',{maximumFractionDigits:1})+' MiB'})))
 }
 function add(parent,type,label,link){let el=document.createElement(type);el.textContent=label;if(link)el.href=link;parent.append(el);return el}
 let versionKey='';
@@ -121,7 +121,7 @@ function paint(rows){
  const link=add(card,'a','Descargar '+a.v,a.browser_download_url);link.className='dl';add(link,'b','↓').ariaHidden='true'
  }
  for(const v of new Set(stable.map(a=>a.v))){
- let d=add(q('#list'),'details','');d.dataset.version=v;d.open=open.has(v);let s=add(d,'summary','PVLSE / '+v);let group=stable.filter(a=>a.v===v);add(s,'small',group[0].patch?'Actualización':'Instalador');if(group[0].notes)add(d,'p',group[0].notes);add(add(d,'p',''),'a','Manual de esta versión ↗','manual.html#'+(group[0].rid?'release-'+group[0].rid:v==='v1.0'?'relic':'ml'));
+ let d=add(q('#list'),'details','');d.dataset.version=v;d.open=open.has(v);let s=add(d,'summary','PVLSE / '+v);let group=stable.filter(a=>a.v===v);add(s,'small',group[0].patch?'Actualización':'Instalador');if(group[0].notes)add(d,'p',group[0].notes);add(add(d,'p',''),'a','Manual de esta versión ↗','manual.html#'+(group[0].rid?'release-'+group[0].rid:v==='v1.0'?'inicio':'ml'));
  for(const a of group){let f=add(d,'div','');f.className='file';add(f,'a',a.name,a.browser_download_url);add(f,'span',a.mb);if(a.digest)add(d,'code',a.digest)}
  }
 }

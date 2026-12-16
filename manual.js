@@ -6,7 +6,7 @@ const intro={id:'novedades',g:'Inicio',t:'Novedades y actualizaciones',h:'<p>Al 
 const base=[chapters[0],intro,...chapters.slice(1)];
 const index=new Map(),plain=document.createElement('div');
 for(const c of base){plain.innerHTML=c.h;index.set(c.id,normalize(c.t+' '+c.g+' '+plain.textContent+' '+Array.from(plain.querySelectorAll('p,li,h2,b,span,td'),l=>l.textContent).join(' ')))}
-const topics={ml:'ml rhythm|ml mix|referencia a/b|flp|mls|sidechain hacia|f loops ml',fl:'f loops|channel rack|patron',playlist:'playlist|f loops|mixer',arr:'arrangement|arreglo|consolidar|consolidacion',directo:'live|escena|lanzamiento',notes:'piano roll|legato|expresion mpe|fit to scale',map:'lfo|shaper|envelope follower|modulacion',relic:'relic|riverflux|rf-',span:'voxengo|span',fx:'sampler|efectos de audio|compresor|ecualizador',midi:'efectos midi|arpeggiator|midi effect',p4:'asio|interfaz de audio|buffer|latencia',p6:'biblioteca|importacion de muestras',p7:'bucle|transporte|rejilla',p8:'duplicar|dividir|cortar',p9:'warp|tonalidad',p10:'pista midi|clip midi',p11:'cuantiza|piano roll',p12:'grabacion|tomas',p13:'stems|sampler',p14:'vst3|plugin|instrumento',p15:'rack de|macros|variaciones',p16:'mezclador|retornos|envios',p17:'grupos|6 db total',p18:'automatiza',p19:'congelar|volcar|rendimiento',p20:'exporta|renderiza|wav|flac',p21:'guardado|recuperacion|copia de seguridad',p22:'correccion|se cierra|bloqueo',p23:'atajo|teclado',p27:'voz|microfono'};
+const topics={ml:'ml rhythm|ml mix|referencia a/b|flp|mls|sidechain hacia|f loops ml',fl:'f loops|channel rack|patron',playlist:'playlist|f loops|mixer',arr:'arrangement|arreglo|consolidar|consolidacion',directo:'live|escena|lanzamiento',notes:'piano roll|legato|expresion mpe|fit to scale',map:'lfo|shaper|envelope follower|modulacion',fx:'sampler|efectos de audio|compresor|ecualizador',midi:'efectos midi|arpeggiator|midi effect',p4:'asio|interfaz de audio|buffer|latencia',p6:'biblioteca|importacion de muestras',p7:'bucle|transporte|rejilla',p8:'duplicar|dividir|cortar',p9:'warp|tonalidad',p10:'pista midi|clip midi',p11:'cuantiza|piano roll',p12:'grabacion|tomas',p13:'stems|sampler',p14:'vst3|plugin|instrumento',p15:'rack de|macros|variaciones',p16:'mezclador|retornos|envios',p17:'grupos|6 db total',p18:'automatiza',p19:'congelar|volcar|rendimiento',p20:'exporta|renderiza|wav|flac',p21:'guardado|recuperacion|copia de seguridad',p22:'correccion|se cierra|bloqueo',p23:'atajo|teclado',p27:'voz|microfono'};
 let releases=[],all=base,current,warning='',lastData='',lastFetch=0;
 const releaseLink='https://github.com/peerkmusic-create/PVLSE/releases',cacheKey='PVLSE.manual.notes.v1';
 function expand(on){side.classList.toggle('expanded',on);q('#toggle').setAttribute('aria-expanded',on)}
@@ -54,7 +54,7 @@ function render(move=false){
  if(current===intro){
  if(warning)make(area,'p',warning);
  if(releases.length)releases.forEach(c=>noteBox(c,true));
- else{make(area,'a','F Loops ML · 1.0.1 →','#ml');make(area,'p','');make(area,'a','RELIC Suite · 1.0 →','#relic')}
+ else{make(area,'a','F Loops ML · 1.0.1 →','#ml')}
  make(area,'p','');make(area,'a','GitHub Releases ↗',releaseLink)
  }else if(current.href){
  noteBox(current);if(current.related.length)make(area,'h2','Cómo se usa');
@@ -77,10 +77,10 @@ window.onhashchange=()=>render(true);
 function apply(data,msg=''){
  const val=JSON.stringify(data)+msg;if(lastData===val)return;lastData=val;warning=msg;
  releases=data.map(r=>{
- const c={id:'release-'+r.id,t:r.name||r.tag_name,g:'Publicaciones',body:(r.body||'').trim(),href:releaseLink+'/tag/'+encodeURIComponent(r.tag_name)};
+ const ocultar=s=>/\b(?:relic|riverflux|voxengo|span|rf-\w)/i.test(s);if(ocultar(r.name))r.name=r.tag_name;if(ocultar(r.body))r.body='';const c={id:'release-'+r.id,t:r.name||r.tag_name,g:'Publicaciones',body:(r.body||'').trim(),href:releaseLink+'/tag/'+encodeURIComponent(r.tag_name)};
  if(!normalize(c.t).includes(normalize(r.tag_name.replace(/^v/,''))))c.t=r.tag_name+' / '+c.t;
  const text=normalize(c.t+' '+r.tag_name+' '+c.body);index.set(c.id,text);
- c.related=base.filter(b=>topics[b.id]&&new RegExp(topics[b.id]).test(text)||b.id==='relic'&&r.tag_name==='v1.0'||b.id==='ml'&&r.tag_name==='v1.0.1');
+ c.related=base.filter(b=>topics[b.id]&&new RegExp(topics[b.id]).test(text)||b.id==='ml'&&r.tag_name==='v1.0.1');
  return c});
  all=[...base,...releases];
  q('#edition').textContent='PVLSE / Windows x64'+(data.length?' / '+data[0].tag_name:'');
