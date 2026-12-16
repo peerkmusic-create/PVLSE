@@ -65,30 +65,48 @@ dialog{width:auto;max-width:98vw;padding:0;max-height:98dvh}dialog img{max-heigh
 @media(max-width:850px){.exhibit{grid-template-columns:1fr}.stage{aspect-ratio:1.7}.portal{min-height:240px}.portal h2{max-width:70%}.tabs button{padding:10px}.actions a{padding:13px 10px}}
 @media(max-width:620px){.portals{grid-template-columns:1fr}.actions a{font-size:14px;gap:4px;padding:12px 6px}.actions a span{font-size:16px}.actions a:last-child{padding-right:0}.portal{min-height:200px}.stack:after{transform:translate3d(-5%,-8%,-50px)}.stack:before{transform:translate3d(-2.5%,-4%,-25px)}.tabs button{font-size:11px;padding:9px}.hero .right{border-bottom:var(--line)}html{scroll-padding-top:108px}}
 @media(prefers-reduced-motion:reduce){.stack{transform:none}.stack:before,.stack:after{display:none}.portal:hover .model{visibility:visible}}
-</style></head>
+</style><link rel="stylesheet" href="orbit.css"><link rel="stylesheet" href="control.css"></head>
 <body id="top">
-<header><a class="id" href="./" aria-label="PVLSE inicio"><span class="mark"></span>PEERK</a><nav><a href="#interfaz">DAW</a><a href="vst.html">VST3</a><a href="#descargas">Descargas</a><a class="optional" href="#archivo">Versiones</a><a class="manual" href="manual.html">Manual ↗</a></nav></header>
-<main><section class="hero">
-<div class="left"><div class="cap"><b>Digital Audio Workstation</b><span>Windows / x64</span></div>
-<h1><img src="PVLSE_logo_transparente.png" alt="PVLSE DAW" width="1254" height="1254" fetchpriority="high"></h1>
-<div class="tally"><strong id="total" aria-live="polite">1.989</strong><span class="micro">Descargas</span></div></div>
-<div class="right"><canvas aria-hidden="true"></canvas><span class="cross">+</span><span class="cross end">+</span><span class="micro">PVLSE / 140 BPM</span>
-<button class="play" aria-pressed="false"><i aria-hidden="true">▶</i><span>Escuchar demo</span><span id="time">00:00</span></button><audio src="pvlse-140.mp3" preload="none"></audio></div>
+<header><a class="id" href="index.html" aria-label="PVLSE inicio"><span class="stamp"><img src="PVLSE_logo_transparente.png" alt="PVLSE"></span> PEERK</a><nav><a href="#interfaz">DAW</a><a href="vst.html">VST3</a><a href="#descargas">Descargas</a><a class="optional" href="#archivo">Versiones</a><a class="manual" href="manual.html">Manual ↗</a></nav></header>
+<main><section id="interfaz" aria-label="Vistas del DAW">
+<div class="intro">
+<div class="micro system"><i></i> Windows x64 &nbsp; / &nbsp; Gratis</div>
+<h1>PVLSE</h1><div class="jp" lang="ja">音楽制作統合環境</div>
+<div class="subtitle">Digital Audio Workstation</div>
+<div class="ctas micro"><a id="install" href="#descargas">Descargar <span>↓</span></a><a id="patch" href="#descargas">Update <span>↓</span></a></div>
+<div class="readout micro"><span id="total">1.989</span> descargas</div>
+</div>
+<div class="orbit">
+<div class="scene">
+<div class="rig">
+<div class="scope" aria-hidden="true"><i></i><b></b></div>
+<div class="console"><div class="bezel"></div><div class="display">
+<div class="signal"><span id="position"></span><b id="caption" aria-live="polite"></b><i></i></div>
+<button id="preview" aria-label="Ampliar captura"><img alt=""></button>
+<div class="rail micro"><button id="back" aria-label="Vista anterior">◀</button><button id="enlarge">Ver interfaz ⤢</button><button id="forward" aria-label="Vista siguiente">▶</button></div></div></div>
+<div class="bank"><div class="bankhead"><span lang="ja">画面選択</span><i></i></div><div class="tabs" aria-label="Seleccionar vista"></div></div>
+</div></div></div>
 </section>
-<div class="actions"><a href="#interfaz">Explorar DAW <span>↓</span></a><a href="vst.html">VST3 <span>↗</span></a><a href="manual.html">Manual <span>↗</span></a></div><section id="descargas" aria-label="Descargas"></section><div role="status" id="status"></div>
+<nav class="switches" aria-label="Secciones">
+<a href="vst.html"><i>01</i><b>VST3</b><span lang="ja">楽器</span></a>
+<a href="manual.html"><i>02</i><b>Manual</b><span lang="ja">取扱説明書</span></a>
+<a href="#descargas"><i>03</i><b>Descargas</b><span>↓</span></a>
+<a href="#archivo"><i>04</i><b>Versiones</b><span lang="ja">更新履歴</span></a>
+</nav>
+<div class="audition"><button class="play" aria-pressed="false"><i aria-hidden="true">▶</i><span>Escuchar demo</span><span id="time">00:00</span></button><audio src="pvlse-140.mp3" preload="none"></audio><div class="wave" aria-hidden="true"><i style="height:56%"></i><i style="height:54%"></i><i style="height:57%"></i><i style="height:54%"></i><i style="height:60%"></i><i style="height:62%"></i><i style="height:67%"></i><i style="height:61%"></i><i style="height:51%"></i><i style="height:41%"></i><i style="height:29%"></i><i style="height:25%"></i><i style="height:22%"></i><i style="height:19%"></i><i style="height:16%"></i><i style="height:13%"></i><i style="height:13%"></i><i style="height:12%"></i><i style="height:10%"></i><i style="height:31%"></i><i style="height:42%"></i><i style="height:39%"></i><i style="height:42%"></i><i style="height:44%"></i><i style="height:49%"></i><i style="height:59%"></i><i style="height:68%"></i><i style="height:54%"></i><i style="height:33%"></i><i style="height:28%"></i><i style="height:24%"></i><i style="height:20%"></i><i style="height:15%"></i><i style="height:8%"></i><i style="height:3%"></i><i style="height:1%"></i><i style="height:1%"></i><i style="height:1%"></i><i style="height:0%"></i><i style="height:48%"></i><i style="height:54%"></i><i style="height:46%"></i><i style="height:50%"></i><i style="height:45%"></i><i style="height:48%"></i><i style="height:53%"></i><i style="height:54%"></i><i style="height:46%"></i><i style="height:34%"></i><i style="height:28%"></i><i style="height:19%"></i><i style="height:16%"></i><i style="height:13%"></i><i style="height:11%"></i><i style="height:12%"></i><i style="height:13%"></i><i style="height:13%"></i><i style="height:13%"></i><i style="height:13%"></i><i style="height:54%"></i><i style="height:50%"></i><i style="height:52%"></i><i style="height:41%"></i><i style="height:46%"></i><i style="height:61%"></i><i style="height:65%"></i><i style="height:62%"></i><i style="height:53%"></i><i style="height:37%"></i><i style="height:19%"></i><i style="height:12%"></i><i style="height:8%"></i><i style="height:6%"></i><i style="height:3%"></i><i style="height:13%"></i><i style="height:13%"></i><i style="height:13%"></i><i style="height:12%"></i><i style="height:4%"></i><i style="height:56%"></i><i style="height:44%"></i><i style="height:45%"></i><i style="height:54%"></i><i style="height:57%"></i><i style="height:61%"></i><i style="height:64%"></i><i style="height:62%"></i><i style="height:50%"></i><i style="height:36%"></i><i style="height:30%"></i><i style="height:21%"></i><i style="height:24%"></i><i style="height:21%"></i><i style="height:17%"></i><i style="height:12%"></i><i style="height:12%"></i><i style="height:12%"></i><i style="height:9%"></i><i style="height:27%"></i><i style="height:42%"></i><i style="height:41%"></i><i style="height:40%"></i><i style="height:42%"></i><i style="height:47%"></i><i style="height:63%"></i><i style="height:52%"></i><i style="height:47%"></i><i style="height:43%"></i><i style="height:30%"></i><i style="height:23%"></i><i style="height:22%"></i><i style="height:19%"></i><i style="height:12%"></i><i style="height:3%"></i><i style="height:1%"></i><i style="height:1%"></i><i style="height:1%"></i><i style="height:1%"></i><i style="height:40%"></i><i style="height:45%"></i><i style="height:52%"></i><i style="height:48%"></i><i style="height:47%"></i><i style="height:49%"></i><i style="height:52%"></i><i style="height:54%"></i><i style="height:46%"></i><i style="height:38%"></i><i style="height:29%"></i><i style="height:28%"></i><i style="height:22%"></i><i style="height:20%"></i><i style="height:16%"></i><i style="height:14%"></i><i style="height:13%"></i><i style="height:13%"></i><i style="height:13%"></i><i style="height:13%"></i><i style="height:45%"></i><i style="height:52%"></i><i style="height:51%"></i><i style="height:45%"></i><i style="height:46%"></i><i style="height:55%"></i><i style="height:60%"></i><i style="height:62%"></i><i style="height:56%"></i><i style="height:32%"></i><i style="height:24%"></i><i style="height:11%"></i><i style="height:9%"></i><i style="height:6%"></i><i style="height:3%"></i><i style="height:13%"></i><i style="height:14%"></i><i style="height:13%"></i><i style="height:12%"></i><i style="height:5%"></i><i style="height:52%"></i><i style="height:53%"></i><i style="height:54%"></i><i style="height:49%"></i><i style="height:57%"></i><i style="height:63%"></i><i style="height:66%"></i><i style="height:65%"></i><i style="height:54%"></i><i style="height:45%"></i><i style="height:33%"></i><i style="height:26%"></i><i style="height:23%"></i><i style="height:19%"></i><i style="height:17%"></i><i style="height:13%"></i><i style="height:13%"></i><i style="height:13%"></i><i style="height:11%"></i><i style="height:4%"></i><i style="height:42%"></i><i style="height:41%"></i><i style="height:41%"></i><i style="height:43%"></i><i style="height:47%"></i><i style="height:45%"></i><i style="height:60%"></i><i style="height:57%"></i><i style="height:50%"></i><i style="height:28%"></i><i style="height:27%"></i><i style="height:21%"></i><i style="height:18%"></i><i style="height:10%"></i><i style="height:4%"></i><i style="height:1%"></i><i style="height:1%"></i><i style="height:1%"></i><i style="height:1%"></i><i style="height:43%"></i><i style="height:50%"></i><i style="height:46%"></i><i style="height:51%"></i><i style="height:45%"></i><i style="height:47%"></i><i style="height:52%"></i><i style="height:54%"></i><i style="height:49%"></i><i style="height:38%"></i><i style="height:27%"></i><i style="height:14%"></i><i style="height:14%"></i><i style="height:14%"></i><i style="height:13%"></i><i style="height:12%"></i><i style="height:13%"></i><i style="height:13%"></i><i style="height:13%"></i><i style="height:13%"></i><i style="height:47%"></i><i style="height:51%"></i><i style="height:48%"></i><i style="height:50%"></i><i style="height:49%"></i><i style="height:61%"></i><i style="height:62%"></i><i style="height:65%"></i><i style="height:58%"></i><i style="height:39%"></i><i style="height:25%"></i><i style="height:11%"></i><i style="height:9%"></i><i style="height:6%"></i><i style="height:4%"></i><i style="height:13%"></i><i style="height:13%"></i><i style="height:13%"></i><i style="height:12%"></i><i style="height:6%"></i><i style="height:55%"></i><i style="height:56%"></i><i style="height:54%"></i><i style="height:54%"></i><i style="height:60%"></i><i style="height:61%"></i><i style="height:62%"></i><i style="height:67%"></i><i style="height:53%"></i><i style="height:41%"></i><i style="height:29%"></i><i style="height:25%"></i><i style="height:20%"></i><i style="height:22%"></i><i style="height:19%"></i><i style="height:14%"></i><i style="height:13%"></i><i style="height:12%"></i><i style="height:12%"></i><i style="height:4%"></i><i style="height:42%"></i><i style="height:42%"></i><i style="height:42%"></i><i style="height:41%"></i><i style="height:46%"></i><i style="height:58%"></i><i style="height:68%"></i><i style="height:62%"></i><i style="height:38%"></i><i style="height:28%"></i><i style="height:28%"></i><i style="height:19%"></i><i style="height:20%"></i><i style="height:14%"></i><i style="height:5%"></i><i style="height:1%"></i><i style="height:1%"></i><i style="height:1%"></i><i style="height:1%"></i><i style="height:33%"></i><i style="height:54%"></i><i style="height:52%"></i><i style="height:50%"></i><i style="height:50%"></i><i style="height:47%"></i><i style="height:52%"></i><i style="height:54%"></i><i style="height:50%"></i><i style="height:38%"></i><i style="height:29%"></i><i style="height:22%"></i><i style="height:17%"></i><i style="height:14%"></i><i style="height:12%"></i><i style="height:12%"></i><i style="height:13%"></i><i style="height:13%"></i><i style="height:12%"></i><i style="height:13%"></i><i style="height:45%"></i><i style="height:53%"></i><i style="height:50%"></i><i style="height:52%"></i><i style="height:43%"></i><i style="height:48%"></i><i style="height:61%"></i><i style="height:65%"></i><i style="height:53%"></i><i style="height:37%"></i><i style="height:25%"></i><i style="height:15%"></i><i style="height:9%"></i><i style="height:7%"></i><i style="height:4%"></i><i style="height:13%"></i><i style="height:12%"></i><i style="height:13%"></i><i style="height:12%"></i><i style="height:7%"></i><i style="height:16%"></i><i style="height:15%"></i><i style="height:16%"></i><i style="height:15%"></i></div><span class="micro">140 BPM</span></div>
+<section class="reading"><div class="info"><div><div class="micro" id="legend"></div><h2 id="module"></h2></div><div><p id="summary"></p><a class="micro" id="how">Cómo se usa ↗</a></div></div></section>
+<section class="sequence" aria-label="Flujo de producción">
+<div class="sequenceHead micro"><span>F Loops</span><span>01 — 03</span></div>
+<div class="journey"><a href="manual.html#fl"><div><img loading="lazy" src="f-loops.png" alt="Channel rack"></div><span class="micro">01 / Channel rack ↗</span></a><a href="manual.html#playlist"><div><img loading="lazy" src="f-loops.png" alt="Playlist"></div><span class="micro">02 / Playlist ↗</span></a><a href="manual.html#p16"><div><img loading="lazy" src="f-loops.png" alt="Mixer"></div><span class="micro">03 / Mixer ↗</span></a></div></section><section class="steps"><div class="route"><a href="manual.html#p4">Audio y MIDI</a><a href="manual.html#p9">Warp</a><a href="manual.html#p12">Grabación</a><a href="manual.html#p13">Sampler y stems</a><a href="manual.html#p15">Racks</a><a href="manual.html#p16">Mezcla</a><a href="manual.html#p18">Automatización</a><a href="manual.html#p19">Congelar</a><a href="manual.html#p20">Exportar</a><a href="manual.html#p27">Control por voz</a></div></section>
+<div class="downloadTitle"><h2>Descargas</h2><a class="micro" href="#archivo">Versiones ↓</a></div><section id="descargas" aria-label="Descargas"></section><div role="status" id="status"></div>
 <noscript><a href="https://github.com/peerkmusic-create/PVLSE/releases">Descargar desde GitHub ↗</a></noscript>
-<section class="block" id="interfaz">
-<div class="row"><h2>El DAW</h2><div class="tabs" aria-label="Vistas del DAW"></div></div>
-<div class="exhibit"><div class="stage"><button class="stack" aria-label="Ampliar captura"><img src="arrangement.png" alt="Arrangement" loading="lazy"></button><button id="zoom" aria-label="Pantalla completa">⤢</button></div>
-<div><div id="legend"></div><h3 id="caption"></h3><p id="summary"></p><div class="tool"><button id="back" aria-label="Vista anterior">←</button><a class="hot" id="how">Cómo se usa ↗</a><button id="forward" aria-label="Vista siguiente">→</button></div></div></div>
-<div class="route"><a href="manual.html#p4">Audio y MIDI</a><a href="manual.html#p9">Warp</a><a href="manual.html#p12">Grabación</a><a href="manual.html#p13">Sampler y stems</a><a href="manual.html#p15">Racks</a><a href="manual.html#p16">Mezcla</a><a href="manual.html#p18">Automatización</a><a href="manual.html#p19">Congelar</a><a href="manual.html#p20">Exportar</a><a href="manual.html#p27">Control por voz</a></div></section>
 <div class="portals">
 <a href="vst.html" class="portal"><span class="tag">VST3 / x64</span><h2>Instrumentos<br>y efectos</h2><p class="sub">60 VST3 de fábrica y 82 dispositivos nativos y MIDI.</p><span class="micro">Abrir catálogo ↗</span><div class="model" aria-hidden="true"><i style="--i:-4"></i><i style="--i:-3"></i><i style="--i:-2"></i><i style="--i:-1"></i><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i></div></a>
 <a href="manual.html" class="portal"><span class="tag">PVLSE / ES</span><h2>Manual de<br>usuario</h2><p class="sub">Primeros pasos, atajos, solución de problemas y novedades por versión.</p><span class="micro">Consultar manual ↗</span><div class="model" aria-hidden="true"><i style="--i:-4"></i><i style="--i:-3"></i><i style="--i:-2"></i><i style="--i:-1"></i><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i></div></a></div>
 <div class="route"><a href="manual.html#novedades">Novedades</a><a href="manual.html#ml">F Loops ML</a><a href="manual.html#p36">Atajos</a><a href="manual.html#p22">Solución de problemas</a></div>
 <section class="block" id="archivo"><div class="row"><h2>Historial de versiones</h2><a class="micro" id="github" href="https://github.com/peerkmusic-create/PVLSE/releases">GitHub Releases ↗</a></div><div id="list"></div></section>
 </main><footer><a href="vst.html#autores">Autores y créditos ↗</a><span>PEERK / PVLSE DAW</span><span class="bars"></span><a href="#top">Volver arriba ↑</a></footer>
-<dialog><button class="micro">Cerrar ×</button><img alt=""></dialog>
+<dialog><div class="zoomnav"><button id="size">Ampliar +</button><button id="close">Cerrar ×</button></div><div class="pan" tabindex="0"><img alt=""></div></dialog>
 <script>
 const repo='peerkmusic-create/PVLSE',url='https://github.com/'+repo+'/releases',q=s=>document.querySelector(s);
 const base=[['1.0.1','_Actualizacion',11291826,'a1224b0c803b248d96a2e2b007e211c71b98d45d3693ff510dbb5e206c5064aa','Actualización de F Loops para PVLSE 1.0.'],['1.0','',959459573,'c76db291b8debec5be6de84a5140e8356c767039448fe6a3720278ab3155d274','Instalación completa de PVLSE 1.0.']].map(([v,s,size,digest,body])=>{let name='PVLSE_'+v+s+'.exe';return {tag_name:'v'+v,body,assets:[{name,size,digest:'sha256:'+digest,browser_download_url:url+'/download/v'+v+'/'+name}]}})
@@ -120,7 +138,7 @@ function paint(rows){
  if(!patches.length)continue;
  const card=add(q('#descargas'),'article','');
  add(card,'small','PVLSE 1.0');
- add(card,'h2','UPDATE');
+ add(card,'h2','UPDATE');q('#patch').href=patches[0].browser_download_url;q('#patch').firstChild.textContent='Update '+patches[0].v+' ';
  const menu=add(card,'details','');menu.className='updates';menu.dataset.version='updates';menu.open=open.has('updates');
  add(menu,'summary',patches[0].v);
  for(const item of patches){
@@ -131,7 +149,7 @@ function paint(rows){
  }
  let a=stable.find(x=>x.patch===patch);if(!a)continue;
  let card=add(q('#descargas'),'article',''),s=add(card,'small',a.v);add(s,'span',a.mb);
- add(card,'h2','Instalador completo');
+ add(card,'h2','Instalador completo');q('#install').href=a.browser_download_url;q('#install').firstChild.textContent='Descargar '+a.v+' ';
  add(card,'p','Para instalar PVLSE por primera vez en Windows de 64 bits.');
  const link=add(card,'a','Descargar '+a.v,a.browser_download_url);link.className='dl';add(link,'b','↓').ariaHidden='true'
  }
@@ -172,7 +190,6 @@ let later;document.addEventListener('click',e=>{
 });
 
 
-const shot=q('.stack img'),dialog=q('dialog'),stage=q('.stage'),stack=q('.stack');
 const views=[
  ['Arrangement','arrangement','0.5.25','arr','Monta el tema en la línea temporal. Selecciona un fragmento, llévalo a otra pista y consolida los clips con Ctrl+J. Mantén Mayús al arrastrar un borde para estirar el audio.'],
  ['Live','live','0.5.40','directo','Lanza clips y escenas desde el teclado o un controlador MIDI. Activa REC L para convertir los lanzamientos en clips editables de Arrangement.'],
@@ -181,48 +198,46 @@ const views=[
  ['Editor F Loops','editor','0.5.42','playlist','Abre un clip MIDI con doble clic. F7 muestra el piano roll, F5 recupera la Playlist y F9 abre el mezclador.'],
  ['MAP','map','0.5.45','map','Asigna un LFO, Shaper o Envelope Follower a un máximo de ocho destinos. MOD suma movimiento al valor de partida. REMOTE fija el intervalo que recorrerá el control.']
 ];
-let view=0;
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('seen',e.isIntersecting)),{threshold:.35});
+document.querySelectorAll('.journey a').forEach(el=>observer.observe(el));
+const dialog=q('dialog'),stage=q('.scene'),motion=matchMedia('(prefers-reduced-motion: reduce)');
+let view=2;
+function enlarge(){const full=q('.pan img');full.src=q('#preview img').src;full.alt=views[view][0];dialog.showModal();q('.pan').scrollTo(0,0)}
+views.forEach(([name],i)=>{
+ const btn=add(q('.tabs'),'button','');btn.setAttribute('aria-label',name);
+ btn.innerHTML='<i>0'+(i+1)+'</i><b>'+name+'</b><em></em>';
+ btn.onclick=()=>i===view?enlarge():selectView(i)
+});
+let swipe,tilt=q('.rig');
+stage.onpointermove=e=>{if(e.pointerType!=='mouse'||motion.matches)return;const r=stage.getBoundingClientRect();tilt.style.setProperty('--x',(e.clientX-r.left)/r.width-.5);tilt.style.setProperty('--y',(e.clientY-r.top)/r.height-.5)};
+stage.onpointerleave=()=>tilt.removeAttribute('style');
+stage.onpointerdown=e=>{if(e.pointerType==='touch')swipe=e.clientX};
+stage.onpointerup=e=>{if(swipe!=null&&Math.abs(swipe-e.clientX)>45){selectView(view+Math.sign(swipe-e.clientX));stage.addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation()},{once:true,capture:true,signal:AbortSignal.timeout(300)})}swipe=null};
+stage.onpointercancel=()=>swipe=null;
 function selectView(i){
- view=(i+views.length)%views.length;const [name,src,v,id,desc]=views[view];
+ view=(i+views.length)%views.length;
+ const [name,src,v,id,desc]=views[view];
+ if(!motion.matches){
+ const el=q('.display');el.getAnimations().forEach(x=>x.cancel());
+ el.animate([{transform:'translateZ(0px)'},{transform:'translateZ(-55px) rotateX(-13deg)',filter:'brightness(.5)',offset:.33},{transform:'translateZ(6px)'},{transform:'translateZ(0)'}],{duration:480,easing:'ease-out'});
+}
+ q('#preview img').src=src+'.png';q('#preview img').alt=name;
  [...q('.tabs').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===view));
- shot.src=src+'.png';shot.alt='PVLSE / '+name;q('#caption').textContent=name;q('#summary').textContent=desc;q('#how').href='manual.html#'+id;q('#legend').textContent='0'+(view+1)+' / 06   ·   Captura v'+v;
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&stack.animate)stack.animate([{transform:'rotateY(-42deg) rotateX(10deg) scale(.8)',opacity:.4},{transform:'rotateY(-19deg) rotateX(9deg)',opacity:1}],{duration:420,easing:'ease-out'})
+ q('#position').textContent=String(view+1).padStart(2,'0')+' / '+String(views.length).padStart(2,'0');
+ q('#caption').textContent=q('#module').textContent=name;q('#summary').textContent=desc;q('#how').href='manual.html#'+id;
+ q('#legend').textContent='PVLSE / Captura v'+v;
 }
-views.forEach(([n],i)=>add(q('.tabs'),'button',n).onclick=()=>selectView(i));selectView(0);
+selectView(view);
 q('#back').onclick=()=>selectView(view-1);q('#forward').onclick=()=>selectView(view+1);
-stack.onclick=q('#zoom').onclick=()=>{if(Date.now()<skipUntil)return;q('dialog img').src=shot.src;q('dialog img').alt=shot.alt;dialog.showModal()};dialog.onclick=()=>dialog.close();
-let touch,skipUntil=0;
-stage.onpointerdown=e=>{if(e.pointerType==='touch')touch=e.clientX};
-stage.onpointerup=e=>{if(touch!=null&&Math.abs(touch-e.clientX)>45){selectView(view+Math.sign(touch-e.clientX));skipUntil=Date.now()+320;}touch=null};
-stage.onpointercancel=()=>touch=null;
-stage.onpointermove=e=>{if(e.pointerType!=='mouse')return;const r=stage.getBoundingClientRect();stack.style.setProperty('--y',(-19+24*(e.clientX-r.left)/r.width)+'deg');stack.style.setProperty('--x',(14-18*(e.clientY-r.top)/r.height)+'deg')};stage.onpointerleave=()=>stack.removeAttribute('style');
-q('#interfaz').onkeydown=e=>{if(e.key==='ArrowRight')selectView(view+1);if(e.key==='ArrowLeft')selectView(view-1)};
-const audio=q('audio'),play=q('.play'),canvas=q('canvas'),ctx=canvas.getContext('2d'),tau=2*Math.PI;
-function draw(t=0){
- if(!ctx)return;
- const w=canvas.clientWidth,h=canvas.clientHeight,r=Math.min(devicePixelRatio||1,2);
- if(canvas.width!==Math.round(w*r)||canvas.height!==Math.round(h*r)){canvas.width=Math.round(w*r);canvas.height=Math.round(h*r)}
- ctx.setTransform(r,0,0,r,0,0);ctx.clearRect(0,0,w,h);
- ctx.translate(w*.5,h*.47);ctx.scale(w/760,h/480);
- const phase=t*140/60*tau,beat=Math.exp(-5*(t*140/60%1));
- for(let k=0;k<132;k++){
- const u=k/131,x=(u-.5)*675,y=-x*.22+36*Math.sin(u*tau+.4+t*.6),a=.5+Math.sin(7*u+t)*.56;
- const rad=23+130*Math.pow(Math.sin(Math.PI*u),.8)*(.74+.25*Math.cos(4*Math.PI*u+.65+phase*.125))+(t?beat*12:0);
- ctx.beginPath();
- for(let j=0;j<=96;j++){
- const ang=j/96*tau, radius=rad*(1+.18*Math.cos(3*ang+u*13+t));
- const s=radius*Math.sin(ang),c=radius*Math.cos(ang)*.39;
- const px=x+c*Math.cos(a)-s*Math.sin(a),py=y+c*Math.sin(a)+s*Math.cos(a);
- j?ctx.lineTo(px,py):ctx.moveTo(px,py)
- }
- ctx.closePath();ctx.fillStyle='rgba(10,9,10,.65)';ctx.fill();ctx.strokeStyle=k%12===0?'#ffa28f':'rgb(255,'+Math.round(32+40*u)+',30)';ctx.lineWidth=1.65;ctx.stroke()
- }
-}
-let raf,frame=0;const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function pulse(ts){if(audio.paused)return;if(ts-frame>40&&!still){draw(audio.currentTime);frame=ts}raf=requestAnimationFrame(pulse)}
+q('#enlarge').onclick=q('#preview').onclick=enlarge;
+q('#close').onclick=()=>dialog.close();dialog.onclose=()=>{dialog.classList.remove('large');q('#size').textContent='Ampliar +'};
+q('#size').onclick=q('.pan img').onclick=()=>{q('#size').textContent=dialog.classList.toggle('large')?'Reducir −':'Ampliar +'};
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+document.addEventListener('keydown',e=>{if(dialog.open||!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();selectView(view+(e.key==='ArrowRight'?1:-1));if(e.target.closest('.tabs'))q('.tabs').children[view].focus({preventScroll:true})});
+const audio=q('audio'),play=q('.play');
 play.onclick=async()=>{if(!audio.paused)return audio.pause();try{await audio.play()}catch{q('.play span').textContent='Audio no disponible'}};
-function player(){const on=!audio.paused;play.setAttribute('aria-pressed',String(on));q('.play i').textContent=on?'Ⅱ':'▶';q('.play span').textContent=on?'Pausar demo':'Escuchar demo';cancelAnimationFrame(raf);if(on&&!still)raf=requestAnimationFrame(pulse)}
-audio.onplay=audio.onpause=player;audio.ontimeupdate=()=>q('#time').textContent='00:0'+Math.floor(audio.currentTime);
-audio.onended=()=>{player();draw();q('#time').textContent='00:00'};window.addEventListener('resize',()=>draw());draw();
-</script></body></html>
+function player(){const on=!audio.paused;play.setAttribute('aria-pressed',String(on));q('.play i').textContent=on?'Ⅱ':'▶';q('.play span').textContent=on?'Pausar demo':'Escuchar demo';}
+audio.onplay=audio.onpause=player;audio.addEventListener('timeupdate',()=>q('.wave').querySelectorAll('i').forEach((el,i)=>el.classList.toggle('played',i<320*audio.currentTime/audio.duration)));audio.ontimeupdate=()=>q('#time').textContent='00:'+String(Math.floor(audio.currentTime)).padStart(2,'0');
+audio.onended=()=>{player();q('#time').textContent='00:00'};</script></body></html>
+
 
