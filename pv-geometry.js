@@ -195,7 +195,7 @@ function identify(el){
  if(el.matches('#preview,.info'))return ['TRACKS','LIVE','SEQUENCE','PIANO','PIANO','MAP'][Math.max(0,Array.from(document.querySelectorAll('.tabs button')).findIndex(b=>b.getAttribute('aria-pressed')==='true'))];
  const txt=(el.querySelector('img')?.alt||el.textContent).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
  const rules=[
- [/^audio y midi|^peerk wave/,"WAVE"],[/^peerkpvlse|^swtdr34mz32|instrumentosy efectos/,"VST3"],[/efectos midi/,"NOTE"],
+ [/^audio y midi|^peerk wave/,"WAVE"],[/^peerkpvlse|^nativospvlse|instrumentosy efectos/,"VST3"],[/efectos midi/,"NOTE"],
  [/^(← )?anterior|◀/,'BACK'],[/^siguiente|▶/,'NEXT'],[/actualiza|update|novedades|versiones/,'VERSIONES'],[/descarg|instala|export/,'DESCARGAS'],
  [/atajo|teclado/,'KEYS'],[/manual|capitulo|referencia/,'MANUAL'],[/solucion|problema|configurar audio|utility|motor y formatos/,'TOOLS'],
  [/voz|graba/,'MIC'],[/piano|synth|genesis|tripaloski|bass|acid|rave|90s generator/,'PIANO'],
