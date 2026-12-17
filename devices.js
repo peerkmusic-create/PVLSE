@@ -41,7 +41,7 @@ function author(i){
  if(i===127)refs={...refs,'ML Studio · Michael Lane':mlStudio,'Lemon Studio · ItsAlphaNeon':lemon};
  if(i===141)refs={'Motor · GZDoom':gh+'ZDoom/gzdoom',...refs};
  links(group,refs);
- q('#source').textContent=({0:'Panel de Peerk · Motor y lectura de canciones de OpenRB-338',2:'Peerk · Demostración de Tripaloski Generator 1.2.0',4:'Panel reproducido a partir del código de Peerk',5:'Panel reproducido a partir del código de Peerk',91:'PVLSE 0.5.7 · Ecualizador en la vista de arreglo',121:'PVLSE 0.5.6 · Sampler en la vista de arreglo',127:'ML Rhythm · Adaptación de PVLSE Time Raster por Peerk'})[i]||(native14(i)?'PVLSE 1.4 · Nativos · Integración de Peerk':i>=60&&i!==122&&i!==123?'Panel renderizado desde el código de PVLSE':'Peerk · Interfaz');
+ q('#source').textContent=({0:'Panel de Peerk · Motor y lectura de canciones de OpenRB-338',2:'Peerk · Demostración de Tripaloski Generator 1.2.0',4:'Panel reproducido a partir del código de Peerk',5:'Panel reproducido a partir del código de Peerk',91:'PVLSE 0.5.7 · Ecualizador en la vista de arreglo',121:'PVLSE 0.5.6 · Sampler en la vista de arreglo',127:'ML Rhythm · Adaptación de PVLSE Time Raster por Peerk'})[i]||(native14(i)?'PVLSE 1.5 · Nativos · Integración de Peerk':i>=60&&i!==122&&i!==123?'Panel renderizado desde el código de PVLSE':'Peerk · Interfaz');
 }
 const packs=new Map();
 async function panel(img){

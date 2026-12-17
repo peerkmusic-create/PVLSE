@@ -2,7 +2,7 @@
 const q=s=>document.querySelector(s),search=q('#query'),area=q('#article'),side=q('.bookside'),toc=q('#toc'),steps=q('#steps');
 const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s*\+\s*/g,'+').replace(/\s+/g,' ').trim();
 const make=(parent,tag,text,href)=>{const a=document.createElement(tag);a.textContent=text;if(href)a.href=href;parent.append(a);return a};
-const intro={id:'novedades',g:'Inicio',t:'Novedades y actualizaciones',h:'<p>Instala PVLSE 1.0 y aplica la actualización acumulativa 1.4 con el programa cerrado.</p>'};
+const intro={id:'novedades',g:'Inicio',t:'Novedades de PVLSE 1.5',h:'<p>Ejecuta PVLSE_1.5.exe con el programa cerrado. Si ya tienes PVLSE, utiliza la misma carpeta.</p>'};
 const base=[chapters[0],intro,...chapters.slice(1)];
 const index=new Map(),plain=document.createElement('div');
 for(const c of base){plain.innerHTML=c.h;index.set(c.id,normalize(c.t+' '+c.g+' '+plain.textContent+' '+Array.from(plain.querySelectorAll('p,li,h2,b,span,td'),l=>l.textContent).join(' ')))}
@@ -80,11 +80,11 @@ function apply(data,msg=''){
  const ocultar=s=>/\b(?:relic|riverflux|voxengo|span|rf-\w)/i.test(s);if(ocultar(r.name))r.name=r.tag_name;if(ocultar(r.body))r.body='';const c={id:'release-'+r.id,t:r.name||r.tag_name,g:'Publicaciones',body:(r.body||'').trim(),href:releaseLink};
  if(!normalize(c.t).includes(normalize(r.tag_name.replace(/^v/,''))))c.t=r.tag_name+' / '+c.t;
  const text=normalize(c.t+' '+r.tag_name+' '+c.body);index.set(c.id,text);
- c.related=base.filter(b=>topics[b.id]&&new RegExp(topics[b.id]).test(text)||b.id==='ml'&&r.tag_name==='v1.4');
+ c.related=base.filter(b=>topics[b.id]&&new RegExp(topics[b.id]).test(text)||b.id==='ml'&&r.tag_name==='v1.5');
  return c});
  all=[...base,...releases];
  q('#edition').textContent='PVLSE / Windows x64'+(data.length?' / '+data[0].tag_name:'');
  if(current?.href||location.hash.startsWith('#release-')||current===intro||!current||topics[current.id]){const was=side.classList.contains('expanded');render(false);if(was)expand(true)}else nav()
 }
-apply([{id:14,tag_name:'v1.4',name:'PVLSE 1.4',body:'El piano roll cambia las franjas con el zoom de Arrangement. Se recuperan los editores de los instrumentos y se corrige el reinicio del control Donk en Tripaloski Generator. Guarda el proyecto y cierra PVLSE antes de actualizar.'},{id:10,tag_name:'v1.0',name:'PVLSE 1.0',body:'Instalador completo para Windows de 64 bits.'}]);
+apply([{id:15,tag_name:'v1.5',name:'PVLSE 1.5',body:'El piano roll cambia las franjas con el zoom de Arrangement. Se recuperan los editores de los instrumentos y se corrige el reinicio del control Donk en Tripaloski Generator. Guarda el proyecto y cierra PVLSE antes de actualizar.'}]);
 render(!!location.hash);
