@@ -43,28 +43,12 @@ function author(i){
  links(group,refs);
  q('#source').textContent=({0:'Panel de Peerk · Motor y lectura de canciones de OpenRB-338',2:'Peerk · Demostración de Tripaloski Generator 1.2.0',4:'Panel reproducido a partir del código de Peerk',5:'Panel reproducido a partir del código de Peerk',91:'PVLSE 0.5.7 · Ecualizador en la vista de arreglo',121:'PVLSE 0.5.6 · Sampler en la vista de arreglo',127:'ML Rhythm · Adaptación de PVLSE Time Raster por Peerk'})[i]||(native14(i)?'PVLSE 1.4 · Nativos · Integración de Peerk':i>=60&&i!==122&&i!==123?'Panel renderizado desde el código de PVLSE':'Peerk · Interfaz');
 }
-// Display PEERK on the nameplates without scaling or moving the original controls.
-const plates={
- 26:[1117,601,145,22],31:[65,70,89,14],32:[57,565,198,29],33:[984,40,182,27],
- 35:[903,537,277,40],36:[868,583,36,9],37:[1097,16,83,14],38:[75,583,57,12],
- 39:[1071,212,77,13],41:[1080,577,80,14],42:[715,848,135,22],44:[1055,4,110,16],
- 45:[1095,537,105,22],48:[1006,544,126,21],50:[385,190,92,15],
- 52:[256,570,72,17],53:[1074,21,112,19],54:[83,35,125,28],58:[1130,27,70,16]
-};
-function panelSkin(i,src){
- if(!plates[i])return src;
- const [x,y,w,h]=plates[i],width=i===26?1280:1200,height=i===26?628:i===42?898:600;
- const xml='<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+height+'"><image width="100%" height="100%" href="'+src+'"/><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#111214"/><g transform="translate('+(x+2)+' '+(y+1)+') scale('+((w-4)/900)+' '+((h-2)/107)+')">'+wordmark+'</g></svg>';
- return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml);
-}
-const wordmark="<g transform=\"translate(52 5) skewX(-26)\" fill=\"#fff\" fill-rule=\"evenodd\">\n<path d=\"M0 0h32v97H0zM43 0h32v97H43zM86 0h32v97H86z\"/>\n<path d=\"M153 0h110l16 16v39l-15 15h-73v27h-38zM191 24v22h50V24z\"/>\n<path id=\"e\" d=\"M293 0h119v24h-81v12h69v23h-69v14h81v24H293z\"/>\n<path d=\"M426 0h119v24h-81v12h69v23h-69v14h81v24H426z\"/>\n<path d=\"M559 0h111l16 16v34l-16 15 24 32h-46l-20-29h-31v29h-38zM597 24v20h51V24z\"/>\n<path d=\"M704 0h38v35h15l38-35h49l-54 47 57 50h-53l-37-37h-15v37h-38z\"/>\n</g>";
-
 const packs=new Map();
 async function panel(img){
  let i=Number(img.dataset.index),k=Math.floor(i/8);
  try{
- if(!packs.has(k))packs.set(k,fetch('panels-'+k+'.json').then(r=>{if(!r.ok)throw Error();return r.json()}));
- const data=await packs.get(k);img.src=panelSkin(i,data[i%8])
+ if(!packs.has(k))packs.set(k,fetch('panels-'+k+'.json?v=14b').then(r=>{if(!r.ok)throw Error();return r.json()}));
+ const data=await packs.get(k);img.src=data[i%8]
  }catch{packs.delete(k);img.alt='Volver a cargar · '+devices[i][0];img.onclick=e=>{e.preventDefault();e.stopPropagation();img.onclick=null;panel(img)}}
 }
 const lazy=new IntersectionObserver(rows=>{for(let r of rows)if(r.isIntersecting){lazy.unobserve(r.target);panel(r.target)}},{rootMargin:'380px'});
