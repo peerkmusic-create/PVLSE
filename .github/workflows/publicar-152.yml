@@ -1,0 +1,27 @@
+name: PVLSE 1.5.2 Windows x64
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publicar-152.yml']
+permissions:
+  contents: write
+jobs:
+  windows:
+    if: github.repository == 'peerkmusic-create/PVLSE'
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Compilar, probar y verificar el ZIP de reparación
+        shell: pwsh
+        run: ./seguridad/1.5.2/windows.ps1
+      - name: Preparar la versión para su revisión
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $zip = Join-Path $env:RUNNER_TEMP 'pvlse152/PVLSE_1.5.2.zip'
+          gh release create v1.5.2 "$zip" --draft --target "$env:GITHUB_SHA" --title "PVLSE 1.5.2 · Reparación de seguridad" --notes-file seguridad/1.5.2/release.md
+          if ($LASTEXITCODE -ne 0) { throw 'Error al preparar el borrador' }
