@@ -26,7 +26,10 @@ jobs:
           $status | Select-Object AntivirusSignatureVersion,AntivirusSignatureAge | Format-List
           $ok = $true
           foreach ($item in $files) {
-            $result = & $mp -Scan -ScanType 3 -File $item
+            # Análisis de solo lectura del artefacto en un agente desechable.
+            # Incluir archivos comprimidos y omitir las exclusiones del agente.
+            # Documentación: https://learn.microsoft.com/defender-endpoint/command-line-arguments-microsoft-defender-antivirus
+            $result = & $mp -Scan -ScanType 3 -File $item -DisableRemediation
             $result
             if ($LASTEXITCODE -ne 0 -or "$result" -notmatch 'found no threats') { $ok = $false }
           }
