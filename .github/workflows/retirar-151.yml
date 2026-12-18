@@ -1,0 +1,26 @@
+name: Retirar la publicación de PVLSE 1.5.1
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/retirar-151.yml']
+permissions:
+  contents: write
+jobs:
+  retirar:
+    if: github.repository == 'peerkmusic-create/PVLSE'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Comprobar la huella y retirar únicamente el lanzamiento afectado
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          endpoint='repos/peerkmusic-create/PVLSE/releases/486995177'
+          gh api "$endpoint" | jq -e '
+            .tag_name == "v1.5.1" and .id == 486995177 and
+            (.assets | length) == 1 and
+            .assets[0].id == 897991189 and
+            .assets[0].name == "PVLSE_1.5.1_Actualizacion.exe" and
+            .assets[0].digest == "sha256:6f89d9c23cfa33f9a5f308260e6875996c3ccedd13bf3e47d8a1a5c03d7ac8cc"'
+          gh api --method DELETE "$endpoint"
