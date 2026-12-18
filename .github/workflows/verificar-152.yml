@@ -1,0 +1,49 @@
+name: Verificar y publicar PVLSE 1.5.2
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/verificar-152.yml']
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'peerkmusic-create/PVLSE'
+    runs-on: windows-2022
+    timeout-minutes: 8
+    steps:
+      - name: Validar el borrador y descargar exclusivamente el paquete comprobado
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $release = gh api repos/peerkmusic-create/PVLSE/releases/488572449 | ConvertFrom-Json
+          if (-not $release.draft -or $release.tag_name -ne 'v1.5.2' -or $release.target_commitish -ne '2f11333a8dcba8d5e089fe8e46ddc8c13d079a42' -or $release.assets.Count -ne 1 -or $release.assets[0].digest -ne 'sha256:2828fd1a40c2699cf8e3638fdd218720e44af128b1a159211510aabc905425d8') { throw 'Borrador no reconocido' }
+          gh release download v1.5.2 -R peerkmusic-create/PVLSE -p PVLSE_1.5.2.zip
+          if ($LASTEXITCODE -ne 0) { throw 'No se pudo obtener el paquete' }
+      - name: Comprobar el ZIP y sus archivos con Microsoft Defender
+        shell: pwsh
+        run: |
+          $sha='2828fd1a40c2699cf8e3638fdd218720e44af128b1a159211510aabc905425d8'
+          $zip=(Resolve-Path PVLSE_1.5.2.zip).Path
+          if ((Get-FileHash $zip).Hash -ne $sha) { throw 'ZIP alterado' }
+          $dir=Join-Path $env:RUNNER_TEMP 'evaluacion'
+          Expand-Archive -LiteralPath $zip -DestinationPath $dir
+          $status=Get-CimInstance -Namespace root/Microsoft/Windows/Defender -ClassName MSFT_MpComputerStatus
+          $status | Select-Object AntivirusEnabled,RealTimeProtectionEnabled,AntivirusSignatureVersion,AntivirusSignatureAge,RebootRequired | Format-List
+          $mp=Join-Path $env:ProgramFiles 'Windows Defender\MpCmdRun.exe'
+          foreach ($item in @($zip,$dir)) {
+            & $mp -Scan -ScanType 3 -File $item
+            if ($LASTEXITCODE -ne 0) { throw 'Examen de Defender sin completar' }
+          }
+          if (Get-CimInstance -Namespace root/Microsoft/Windows/Defender -ClassName MSFT_MpThreat | Where-Object IsActive) { throw 'Amenaza activa' }
+          if ((Get-FileHash $zip).Hash -ne $sha -or (Get-FileHash "$dir\PVLSE_1.5.2.exe").Hash -ne '27B09CDC98F5FA980CB48A015786E0E44975C7B7A5ED000AC765AC20D7042767' -or (Get-FileHash "$dir\Motor_1.5\PVLSE.exe").Hash -ne '7563EFAF45EEA453F80E8896DA11FF3DED3880FD5F2CA7A1777252AB64E25C63') { throw 'El contenido ha cambiado' }
+      - name: Publicar el ZIP verificado
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $endpoint='repos/peerkmusic-create/PVLSE/releases/488572449'
+          $release = gh api $endpoint | ConvertFrom-Json
+          if (-not $release.draft -or $release.tag_name -ne 'v1.5.2' -or $release.assets.Count -ne 1 -or $release.assets[0].digest -ne 'sha256:2828fd1a40c2699cf8e3638fdd218720e44af128b1a159211510aabc905425d8') { throw 'El borrador ha cambiado' }
+          gh api --method PATCH $endpoint -F draft=false -f make_latest=true --jq '.html_url'
+          if ($LASTEXITCODE -ne 0) { throw 'No se pudo publicar el ZIP' }
