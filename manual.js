@@ -2,7 +2,7 @@
 const q=s=>document.querySelector(s),search=q('#query'),area=q('#article'),side=q('.bookside'),toc=q('#toc'),steps=q('#steps');
 const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s*\+\s*/g,'+').replace(/\s+/g,' ').trim();
 const make=(parent,tag,text,href)=>{const a=document.createElement(tag);a.textContent=text;if(href)a.href=href;parent.append(a);return a};
-const intro={id:'novedades',g:'Inicio',t:'Novedades de PVLSE 1.5.1',h:'<p>Guarda el proyecto y cierra PVLSE. Si es tu primera instalación, instala primero PVLSE 1.5. Ejecuta PVLSE_1.5.1_Actualizacion.exe. Si vuelves a abrir el actualizador, podrás restaurar la versión anterior.</p>'};
+const intro={id:'novedades',g:'Inicio',t:'Novedades de PVLSE 1.5.1',h:'<p>Descarga de la 1.5.1 suspendida por revisión de seguridad. No ejecutes el actualizador, tampoco para restaurar la versión anterior.</p>'};
 const base=[chapters[0],intro,...chapters.slice(1)];
 const index=new Map(),plain=document.createElement('div');
 for(const c of base){plain.innerHTML=c.h;index.set(c.id,normalize(c.t+' '+c.g+' '+plain.textContent+' '+Array.from(plain.querySelectorAll('p,li,h2,b,span,td'),l=>l.textContent).join(' ')))}
@@ -86,5 +86,5 @@ function apply(data,msg=''){
  q('#edition').textContent='PVLSE / Windows x64'+(data.length?' / '+data[0].tag_name:'');
  if(current?.href||location.hash.startsWith('#release-')||current===intro||!current||topics[current.id]){const was=side.classList.contains('expanded');render(false);if(was)expand(true)}else nav()
 }
-apply([{id:151,tag_name:'v1.5.1',name:'PVLSE 1.5.1',body:'En Arrangement, coloca el puntero sobre el punto que quieres ampliar y usa Ctrl + rueda. El zoom llega a 131.072 píxeles por negra. Con la rejilla activa, mantén Alt al seleccionar para ajustar los extremos a muestras. Los separadores distinguen los clips contiguos. Mejora el borrado de fragmentos, la consolidación, la duplicación, el ajuste de loops al tempo y el inicio de los clips de audio. Los envíos están junto al máster.'},{id:15,tag_name:'v1.5',name:'PVLSE 1.5',body:'El piano roll cambia las franjas con el zoom de Arrangement. Se recuperan los editores de los instrumentos y se corrige el reinicio del control Donk en Tripaloski Generator. Guarda el proyecto y cierra PVLSE antes de actualizar.'}]);
+apply([{id:151,tag_name:'v1.5.1',name:'PVLSE 1.5.1 · En revisión',body:'En Arrangement, coloca el puntero sobre el punto que quieres ampliar y usa Ctrl + rueda. El zoom llega a 131.072 píxeles por negra. Con la rejilla activa, mantén Alt al seleccionar para ajustar los extremos a muestras. Los separadores distinguen los clips contiguos. Mejora el borrado de fragmentos, la consolidación, la duplicación, el ajuste de loops al tempo y el inicio de los clips de audio. Los envíos están junto al máster.'},{id:15,tag_name:'v1.5',name:'PVLSE 1.5',body:'El piano roll cambia las franjas con el zoom de Arrangement. Se recuperan los editores de los instrumentos y se corrige el reinicio del control Donk en Tripaloski Generator. Guarda el proyecto y cierra PVLSE antes de actualizar.'}]);
 render(!!location.hash);
