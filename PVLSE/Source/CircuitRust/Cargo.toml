@@ -1,0 +1,16 @@
+[package]
+name = "pvlse-circuit"
+version = "0.4.0"
+edition = "2024"
+rust-version = "1.90"
+license = "GPL-3.0-only"
+[workspace]
+[lib]
+crate-type = ["staticlib"]
+[dependencies]
+orb-engine = { path = "../../third_party/OpenRB338/orb-engine" }
+rbs = { path = "../../third_party/OpenRB338/rbs" }
+[profile.release]
+opt-level = 3
+codegen-units = 1
+lto = "thin"

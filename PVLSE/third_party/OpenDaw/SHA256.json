@@ -1,0 +1,9 @@
+{
+  "UPSTREAM.json": "f61d1024ae45877c2426cfb950e72c35edc53f9b70349a70b1d8a9d394b66acf",
+  "ADAPTATION.md": "a93d075d0d6bec4f508165b8334f4a66715c2b7f4ccbf31c13646c56877e9eeb",
+  "LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+  "src/engine/EditManager.h": "6ef321bdb1f617967b01c61c4c2de9a571fc97f8875c75f330f4a3d0ef0ea32c",
+  "src/engine/EditManager.cpp": "5e7ca4cf0275af7c89131ec353d36531be5d4ce38975a2d1011f3316fa243982",
+  "src/ui/timeline/TakeLanes.h": "369f080d92b7162d7c5b001516e6f89f395647c4f98ab123eb86283ecc54fc8a",
+  "src/ui/timeline/TakeLanes.cpp": "0d84c1c72fecd335d85c2ce41d954f9746d3d92cbf8b9db8aa93fdf365275124"
+}

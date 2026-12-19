@@ -1,0 +1,16 @@
+PASS Diálogo de exportación abre con la selección musical y ajustes PCM
+PASS Stems habilitan retornos y máster; FLAC limita la profundidad
+PASS WAV flotante desactiva el dither
+PASS Máster MIDI Kick + Acid a WAV y MP3 320 kb/s /  2 archivos · 6.857 s · pico -3.76 dBFS
+PASS Clip de audio con proxy creado después de preparar el render / pico 0.300000
+PASS Fundido de velocidad con proxy creado después de preparar el render / pico 0.300000
+PASS Pista de audio a 96 kHz y 32 bits con inicio distinto de cero / 
+PASS El stem con máster respeta el fader de -6 dB / 0.50119
+PASS AIFF mono normalizado a 0 dBFS y duración exacta / 
+PASS FLAC 24 bits con dither rectangular / 
+PASS Silencio digital detectado antes de publicar; se conserva el WAV anterior
+PASS El retorno contiene el envío de -6 dB sin sumar la pista seca / 0.50119 
+PASS Lote de pista, retorno, bus y máster con ruteo del proyecto intacto / 
+PASS Render como loop escribe la segunda pasada con el eco del final al principio / 
+PASS Un archivo fuente ausente identifica su clip antes de renderizar
+FAILURES 0

@@ -1,0 +1,140 @@
+auto& ui=*fl;
+auto& dm=engine.getDeviceManager();
+auto& host=dm.getHostedAudioDeviceInterface();
+te::HostedAudioDeviceInterface::Parameters config;
+config.sampleRate=48000;config.blockSize=256;config.inputChannels=0;config.outputChannels=2;
+host.initialise(config);host.prepareToPlay(48000,256);dm.dispatchPendingUpdates();
+auto pump=[](int ms){MessageManager::getInstance()->runDispatchLoopUntil(ms);};
+setVisible(true);setSize(1800,1020);newProject(true);stopTimer();showFLoops();
+arrangementGrid=GridSettings();leftBeat=0;pxBeat=24;scrollVertical(0);
+setTrackBaseHeight(0,95);setTrackBaseHeight(1,95);resized();
+auto key=[&](int code,int mods=ModifierKeys::ctrlModifier){return keyPressed(KeyPress(code,mods,0),&timeline);};
+auto input=[&](Point<float> pt,Point<float> origin,int mods,int clicks=1){
+    const auto now=Time::getCurrentTime();
+    return MouseEvent(Desktop::getInstance().getMainMouseSource(),pt,ModifierKeys(mods),1,0,0,0,0,
+        &timeline,&timeline,now,origin,now,clicks,pt!=origin);
+};
+auto gesture=[&](Point<float> from,Point<float> to,int mods=0){
+    timeline.mouseDown(input(from,from,mods|ModifierKeys::leftButtonModifier));
+    if(from!=to)timeline.mouseDrag(input(to,from,mods|ModifierKeys::leftButtonModifier));
+    timeline.mouseUp(input(to,from,mods));
+};
+auto pos=[&](double beat,int row,int offset=43){return Point<float>{xAt(beat),float(trackY(row)+offset)};};
+auto photo=[&](String name){
+    FileOutputStream out(dir.getChildFile(name+".png"));out.setPosition(0);out.truncate();
+    return PNGImageFormat().writeImageToStream(createComponentSnapshot(getLocalBounds()),out);
+};
+check(ui.isVisible()&&timeline.isVisible()&&timeline.getBounds()==ui.viewport&&ui.tool==4,"La Playlist aloja Timeline en modo seleccion");
+check(getComponentAt(timeline.getPosition()+pos(2,0).roundToInt())==&timeline,"El raton llega a la linea de tiempo visible");
+gesture(pos(2,0),pos(2,0));
+check(ui.isVisible()&&!ui.patMode&&selected.size()==1&&!selectionIsRange&&windows.isEmpty(),"Clic en cuerpo de clip sin cambio de vista ni VST");
+auto& transport=edit->getTransport();
+check(key('L')&&transport.looping&&std::abs(beats(transport.getLoopRange().getEnd())-16)<.001,"Ctrl+L sobre un clip entero");
+gesture(pos(3,0),pos(9,1));
+check(selectionIsRange&&selA==3&&selB==9&&rangeFirst==0&&rangeLast==1&&selected.size()==2,"Seleccion temporal dentro de dos pistas");
+check(key('L')&&transport.looping&&std::abs(beats(transport.getLoopRange().getStart())-3)<.001
+      &&std::abs(beats(transport.getLoopRange().getEnd())-9)<.001,"Ctrl+L aplica el tramo");
+check(photo("FLoops_Seleccion"),"Captura de la seleccion");
+gesture({xAt(9),27},{xAt(11),27});
+check(std::abs(beats(transport.getLoopRange().getEnd())-11)<.001,"Redimensionar franja por la derecha");
+gesture({xAt(7),27},{xAt(9),27});
+check(std::abs(beats(transport.getLoopRange().getStart())-5)<.001,"Mover la franja completa");
+key('L');check(!transport.looping,"Desactivar loop con Ctrl+L");
+gesture(pos(4,0,10),pos(4,0,10));key('C');
+check(!clipboard.isEmpty()&&!ui.channelCopy.isValid(),"Ctrl+C copia clips, sin tocar el rack");
+auto* track0=tracksList()[0];auto before=track0->getClips().size();
+key('D');check(track0->getClips().size()==before+1,"Ctrl+D duplica el clip");
+key(KeyPress::deleteKey,0);check(track0->getClips().size()==before,"Supr borra el duplicado");
+key('Z');check(track0->getClips().size()==before+1,"Ctrl+Z recupera el clip");
+key('Y');check(track0->getClips().size()==before,"Ctrl+Y rehace");
+gesture(pos(3,0,10),pos(3,0,10));marker=4;key('E');
+check(track0->getClips().size()==2,"Ctrl+E divide");
+selected.clear();for(auto* c:track0->getClips())selected.add(c);
+key('J');check(track0->getClips().size()==1,"Ctrl+J consolida");
+bool snap0=snap;key('4');check(snap!=snap0,"Ctrl+4 cambia la rejilla visible");key('4');
+key('A',0);check(automation,"A activa la automatizacion");key('A',0);
+const auto pt=pos(3,0,10);timeline.mouseDoubleClick(input(pt,pt,0,2));
+check(ui.isVisible()&&showDetail&&detailMidi&&piano.isVisible()&&!ui.dock.isEmpty(),"Doble clic MIDI abre editor dentro de F Loops");
+photo("Piano_Dock");ui.closeDock();
+#include "FLoops044.h"
+ui.toggle(FLoops::PianoPane,true);
+auto overlap=ui.viewport.getIntersection(ui.panels[FLoops::PianoPane].r);
+check(!overlap.isEmpty()&&getComponentAt(overlap.getCentre())==&ui,"El piano flotante recibe el clic sobre la Playlist");
+ui.toggle(FLoops::PianoPane);setSize(1280,800);resized();
+check(contentWidth()>=200&&trackAreaBottom()>128&&ui.viewport.getRight()<=1280,"Geometria a 1280 x 800");
+photo("FLoops_1280");setSize(1800,1020);ui.maximise(FLoops::Playlist);
+check(contentWidth()>1000,"Maximizar Playlist");photo("FLoops_Max");ui.maximise(FLoops::Playlist);
+ui.leave(true);check(deck->live&&!flLayout&&!timeline.isVisible()&&mixer->isVisible(),"Live recupera su propia vista");photo("Live");showFLoops();check(timeline.isVisible()&&ui.isVisible(),"Entrada desde Live");
+ui.leave(false);check(timeline.isVisible()&&!flLayout&&!ui.isVisible(),"Restaurar Arrangement original");
+
+check(contentWidth()==timeline.getWidth()-Main::headerWidth&&mixer->isVisible()&&ui.trackColumn.isEmpty(),"Arrangement recupera cabeceras a la derecha y mezclador");
+photo("Arrangement");
+auto base=dir.getChildFile("Origen");auto destination=dir.getChildFile("Entrega");auto moved=dir.getChildFile("Otro PC");
+base.createDirectory();destination.createDirectory();
+auto first=base.getChildFile("A/Kick.wav"),second=base.getChildFile("B/Kick.wav");
+first.getParentDirectory().createDirectory();second.getParentDirectory().createDirectory();
+auto kit=ui.defaultKit().findChildFiles(File::findFiles,false,"*.wav");kit.sort();
+if(kit.size()<3){check(false,"No hay kit");return 1;}
+kit[0].copyFileTo(first);kit[1].copyFileTo(second);
+newProject(false);stopTimer();selectTrack(0);
+auto* audio=tracksList()[0];
+{
+    auto w=audio->insertWaveClip("Audio",first,{{TP(0),TP(.16)},TD(0)},false);
+    w->setAutoTempo(false);captureTake(*audio,*w);
+    auto w2=audio->insertWaveClip("Otro",second,{{TP(.45),TP(.58)},TD(0)},false);
+    w2->setAutoTempo(false);
+    ValueTree link("PVLSE_LINKED_PRINT");link.setProperty("file",first.getFullPathName(),nullptr);audio->state.addChild(link,-1,nullptr);
+    auto* sampleTrack=tracksList()[1];
+    auto sampler=edit->getPluginCache().createNewPlugin(te::SamplerPlugin::xmlTypeName,{});
+    sampleTrack->pluginList.insertPlugin(sampler,0,nullptr);
+    dynamic_cast<te::SamplerPlugin*>(sampler.get())->addSound(second.getFullPathName(),"Kick",0.,.05,0.);
+}
+showFLoops();pxBeat=120;leftBeat=0;scrollVertical(0);resized();
+photo("AudioFL");auto audioPos=pos(.18,0,10);timeline.mouseDoubleClick(input(audioPos,audioPos,0,2));
+check(ui.isVisible()&&clipEditor.isVisible()&&audioClip(),"Doble clic de audio mantiene F Loops");photo("Audio_Dock");ui.closeDock();
+auto old=base.getChildFile("Uno.pvlse"),to=destination.getChildFile("Dos.pvlse");
+check(saveCollected(old)&&old.existsAsFile(),"Primer guardado");
+check(saveCollected(to)&&to.existsAsFile(),"Guardar como desde F Loops");
+auto targetMedia=projectMedia::folder(to);
+check(targetMedia.getNumberOfChildFiles(File::findFiles,"*.wav")==2,"Nombres iguales, datos diferentes y referencias compartidas");
+check(save(false)&&targetMedia.getNumberOfChildFiles(File::findFiles,"*.wav")==2,"Guardar otra vez sin duplicados");
+check(!to.loadFileAsString().contains(base.getFullPathName()),"Sin dependencia de la ruta antigua");
+newProject(false);stopTimer();
+check(base.moveFileTo(dir.getChildFile("Original fuera de ruta"))&&destination.moveFileTo(moved),"Traslado sin acceso a los originales");
+load(moved.getChildFile(to.getFileName()));stopTimer();pump(100);
+auto* restored=tracksList()[0];auto* s=tracksList()[1]->pluginList.findFirstPluginOfType<te::SamplerPlugin>();
+auto source=[&](ValueTree n,Identifier field=te::IDs::source){
+    auto path=n[field].toString();
+    if(path.isEmpty()||File::isAbsolutePath(path))return File();
+    return te::SourceFileReference::findFileFromString(*edit,path);
+};
+auto files=restored->getClips();
+check(files.size()==2&&source(files[0]->state).hasIdenticalContentTo(kit[0])&&source(files[1]->state).hasIdenticalContentTo(kit[1]),"Los dos clips recuperan el audio correcto");
+check(s&&source(s->state.getChildWithName(te::IDs::SOUND)).hasIdenticalContentTo(kit[1]),"Sampler normal resuelto en el nuevo equipo");
+check(archivedAudioStates().size()==1&&source(archivedAudioStates()[0]).hasIdenticalContentTo(kit[0]),"Toma recuperable");
+check(source(restored->state.getChildWithName("PVLSE_LINKED_PRINT"),"file").hasIdenticalContentTo(kit[0]),"Impresion vinculada recuperable");
+check(ui.isVisible()&&timeline.isVisible(),"Restaurar vista al abrir el proyecto trasladado");
+auto failDir=dir.getChildFile("NoEsCarpeta_Media");failDir.replaceWithText("test");
+auto failTarget=dir.getChildFile("NoEsCarpeta.pvlse");failTarget.replaceWithText("original");
+check(!saveCollected(failTarget)&&failTarget.loadFileAsString()=="original"&&project==moved.getChildFile(to.getFileName()),"Fallo de copia mantiene el proyecto anterior");
+{
+    const auto sample=kit[2];
+    ValueTree freeze("PVLSE_FREEZE"),rack("PLUGIN"),absent("AUDIOCLIP");
+    freeze.setProperty("file",sample.getFullPathName(),nullptr);
+    rack.setProperty("adgBase",sample.getParentDirectory().getFullPathName(),nullptr);
+    auto doc=std::make_unique<XmlElement>("SampleParts");
+    doc->createNewChildElement("FileRef")->createNewChildElement("RelativePath")->setAttribute("Value",sample.getFileName());
+    rack.setProperty("adgXML",doc->toString(),nullptr);
+    const auto missing=dir.getChildFile("NoDisponible.wav").getFullPathName();
+    absent.setProperty(te::IDs::source,missing,nullptr);
+    projectMedia::Collection probe(*edit,project,dir.getChildFile("Referencias.pvlse"));
+    probe.scan(rack);probe.scan(freeze);probe.scan(absent);probe.apply(true);
+    auto local=parseXML(rack["adgXML"].toString());
+    auto* entry=local?local->getChildByName("FileRef"):nullptr;
+    auto* rel=entry?entry->getChildByName("RelativePath"):nullptr;
+    auto root=dir.getChildFile(rack["adgBase"].toString());
+    check(rel&&root==probe.media&&root.getChildFile(rel->getStringAttribute("Value")).hasIdenticalContentTo(sample),"Muestra del rack con ruta relativa");
+    check(!File::isAbsolutePath(freeze["file"].toString())&&dir.getChildFile(freeze["file"].toString()).hasIdenticalContentTo(sample),"Referencia de audio congelado");
+    check(probe.missing.size()==1&&probe.missing[0]==missing&&absent[te::IDs::source].toString()==missing,"Medio ausente identificado sin borrar su referencia");
+}
+report.add("FAILURES "+String(fails));dir.getChildFile("validation.txt").replaceWithText(report.joinIntoString("\n"));return fails?1:0;

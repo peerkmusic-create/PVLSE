@@ -1,0 +1,44 @@
+PASS Full recovery commit
+PASS View-only commit
+PASS View and exact audible checkpoint restored
+PASS Stale cursor cannot replace a newer checkpoint
+PASS Stereo anchor on right channel: 7 ms to 18 ms gives -11 ms
+PASS Duplicated notes acquire distinct stable identities
+PASS Sidechain render generated
+PASS Sidechain attenuates program without summing dry key: 0.002161 / 0.028284
+PASS Linked print created muted alongside original
+PASS 140 to 146 BPM: split/reverse regenerate and old audio survives
+PASS Acid Engine 180 ms decay, synced eighth-note echo and Kick Engine instantiated
+PASS Editable MIDI-only 140 BPM Acid/Kick sidechain project saved
+PASS Acid 140 to 146 BPM: edited MIDI and kick, repeated fragment and reversed beat retained
+PASS Native Acid/Kick regenerated audio. RMS and difference: 0.03427 / 0.06518
+PASS VST3 real de regresion descubierto por el formato JUCE
+PASS VST3 externo instanciado con parametros del procesador
+PASS Parametro automatizable expuesto por el VST3 en el host
+PASS Notificacion manual del VST3 selecciona carril y llega al parametro de PVLSE
+PASS Curva del host devuelve el valor interpolado al parametro VST3
+PASS Lectura de automatizacion no se confunde con un movimiento manual
+PASS Parametro habilitado despues de cargar aparece con su nombre actualizado
+PASS Actualizar parametros conserva referencias, carriles y curvas existentes
+PASS Parametro habilitado dinamicamente recibe movimientos posteriores
+PASS Audio procesado por el VST3 cambia de nivel siguiendo la curva
+PASS Reabrir proyecto recupera instancia VST3
+PASS Reabrir recupera curva VST3 y referencia de carril por ID
+PASS Eliminar plugin con un cambio pendiente no deja parametro colgante
+PASS VST3 se inserta en Master y abre controles con transporte activo
+PASS Cambio VST3 del Master selecciona su area de automatizacion
+PASS Escritura de automatizacion captura gestos VST3 durante reproduccion en Master
+PASS Proyecto conserva automatizacion grabada del VST3 en Master
+PASS Eliminar VST3 del Master libera editor y procesador
+PASS Probe has one VST3 class
+PASS Eight actual VST3 instances loaded on independent tracks
+PASS Gain by instance 1
+PASS Gain by instance 2
+PASS Gain by instance 3
+PASS Gain by instance 4
+PASS Gain by instance 5
+PASS Gain by instance 6
+PASS Gain by instance 7
+PASS Gain by instance 8
+PASS Eight VST3 gains and isolated change at 48 kHz/256 offline. A/B/unity/silence: 0.16000 / 0.19539 / 0.07079 / 0.00000
+FAILURES 0

@@ -1,0 +1,32 @@
+PASS Mixer contains track, return and master faders
+PASS Arrangement gain propagates to the matching strip
+PASS Mixer changes the actual track parameter
+PASS Undo restores the track gain
+PASS Redo restores the mixer gesture
+PASS Bottom fader position mutes the signal
+PASS Reorder keeps the mix parameter associated with its track
+PASS Mixer toggles from its normal entry point and retains height
+PASS Peak RMS and one-sample impulse 44100/64
+PASS Peak RMS and one-sample impulse 44100/256
+PASS Peak RMS and one-sample impulse 44100/1024
+PASS Peak RMS and one-sample impulse 48000/64
+PASS Peak RMS and one-sample impulse 48000/256
+PASS Peak RMS and one-sample impulse 48000/1024
+PASS Full signal path at unity and -6 dB: -18.00000 / -24.00000 dBFS
+PASS Open and closed mixer render identical samples and preserve empty right channel
+PASS Editor fixture is a real VST3
+PASS Two separate VST editors opened
+PASS Both windows contain their VST3-provided editor
+PASS Two editors open at staggered positions
+PASS Both editors remain visible when focusing the arrangement and mixer
+PASS Manual group command hides both editors
+PASS Manual group command restores both editors
+PASS Manual hide affects only the requested editor
+PASS Reopen reuses the same editor
+PASS Removing one instance retains the other window
+PASS Per-instance buffers match shared-pool data 1
+PASS Per-instance buffers match shared-pool data 2
+PASS Per-instance buffers match shared-pool data 3
+PASS Per-instance buffers match shared-pool data 4
+PASS Per-instance buffers match shared-pool data 5
+FAILURES 0

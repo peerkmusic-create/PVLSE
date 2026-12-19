@@ -1,0 +1,9 @@
+{
+  "repo": "LMMS/lmms",
+  "commit": "6b00eab040d8d51320cbaab32f54f7584b5cfe00",
+  "files": [
+    "LICENSE.txt",
+    "src/core/InstrumentFunctions.cpp",
+    "include/InstrumentFunctions.h"
+  ]
+}

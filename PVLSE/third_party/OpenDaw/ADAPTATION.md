@@ -1,0 +1,3 @@
+OpenDaw — glenwrhodes/OpenDaw, commit 43f6f378dafe8f137f28049d19655207a4109adf. GPL-3.0.
+
+PVLSE toma como referencia el flujo de render, congelación, registro de tomas y promoción de regiones de EditManager. La implementación JUCE añade estados completos de clips con IDs nuevos, claves UUID por toma, edición con historial, fades cortos, recogida de medios y persistencia. Los originales de referencia se conservan sin modificaciones. La UI Qt/TakeLanes no se enlaza: los carriles de Source/TakeTools.cpp.h se dibujan en la interfaz JUCE propia. No se declara equivalente todo el flujo de grabación de OpenDaw.

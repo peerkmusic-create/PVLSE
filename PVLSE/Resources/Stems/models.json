@@ -1,0 +1,7 @@
+{
+  "schema":1,"pipeline":"pvlse-stems-1.0.0",
+  "models":{
+    "scnet":{"filename":"scnet.int8.onnx","sha256":"98228931494151762a1c4ab1ec7899a894b1f81fd4a509921a9d2f9bacc50845","repo":"audiojs/scnet","revision":"e71bcdb42bce1d62b7fae25ba90fcbcf90f73f46","license":"MIT","rate":44100,"channels":2,"fft":4096,"hop":1024,"frames":476,"segment":485100,"stride":0.25,"sources":["drums","bass","other","vocals"]},
+    "mel-roformer":{"filename":"mel-roformer.fp16.onnx","sha256":"adcbbb826f12453fbb86652b503242d565a9c81cdef1bca2fe0e54752eba91ef","repo":"audiojs/mel-roformer","revision":"c1aba02c00a0bee852d6754fe6ede8164f90a4b3","license":"MIT","rate":44100,"channels":2,"fft":2048,"hop":441,"frames":801,"segment":352800,"stride":0.5,"sources":["vocals"]}
+  }
+}

@@ -1,0 +1,17 @@
+[workspace]
+resolver = "3"
+members = ["crates/dsp"]
+[workspace.package]
+version = "0.20.1"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.90"
+repository = "https://github.com/storytold/soundcraft"
+[workspace.dependencies]
+serde = { version = "1", features = ["derive", "rc"] }
+log = "0.4"
+rustfft = "6"
+proptest = "1"
+serde_json = "1"
+[workspace.lints.rust]
+unsafe_code = "forbid"

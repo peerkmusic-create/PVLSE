@@ -1,0 +1,7 @@
+SoundCraft v0.20.1
+https://github.com/storytold/soundcraft
+Commit: a52bbdccbe15342f44e0de1906bf71a621e7a68f
+Copyright (c) 2026 ArtCraft Team and the SoundCraft contributors
+Selected upstream source retained for provenance; adapted C++ is in Source/SoundCraftAdapted.h and Source/Loudness.h; integration in Source/EditingTools.cpp.h.
+PVLSE elects the MIT licence for these adaptations.
+Source archive SHA256: f0ebdb92df0e25806ec7e4678e054e88f49dd4f2e0084d251dbac2c147ec4393

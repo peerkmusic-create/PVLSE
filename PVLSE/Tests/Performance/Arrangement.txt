@@ -1,0 +1,20 @@
+PASS La biblioteca ancha muestra categorias y contenido en dos columnas
+PASS El divisor interior mueve la columna de resultados
+PASS Se cierra la biblioteca y se conserva el borde izquierdo
+PASS Se reabre y dimensiona la biblioteca desde el mismo borde
+PASS El borde derecho abre la biblioteca en el ancho arrastrado
+PASS El panel derecho se cierra y mantiene el tirador accesible
+PASS El panel inferior se cierra por completo y su borde ocupa todo el ancho
+PASS Con 28 pixeles de apertura ya aparecen los modulos
+PASS El arrastre inferior descubre los modulos bajo todo el arreglo y la biblioteca
+PASS Arrastrar al cuerpo de otra pista inserta el efecto solo en esa pista
+PASS Soltar un efecto en el retorno A usa su cadena
+PASS Soltar un efecto en Main usa la cadena master
+PASS Un instrumento en Main conserva las cadenas y el numero de pistas
+PASS El margen vacio crea una pista con el efecto
+FAIL Siksless abre su interfaz flotante al insertarse desde la biblioteca
+PASS La insercion reabre la cadena inferior y presenta el modulo
+PASS Un loop de 120 BPM soltado sobre audio entra en su pista a tempo y cuantizado
+PASS Soltar un clip de audio en retorno preserva su cadena
+PASS Captura del Arrangement, biblioteca, retornos y modulo inferior
+PASS La captura del DAW contiene los siete colores del video en las cabeceras a toda altura

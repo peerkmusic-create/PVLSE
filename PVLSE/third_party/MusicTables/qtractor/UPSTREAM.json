@@ -1,0 +1,9 @@
+{
+  "repo": "rncbc/qtractor",
+  "commit": "fc612cdfae2e61f8da03e3f060383c1c0f35d21d",
+  "files": [
+    "COPYING",
+    "src/qtractorMidiEditor.cpp",
+    "src/qtractorMidiEditTime.cpp"
+  ]
+}

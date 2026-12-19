@@ -1,0 +1,916 @@
+PVLSE 0.5.12
+
+Pruebas de integración ejecutadas en Linux con salida ALSA virtual y VST3 de regresión. 911 comprobaciones superadas, incluidas 62 comprobaciones específicas de voz. La prueba independiente del intérprete bilingüe pasó con el resultado «454 parser checks, 0 failures». Estas pruebas inyectan transcripciones y estados en el DAW real y comprueban los cambios que se producen en el proyecto. La captura física y el reconocimiento de palabras acústicas con SAPI y un micrófono de Windows quedan pendientes de prueba en ese sistema.
+
+PASS Diálogo de exportación abre con la selección musical y ajustes PCM
+PASS Stems habilitan retornos y máster; FLAC limita la profundidad
+PASS WAV flotante desactiva el dither
+PASS Máster MIDI Kick + Acid a WAV y MP3 320 kb/s /  2 archivos · 6.857 s · pico -3.76 dBFS
+PASS Clip de audio con proxy creado después de preparar el render / pico 0.300000
+PASS Fundido de velocidad con proxy creado después de preparar el render / pico 0.300000
+PASS Pista de audio a 96 kHz y 32 bits con inicio distinto de cero / 
+PASS El stem con máster respeta el fader de -6 dB / 0.50119
+PASS AIFF mono normalizado a 0 dBFS y duración exacta / 
+PASS FLAC 24 bits con dither rectangular / 
+PASS Silencio digital detectado antes de publicar; se conserva el WAV anterior
+PASS El retorno contiene el envío de -6 dB sin sumar la pista seca / 0.50119 
+PASS Lote de pista, retorno, bus y máster con ruteo del proyecto intacto / 
+PASS Render como loop escribe la segunda pasada con el eco del final al principio / 
+PASS Un archivo fuente ausente identifica su clip antes de renderizar
+PASS La automatización del VST3 del máster modifica el WAV exportado / 
+PASS El modo voz y el selector de idioma caben en la barra superior a 1280 y 1600 px
+PASS El modo apagado ignora la apertura y las frases de una escucha anterior
+PASS El interruptor queda en apertura sin ejecutar frases antes de recibir el micro listo
+PASS La barra distingue apertura y escucha y mantiene encendido el interruptor
+PASS En español la frase recibida cambia el tempo real del proyecto a 140 BPM
+PASS Una frase desconocida deja el transporte y el proyecto intactos
+PASS Una frase compuesta parcialmente desconocida no ejecuta su primer comando
+PASS Captura de la barra de voz con el evento de micro listo simulado
+PASS Cambiar el idioma durante la escucha espera al nuevo reconocedor
+PASS En inglés una sola frase ajusta el tempo y arranca el transporte
+PASS La orden de parada detiene el transporte
+PASS La desconexion del micro apaga la escucha y descarta frases posteriores
+PASS Cancelar la apertura descarta el evento de micro listo y la orden tardia
+PASS Voz ajusta el tempo real del proyecto
+PASS Tempo y tono no admitidos dejan intacto el proyecto
+PASS Voz crea una pista MIDI con el instrumento PEERK BASS 01
+PASS El bajo contiene Do1 en el cursor, con una negra de duracion
+PASS El corte de agudos de una orden compuesta se aplica al nuevo canal
+PASS Filtro paso bajo a 3200 Hz despues del instrumento y fuera del master
+PASS Segundo recorte reutiliza EQ 8 sin perder el filtro anterior
+PASS Deshacer el segundo recorte conserva la nota y el primer recorte
+PASS Render WAV del bajo creado por voz con su nota y filtro insertado produce audio
+PASS El master recibe su propio filtro al seleccionarlo
+PASS Una frecuencia fuera de rango no modifica el master
+PASS Voz inserta el efecto seleccionado en la biblioteca izquierda
+PASS El archivo elegido mas recientemente en el lateral derecho entra en una pista nueva en el cursor
+PASS Seleccionar pista por numero hablado
+PASS Seleccionar pista por nombre
+PASS El mute de una pista nombrada conserva el foco del canal
+PASS Mute y solo aceptan estados explicitos de pista
+PASS Pistas inexistentes no cambian el foco ni el mezclador
+PASS El fader del master admite decibelios hablados en ingles
+PASS El panorama del master admite porcentaje y lado
+PASS Deshacer recupera solo el ultimo control de mezcla editado por voz
+PASS Insertar un plugin del catalogo en la cadena del master
+PASS El parametro expuesto por el plugin usa todo su rango normalizado
+PASS El valor nativo se asigna al parametro indicado por nombre
+PASS Parametros ausentes o valores fuera de rango conservan el estado del plugin
+PASS Abrir la interfaz real del plugin por nombre
+PASS La orden de envio escribe la ganancia real de la ruta A
+PASS El cursor y el transporte se colocan al inicio del compas solicitado
+PASS Todas las entradas del catalogo resuelven su accion y grupo en ambos idiomas
+PASS Voz reconoce variantes naturales y rechaza frases desconocidas sin coincidencias parciales
+PASS La guia bilingue identifica los comandos que abren un dialogo
+PASS El catalogo ejecuta la creacion nativa de pistas MIDI
+PASS Crear clip por voz utiliza el cursor de Arrangement
+PASS Una orden de notas dirige el foco al piano roll y transpone la seleccion
+PASS Las ordenes de rejilla actuan sobre el editor en foco
+PASS Activar y desactivar el metronomo por voz es idempotente
+PASS La orden de localizador crea una referencia en el proyecto
+PASS El catalogo crea un canal de retorno real
+PASS Una orden especifica de pista no borra el canal anterior desde el master
+PASS Los botones visibles con igual nombre requieren desambiguacion
+PASS El nombre hablado acepta mayusculas y acentos
+PASS El boton visible recibe su callback real y el oculto no
+PASS Quedan fuera los controles desactivados o recortados por el contenedor
+PASS Una opcion compartida entre dos listas no modifica ninguna de ellas
+PASS Elegir una opcion en la lista indicada invoca su cambio una sola vez
+PASS El idioma y las ordenes musicales conservan su propio contexto
+PASS El prefijo de pulsacion en ingles resuelve el control
+PASS Una orden final de pulsacion genera un solo clic
+PASS Una ventana modal recibe el clic sin activar elementos del Arrangement
+PASS Copiar tiempo captura notas parciales, CC y SysEx del clip sin modificar la secuencia
+PASS Duplicar tiempo inserta el fragmento después de la selección y desplaza eventos posteriores
+PASS Los comandos de tiempo del piano respetan el Arrangement, el otro clip y los límites del bucle
+PASS Deshacer la duplicación del intervalo recupera eventos y propiedades en un solo paso
+PASS Cortar tiempo cierra el hueco, recorta notas sostenidas y respeta el extremo derecho
+PASS Pegar tiempo en el cursor de origen conserva velocidad, CC y SysEx
+PASS Ctrl+I abre silencio dentro del clip y separa una nota sostenida en sus dos extremos
+PASS Ctrl+Mayús+Supr elimina únicamente el intervalo temporal del clip en foco
+PASS Suprimir tiempo sin una selección de notas o tiempo no altera el proyecto
+PASS Pegar en el piano roll con una pista en el portapapeles no crea pistas ni reemplaza notas
+PASS Doble clic crea en el paso bajo el puntero incluso cerca de su final
+PASS Doble clic borra la nota
+PASS El borde derecho cambia ambas duraciones conservando sus diferencias
+PASS El borde izquierdo conserva el final del grupo
+PASS Ctrl al arrastrar tarde devuelve los originales a su inicio y selecciona sus copias
+PASS Una nota desplazada se mueve libre hasta cruzar la primera linea
+PASS Alt horizontal desactiva la rejilla durante el gesto
+PASS Alt vertical ajusta velocidad y conserva la altura
+PASS Clic en marcadores de un acorde distingue las alturas de velocidad
+PASS B dibuja cada paso intermedio y puede borrar desde el borde izquierdo
+PASS Alt bloquea altura al dibujar y el retroceso retrae los pasos de ese trazo
+PASS Al soltar una nota sobre la cola de otra de la misma altura se recorta la anterior
+PASS La cuchilla usa Ctrl para cuantizar y permite reposicionar un corte horizontal
+PASS El marcador fijo escala posiciones, duraciones y controlador MIDI del clip
+PASS Un paso de deshacer restaura todo el estiramiento
+PASS Cruzar un marcador fijo invierte el orden y conserva duraciones positivas
+PASS El tirador intermedio redistribuye los tiempos manteniendo ambos extremos
+PASS La pista congelada bloquea los marcadores de estiramiento
+PASS Velocidad numérica en la rejilla sin enfocar el carril
+PASS Velocidad, desviación y probabilidad usan valores independientes por nota
+PASS Ctrl+U en un silencio conserva las notas fuera del tramo
+PASS Ctrl+U en un tramo desplaza únicamente sus notas
+PASS Duplicar un compás conserva silencios inicial y final y selecciona su copia
+PASS Flecha desde fuera de rejilla alcanza el siguiente límite
+PASS Ctrl+E retiene color, mute, velocidad y desplaza la presión MPE del fragmento derecho
+PASS Ctrl mantenido y flecha aumenta el número de fragmentos
+PASS Ctrl mantenido y flecha reduce el número de fragmentos
+PASS Unir fragmentos recompone el tiempo de la expresión y mantiene los datos de la nota
+PASS Ctrl+Mayús+E divide el clip de Arrangement por los bordes del tramo del piano roll
+PASS QA de navegación tiene clip MIDI real
+PASS El cabezal MIDI señala la nota fuente en la primera y las siguientes vueltas de un bucle desplazado
+PASS El cursor selecciona la repetición accesible más cercana
+PASS El cursor coincide con los ataques MIDI que genera el motor en repeticiones sucesivas
+PASS Abrir el editor encuadra el bucle y su origen real
+PASS Un recorte por la izquierda conserva la posición del material MIDI
+PASS El zoom en la regla de notas encuadra solo las alturas elegidas
+PASS El zoom en la regla de tiempo encuadra el primer ataque y el último final seleccionados
+PASS X restaura las dos vistas previas en orden
+PASS Z utiliza el intervalo local seleccionado aun con otras notas en el clip
+PASS La escala sigue siendo exacta por debajo de un píxel por pulso
+PASS Ctrl y rueda mantienen el pulso bajo el ratón al ampliar
+PASS Alt y rueda amplían la altura de las teclas alrededor del puntero
+PASS El desplazamiento no pierde la última nota MIDI
+PASS La regla identifica el siguiente compás ternario y las semicorcheas
+PASS La vista general ocupa su propia franja y conserva el carril de velocidad
+PASS El borde derecho de la vista general cambia el zoom sin mover su borde izquierdo
+PASS Arrastrar el interior del selector desplaza el encuadre sin alterar su ancho
+PASS El borde izquierdo permite ampliar manteniendo fijo el final de la vista
+PASS Render WAV de dos vueltas omite 0 % y hace sonar la nota al 100 % en ambas
+PASS Comenzar el render dentro de una nota mantiene el silencio o recupera la voz sostenida
+PASS MIDI empareja Note On/Off, sortea cada vuelta y limita desviacion negativa al rango MIDI
+PASS MPE empareja Note On/Off, sortea cada vuelta y limita desviacion negativa al rango MIDI
+PASS Arrastrar el marcador de probabilidad al suelo fija 0 % y conserva la velocidad
+PASS Dibujar en el carril de probabilidad escribe 50 % en la seleccion
+PASS 32 e Intro, Arriba y Mayus+Abajo ajustan la probabilidad a 41 % sin transponer
+PASS Cambiar a velocidad recupera el carril y el valor original de la nota
+PASS La preescucha entra en la pista y el canal MIDI del clip con su velocidad
+PASS Cambio de altura y fin del gesto envian una sola liberacion por nota
+PASS El acorde conserva dinamica, omite notas mudas y libera cada voz al vencer la preescucha
+PASS Desactivar preescucha libera las voces y silencia tanto las notas como la seleccion
+PASS Cerrar el clip libera la nota en su canal de origen
+PASS Ctrl+clic en Arrangement mantiene los dos clips MIDI y el canal de edicion
+PASS Capas MIDI proyectan las tres repeticiones por compas, con offset y limites de loop
+PASS Clic en una nota de otra capa enfoca su pista y conserva la multiseleccion
+PASS Flecha edita exclusivamente la nota del clip enfocado
+PASS Cambiar foco mantiene la repeticion pulsada y permite navegar hasta el clip anterior
+PASS Segundo Ctrl+clic retira una capa y recupera el foco del clip restante
+PASS Captura del piano roll nativo con clip, notas y velocidades visibles
+PASS EQ 8 abre el editor grafico nativo en el master
+PASS La grafica presenta el corte real de unos 48 dB una octava por debajo de 30,3 Hz
+PASS El ajuste SUB cambia solo la primera banda
+PASS L/R filtra el canal derecho de forma independiente
+PASS M/S conserva el centro y permite cortar solo los laterales
+PASS Salida global de -6 dB medida sobre audio
+PASS Una escala negativa invierte la ganancia de campana
+PASS Captura del editor con espectro de audio procesado
+PASS El ultimo punto valido contiene la ultima edicion
+PASS Un punto truncado recupera la generacion valida anterior
+PASS Recupera el EQ, el master seleccionado y protege el archivo original
+PASS Un cierre normal desarma la reapertura automatica
+PASS Recuperar audio relativo conserva la ruta de medios y el archivo original
+PASS ADG analiza dos cadenas paralelas
+PASS ADG suma cadenas paralelas con ganancias independientes
+PASS ADG macro controla parametro mapeado
+PASS ADG cambios de macro afectan al DSP
+PASS ADG comprimido GZIP conserva XML
+PASS ADG selector cierra cadena fuera de su zona
+PASS ADG selector activa cadena dentro de su zona
+PASS ADG dispositivo desconocido identificado y bloqueado sin sustitucion silenciosa
+PASS ADG rack MIDI transpone desde una macro
+PASS ADG note-off conserva destino al mover una macro
+PASS ADG rack anidado conserva su ambito de macros
+PASS ADV convierte Utility individual y conserva ganancia
+PASS ADV identifica efecto MIDI individual y transpone
+PASS ADG rechaza documentos ajenos
+PASS ADG crea sampler nativo y reproduce muestra relativa
+PASS Biblioteca lee ruta personalizada desde Library.cfg XML
+PASS Importa Places de Ableton y elimina rutas XML repetidas
+PASS Biblioteca lee ruta UTF8 con espacios y acentos desde preferencias binarias
+PASS Biblioteca lee ruta UTF16 desde preferencias binarias
+PASS Deteccion automatica activada por defecto
+PASS Deteccion en segundo plano finaliza con proceso VST3 separado
+PASS Publica carpetas importadas en el hilo de interfaz
+PASS Biblioteca clasifica diez formatos sin duplicados ni ejecutables ajenos
+PASS Busqueda por nombre y ruta en todos los recursos
+PASS VST3 invalido descartado sin interrumpir el DAW
+PASS Cuarentena retira descripciones antiguas de plugins que ya no cargan
+PASS Dos copias de VST3 real se examinan aisladas y producen una sola entrada
+PASS Segunda deteccion termina reutilizando cache
+PASS Cache evita reabrir VST3 ya analizados y fallos conocidos
+PASS Cache restaura el VST3 en una lista vacia sin duplicar sus copias
+PASS Indice y preferencia automatica persisten al reiniciar
+PASS Carpeta personalizada persiste y detecta contenido nuevo
+PASS Rejillas fijas 8 compases a 1/16384 y tresillos cuantizan correctamente
+PASS Alt omite temporalmente la rejilla activa
+PASS Alt activa temporalmente la rejilla desactivada
+PASS Rejilla adaptable cambia con el zoom
+PASS Ctrl+1 respeta rejillas independientes en piano y arrangement
+PASS Ctrl+5 alterna modo adaptable solo en el editor activo
+PASS Cuantizacion al 50 por ciento conserva longitud si el final esta desactivado
+PASS Cuantizacion del final conserva inicio y ajusta duracion
+PASS Ctrl+D desde cabecera duplica la pista junto a la original
+PASS Duplicacion crea IDs independientes y conserva clips
+PASS Duplicacion conserva estado del instrumento nativo
+PASS Duplicacion conserva automatizacion de volumen
+PASS Modificar instrumento duplicado no cambia el original
+PASS Deshacer duplicacion elimina exactamente la copia
+PASS Rehacer duplicacion recupera la pista completa
+PASS Agrupacion enruta dos pistas a un bus real
+PASS Enrutamiento rechaza bucle directo entre bus y pista
+PASS Grupo plegado oculta sus pistas sin borrarlas
+PASS Duplicar grupo copia hijos y reconecta al bus duplicado
+PASS Copiar y pegar grupo conserva hijos y rutas independientes
+PASS Deshacer pegado de grupo retira todos sus canales
+PASS Desagrupar retira el bus conservando las pistas hijas
+PASS Deshacer desagrupado recupera bus y rutas
+PASS Retorno contiene receptor de audio auxiliar
+PASS Envio post-fader se crea en la pista
+PASS Enrutamiento rechaza realimentacion mediante envio y retorno
+PASS Master acepta efectos en su propia cadena
+PASS Cadena Master permite reordenar efectos
+PASS Master rechaza instrumentos sin alterar su cadena
+PASS Guardar proyecto con grupos retornos y Master
+PASS Reabrir conserva buses envios retornos y efectos Master
+PASS Fixture de audio real para probar flujo de senal
+PASS Bus suma audio y lo envia al Master sin duplicar nivel
+PASS Efecto en Master procesa la mezcla exportada a -6 dB
+PASS Envio pre-fader suena con fader cerrado y post-fader queda en silencio
+PASS Arrastrar sample crea pista nueva y conserva pista ocupada
+PASS Sample importado queda colocado en la rejilla
+PASS Sample de dos segundos a 120 BPM ocupa cuatro beats al adaptarlo
+PASS Arrastrar instrumento del navegador crea pista MIDI nueva
+PASS Instrumento se muestra en el panel inferior con su interfaz original
+PASS MIDI multicanal crea pistas separadas por canal
+PASS Importacion MIDI conserva PPQN sin cambiar notas por el tempo del archivo
+PASS Shift+Derecha alarga notas una division de rejilla
+PASS Ctrl+Arriba en carril de velocidad aumenta diez unidades
+PASS Un catalogo de plugins a la izquierda y un solo panel de carpetas a la derecha
+PASS Drop de varias carpetas muestra la primera inmediatamente y evita duplicados
+PASS Soltar sobre la lista de archivos llega al receptor de carpetas del lateral
+PASS Soltar una carpeta sobre Arrangement abre el lateral sin crear una pista vacia
+PASS Quitar conserva las muestras y el escaner no vuelve a anclar la carpeta
+PASS El fichero de preferencias recupera las carpetas y la raiz activa al volver a abrir
+PASS Reabrir recupera la seleccion y la estructura original de subcarpetas
+PASS Migracion de los dos laterales conserva ambas carpetas y la seleccion derecha
+PASS Seccion Instrumentos filtra efectos de audio
+PASS Seccion Efectos de audio separa efectos MIDI
+PASS Sample se convierte en instrumento MIDI con nota raiz 60
+PASS Sampler muestra su editor grafico en el panel inferior
+PASS Sampler muestra la onda estereo desde la apertura de la pista
+PASS Ctrl rueda amplia la onda de Sampler manteniendo el tiempo bajo el puntero
+PASS Arrastrar un marcador da respuesta visual sin releer el sample en cada pixel
+PASS Soltar marcador guarda el inicio y conserva el fin de la muestra
+PASS Deshacer recupera el tramo de Sampler y sus marcadores
+PASS Editar los niveles de la zona conserva el audio de la nota sostenida
+PASS Anadir y editar una capa de Sampler conserva la raiz de la anterior
+PASS Selector de capa recupera su nota raiz y su forma de onda
+PASS La onda cambia al fichero y duracion de la capa elegida
+PASS Fuente y dos motores independientes disponibles para comprobar la carga PCM
+PASS Sampler valida fuente y tramo antes de aceptar PCM preparado
+PASS PCM preparado y lectura convencional reproducen el mismo tramo sin esperar a otro ciclo de interfaz
+PASS Fixture estereo de sesenta segundos para carga y recorte en segundo plano
+PASS Importar un sample largo devuelve el control antes de publicar la pista
+PASS La carga publica el Sampler y su copia de proyecto una vez preparado todo el audio
+PASS El motor sigue leyendo la zona confirmada mientras se prepara un recorte
+PASS El ultimo recorte reemplaza un trabajo pendiente sin publicar el tramo anterior
+PASS Cancelar una carga pendiente mantiene la zona reproducible anterior
+PASS Swing busca la linea desplazada mas cercana
+PASS Swing no desplaza los tiempos pares
+PASS Humanizacion reproducible por semilla con limites de tiempo y velocidad
+PASS Rampa de velocidad mantiene acordes y extremos
+PASS Legato busca el siguiente inicio distinto y conserva la ultima nota
+PASS Quitar solapamientos respeta tono y canal MIDI
+PASS Normalizacion enlaza canales y conserva la relacion estereo
+PASS Normalizacion conserva el silencio
+PASS Normalizacion de valores subnormales no genera infinito
+PASS Eliminar DC usa media finita y sanea muestras invalidas
+PASS Separacion por silencio detecta ambos canales y aplica margenes
+PASS Detector de silencio conserva regiones a traves de bloques
+PASS Medidor cae 20 dB por segundo y retiene el pico
+PASS Medidor enclava sobrecarga a escala completa
+PASS Reinicio del medidor borra pico y sobrecarga
+PASS Detector SuperFlux identifica golpes fuertes y suaves con canales en contrafase
+PASS Tono sostenido no genera cortes falsos tras el ataque
+PASS Detector rechaza frecuencia de muestreo invalida
+PASS Analisis de transitorios admite cancelacion
+PASS Loudness mide tono estereo 997 Hz a -20 LUFS en bloques irregulares
+PASS Pico real del tono de referencia coincide con -20 dBTP
+PASS Puertas de loudness excluyen veinte segundos de silencio
+PASS Reinicio de loudness borra el historial y el pico real
+PASS Sobremuestreo 4x detecta picos entre muestras que el peak normal no ve
+PASS Localizador de seleccion recupera rango y loop
+PASS Localizador anterior mueve el transporte
+PASS Localizador siguiente mueve el transporte
+PASS Deshacer elimina solo el localizador creado
+PASS Localizadores y nombres persisten al reabrir
+PASS Transformacion MIDI modifica solo la seleccion
+PASS Deshacer recupera la velocidad MIDI anterior
+PASS Fixture de audio float para procesados y relocalizacion
+PASS Clip de audio abre su editor propio en el panel inferior
+PASS Z encuadra la seleccion de audio en el editor
+PASS X vuelve un paso en el historial de zoom de audio
+PASS Segundo X restaura el encuadre original del clip de audio
+PASS La envolvente rasterizada distingue golpe y silencio en sus posiciones reales
+PASS Repintar solo la franja del cursor conserva los picos y el resto queda intacto
+PASS La onda recortada respeta el offset y la velocidad de lectura del archivo
+PASS La onda vuelve al punto de loop exactamente en el salto de reproduccion
+PASS Auto Tempo dibuja un pulso a 120 BPM desde medio segundo de la fuente
+PASS Control de ganancia del editor modifica el clip real
+PASS Control de fade modifica el motor de audio
+PASS Revision no marca como ausente un archivo de audio valido
+PASS Revision identifica archivo ausente con contexto
+PASS Relocalizacion recupera el clip sin cambiar posicion ni duracion
+PASS Normalizacion crea audio y clips procesados dentro del proyecto
+PASS Audio normalizado alcanza -1 dBFS sin aplicar fader ni Master
+PASS Procesado conserva intacto el archivo original
+PASS Deshacer procesado restaura la fuente original
+PASS Separacion por silencios crea dos clips audibles
+PASS Cortes conservan su posicion temporal y offset
+PASS Crossfade ajusta fades complementarios al solapamiento real
+PASS Captura del editor de audio con fades y localizadores
+PASS Preescucha carga audio sin crear pistas
+PASS Captura del editor de audio con transitorios, zoom y vista general
+PASS Dividir transitorios crea cortes reales en Arrangement
+PASS Deshacer cortes restaura el clip unico
+PASS Cuantizacion de transitorios coloca los cortes en la rejilla real
+PASS Deshacer cuantizacion de audio restaura el material anterior
+PASS Copiar y pegar efecto crea otra instancia en el Master
+PASS Copia de dispositivo conserva parametros
+PASS Copia de dispositivo conserva independencia de estado
+PASS Loudness se inserta como efecto nativo del Master
+PASS Loudness abre interfaz de medicion propia
+PASS Proyecto conserva cadena Master con Loudness al reabrir
+PASS Insertar silencio ejecuta edicion temporal global
+PASS Insertar tiempo divide audio y MIDI y desplaza las partes posteriores
+PASS Insercion desplaza localizadores y automatizacion del Master
+PASS Deshacer insercion restaura clips y localizadores en un paso
+PASS Copiar tiempo captura el tramo de todas las pistas
+PASS Copiar tiempo no modifica los clips originales
+PASS Pegar tiempo inserta el tramo copiado
+PASS Pegar tiempo conserva el offset y solo copia el fragmento seleccionado
+PASS Eliminar tiempo cierra el hueco en todas las pistas
+PASS Eliminar tiempo desplaza automatizacion Master y localizadores
+PASS Duplicar tiempo selecciona la repeticion insertada
+PASS Z amplia la seleccion temporal
+PASS X recupera el zoom anterior exacto
+PASS Comando de loop duplica la duracion
+PASS Seleccionar contenido del loop incluye todas las pistas
+PASS Reapertura conserva el proyecto tras operaciones temporales
+PASS Copiar rango de pista recorta el contenido y conserva el offset al pegar
+PASS Supr en rango de pista elimina solo el fragmento y mantiene el hueco
+PASS Dividir rango corta en ambos limites sin perder audio
+PASS Carriles multiples sin duplicar parametros y altura de pista ajustada
+PASS Hit-testing y posiciones respetan los carriles de automatizacion
+PASS Cada carril identifica su propio parametro
+PASS Copiar y pegar automatizacion conserva valores y puntos del tramo
+PASS Pegar automatizacion conserva la curvatura interior
+PASS Pegar automatizacion conserva el valor posterior al tramo
+PASS Eliminar seleccion afecta a los puntos de ese tramo
+PASS Deshacer restaura el tramo de automatizacion en un paso
+PASS Duplicar pista remapea los carriles a los dispositivos copiados
+PASS La copia tiene automatizacion independiente
+PASS Reabrir recupera carriles, referencias y curvas
+PASS Desplazamiento vertical permite recorrer carriles dentro de una pista
+PASS La automatizacion del Master dispone de area editable propia
+PASS Tablas Qtractor/LMMS: todos los tonos y tonicas permanecen dentro de escala y limites MIDI
+PASS Generador LMMS crea acorde mayor con duracion y velocidad originales
+PASS Fold muestra solo las notas utilizadas
+PASS Arpegiador ascendente-descendente respeta orden, rejilla y extension
+PASS Deshacer arpegio recupera el acorde completo en un paso
+PASS Deshacer mantiene el clip MIDI activo para continuar editando
+PASS Cuantizacion tonal aplica la tonica y escala elegidas a todas las notas
+PASS Reabrir conserva Fold, escala, tonica y ajuste tonal por clip
+PASS Inicio en piano roll lleva el cursor al clip situado en el compas dos
+PASS Ctrl+Derecha sin notas seleccionadas avanza al borde de nota
+PASS Ctrl+Arriba en notas selecciona nota cercana sin alterar velocidad
+PASS Ctrl+Derecha con nota elegida navega dentro de la misma altura
+PASS Ctrl+Mayus+A invierte la seleccion de notas
+PASS Escape conserva el clip abierto y deselecciona solo las notas
+PASS Mayus+flechas selecciona un tramo sin mover las notas
+PASS Enter cambia el foco del tramo a sus notas
+PASS Alt+flecha desplaza notas con precision inferior a la rejilla
+PASS Mayus+Alt+Derecha alarga la nota en un incremento fino
+PASS Ctrl+D preserva mute, color y velocidad de la nota duplicada
+PASS Ctrl+E sin seleccion divide las notas que atraviesan el marcador
+PASS Teclear 42 e Intro en el carril aplica la velocidad elegida
+PASS Mayus+RePag desplaza el piano una fila
+PASS Fin en piano roll mueve el cursor al final del clip
+PASS Historial lista las transacciones reales en orden y el estado actual
+PASS Ctrl+Alt+Z muestra el historial del proyecto
+PASS Saltar dos estados conserva el panel, el clip y la seleccion de nota
+PASS Saltar hacia delante reaplica dos cambios y restaura el valor real
+PASS Nueva edicion tras deshacer reemplaza la rama futura y deja la transaccion anonima identificada
+PASS Repetir Ctrl+Alt+Z oculta el mismo historial
+PASS Registro SoundCraft contiene 27 efectos/utilidades y tres instrumentos originales
+PASS SoundCraft DSP real / 44.1-48-96k / buffers variables / EQ 1-Band
+PASS SoundCraft DSP real / 44.1-48-96k / buffers variables / EQ 7-Band
+PASS SoundCraft DSP real / 44.1-48-96k / buffers variables / Compressor/Limiter
+PASS SoundCraft DSP real / 44.1-48-96k / buffers variables / Expander/Gate
+PASS SoundCraft DSP real / 44.1-48-96k / buffers variables / De-Esser
+PASS SoundCraft DSP real / 44.1-48-96k / buffers variables / Maximizer
+PASS SoundCraft DSP real / 44.1-48-96k / buffers variables / Channel Strip
+PASS SoundCraft DSP real / 44.1-48-96k / buffers variables / Room Reverb
+PASS SoundCraft DSP real / 44.1-48-96k / buffers variables / Plate Reverb
+PASS SoundCraft DSP real / 44.1-48-96k / buffers variables / Mod Delay
+PASS SoundCraft DSP real / 44.1-48-96k / buffers variables / Auto Pan
+PASS SoundCraft DSP real / 44.1-48-96k / buffers variables / Chorus
+PASS SoundCraft DSP real / 44.1-48-96k / buffers variables / Flanger
+PASS SoundCraft DSP real / 44.1-48-96k / buffers variables / Phaser
+PASS SoundCraft DSP real / 44.1-48-96k / buffers variables / Ring Modulator
+PASS SoundCraft DSP real / 44.1-48-96k / buffers variables / Saturator
+PASS SoundCraft DSP real / 44.1-48-96k / buffers variables / Bit Crusher
+PASS SoundCraft DSP real / 44.1-48-96k / buffers variables / Rectifier
+PASS SoundCraft DSP real / 44.1-48-96k / buffers variables / Subharmonic
+PASS SoundCraft DSP real / 44.1-48-96k / buffers variables / Pitch Shifter
+PASS SoundCraft DSP real / 44.1-48-96k / buffers variables / Time Shift
+PASS SoundCraft DSP real / 44.1-48-96k / buffers variables / Gain
+PASS SoundCraft DSP real / 44.1-48-96k / buffers variables / Trim
+PASS SoundCraft DSP real / 44.1-48-96k / buffers variables / Invert
+PASS SoundCraft DSP real / 44.1-48-96k / buffers variables / DC Offset Removal
+PASS SoundCraft DSP real / 44.1-48-96k / buffers variables / Signal Generator
+PASS SoundCraft DSP real / 44.1-48-96k / buffers variables / Dither
+PASS SoundCraft DSP real / 44.1-48-96k / buffers variables / Subtractive Synth
+PASS SoundCraft DSP real / 44.1-48-96k / buffers variables / Drum Synth
+PASS SoundCraft DSP real / 44.1-48-96k / buffers variables / Sampler
+PASS Los 30 dispositivos SoundCraft se instancian nativamente con parametros propios
+PASS Editor SoundCraft abre controles reales en Master
+PASS Reapertura recupera efecto SoundCraft y parametro modificado
+PASS Efecto SoundCraft modifica la senal real del Master en render offline
+PASS Parametros SoundCraft muestran las unidades originales
+PASS Sampler SoundCraft recarga el sample correcto al deshacer y rehacer
+PASS Warp percusivo conserva duracion exacta y canales a 44100 Hz
+PASS Tres ataques Warp quedan anclados con error maximo de una muestra a 44100 Hz
+PASS Warp conserva la relacion de fase y amplitud estereo de los ataques a 44100 Hz
+PASS Warp percusivo conserva duracion exacta y canales a 48000 Hz
+PASS Tres ataques Warp quedan anclados con error maximo de una muestra a 48000 Hz
+PASS Warp conserva la relacion de fase y amplitud estereo de los ataques a 48000 Hz
+PASS Modo Warp 1 produce audio finito con la duracion solicitada
+PASS Modo Warp 2 produce audio finito con la duracion solicitada
+PASS Warp rechaza mapas no monotonos
+PASS Cancelar Warp no publica un archivo incompleto
+PASS Warp impide sobrescribir su archivo de origen
+PASS Warp percusivo conserva duracion exacta y canales a 96000 Hz
+PASS Tres ataques Warp quedan anclados con error maximo de una muestra a 96000 Hz
+PASS Warp conserva la relacion de fase y amplitud estereo de los ataques a 96000 Hz
+PASS Fixture Freeze incluye FX, fader, bus y Master reales
+PASS Fixture Freeze dispone de entrada armada real del motor
+PASS Freeze sustituye DSP por audio con copia persistente del estado
+PASS Freeze desarma entrada y control de grabacion de forma coherente
+PASS Freeze renderiza pre-fader sin bus ni Master duplicados
+PASS Freeze conserva salida al bus y fader editable
+PASS Freeze retira clips originales y procesadores de la ruta activa
+PASS Render antes/despues de Freeze mantiene nivel a traves del bus y Master
+PASS Deshacer Freeze recupera clips con los mismos IDs
+PASS Deshacer Freeze restaura armado del motor y del canal
+PASS Rehacer Freeze recupera el audio sin borrar archivos del historial
+PASS Rehacer Freeze vuelve a desarmar entrada y canal
+PASS Reabrir conserva congelacion, backup y routing
+PASS Unfreeze tras reabrir recupera los clips originales
+PASS Unfreeze recupera ID, orden y parametros del procesador
+PASS Unfreeze recupera la senal original tras guardar y cargar
+PASS Deshacer Unfreeze restaura la pista congelada
+PASS Rehacer Unfreeze conserva la restauracion
+PASS Flatten conserva audio y elimina el backup reversible
+PASS Deshacer Flatten recupera el estado congelado
+PASS Ctrl+B dispone de Bounce real hacia pista nueva
+PASS Bounce incluye fader de origen y excluye bus y Master posteriores
+PASS Bounce conserva destino y no repite el fader renderizado
+PASS Deshacer Bounce retira la pista creada
+PASS Volcar audio sustituye todos los clips de la pista por un unico WAV
+PASS Volcado imprime FX y fader sin aplicarlos dos veces
+PASS Volcado conserva la senal a traves de bus y Master
+PASS Un Deshacer recupera clips, FX y fader originales
+PASS Rehacer recupera el volcado a audio en la misma pista
+PASS Freeze rechaza buses; no silencia ni duplica sus pistas de entrada
+PASS Volcar MIDI convierte el instrumento y sus notas en una pista de audio
+PASS El instrumento renderizado deja de consumir DSP en la pista
+PASS Deshacer el volcado MIDI restaura sintetizador y notas editables
+PASS Warp crea marcador con tiempo de origen y destino independientes
+PASS Mapa Warp aplica una deformacion temporal segmentada
+PASS Warp rechaza duplicados, negativos y cruces de marcadores
+PASS Audio Warp mueve el ataque de 0.5 s a 1 s mediante Rubber Band
+PASS Deshacer Warp recupera los marcadores anteriores
+PASS Rehacer Warp recupera la deformacion temporal
+PASS Reabrir conserva estado Warp y tiempos de los marcadores
+PASS Editor Warp se construye sin ventana del sistema
+PASS Capturar tomas conserva copias completas sin duplicar audio activo
+PASS Cada toma dispone de carril propio en Arrangement
+PASS Comp inserta el fragmento seleccionado de otra toma
+PASS Comp conserva el material exterior a ambos lados del rango
+PASS Comp mantiene offset sincronizado y ganancia de la toma
+PASS Comp aplica fades cortos en las uniones
+PASS Audio del comp cambia solo en el rango elegido y conserva FX del clip
+PASS Deshacer comp restaura la toma anterior completa
+PASS Rehacer comp recupera los tres fragmentos
+PASS Toma con archivo ausente no destruye material existente
+PASS Revision de medios detecta audio ausente en tomas inactivas
+PASS Relocalizar audio recupera una toma inactiva
+PASS Deshacer relocalizacion restaura la referencia previa
+PASS Reabrir conserva tomas, carriles y comp
+PASS Guardar recoge los medios de clips y tomas
+PASS Todas las tomas apuntan a medios recogidos del proyecto
+PASS Duplicar pista conserva sus tomas y el comp
+PASS Modificar la toma duplicada no cambia la original
+PASS Eliminar un carril conserva sus clips usados y su archivo
+PASS Deshacer recupera el carril eliminado
+PASS Registro de loop elimina la referencia duplicada de la primera pasada
+PASS Grabacion conserva material anterior y ambas pasadas como tomas
+PASS El comp elige la ultima pasada completa y conserva la parcial
+PASS La toma parcial tiene su duracion real sin prolongar audio inexistente
+PASS Comp de MIDI conserva el estado nativo del clip
+PASS Comp MIDI mantiene sus notas
+PASS Kick muestra su editor original acoplado por defecto
+PASS El editor nativo de Kick Engine abre sin boton ni panel de ayuda
+PASS Seleccionar el mismo dispositivo conserva su editor
+PASS Cambiar canal abre Acid y libera el editor anterior
+PASS Cambiar de editor conserva los parametros del instrumento
+PASS Vista de parametros solo se activa por eleccion explicita
+PASS Desactivar parametros recupera la interfaz grafica
+PASS EQ nativo dibuja la respuesta de sus coeficientes reales
+PASS Arrastrar un punto EQ modifica frecuencia y ganancia del DSP
+PASS Deshacer un arrastre EQ restaura ambos parametros
+PASS Curva SoundCraft mide una instancia independiente del DSP original
+PASS Eliminar un dispositivo libera su editor y selecciona otro valido
+PASS Deshacer eliminacion recupera el dispositivo sin editor colgante
+PASS Reabrir recupera instrumento, estado y editor grafico inferior
+PASS Raton selecciona un tramo interior y activa edicion del arrangement
+PASS Retroceso borra solo el tramo interior de un loop de audio
+PASS Borrar un tramo no modifica las demas pistas ni cierra el hueco
+PASS El fragmento derecho conserva el loop y su fase de lectura
+PASS Borrar libera las referencias del editor de clip y de arrastre
+PASS Un Deshacer recupera el loop completo tras borrar un tramo
+PASS Rehacer recupera exactamente el hueco borrado
+PASS Seleccion inversa abarca solo las pistas recorridas
+PASS Supr borra el rango en varias pistas sin eliminar sus clips completos
+PASS Borrado al inicio recorta solo el principio del loop
+PASS Borrado al final recorta solo el final del loop
+PASS Borrar un rango vacio no elimina el clip cercano
+PASS Supr sobre un clip completo lo elimina y vacia su editor
+PASS Retroceso en un campo de texto no borra clips
+PASS 24 ciclos de borrar y deshacer conservan el audio durante reproduccion
+PASS Retroceso elimina tambien tramos de clips MIDI
+PASS Retroceso elimina las notas seleccionadas del piano roll
+PASS Eliminar un efecto libera su parametro de automatizacion antes del procesador
+PASS Deshacer recupera el efecto y su interfaz tras eliminarlo
+PASS El boton Quitar usa la misma limpieza segura de automatizacion
+PASS Eliminar una pista libera las notas mantenidas del teclado MIDI
+PASS Seleccionar de nuevo la misma pista conserva el editor del instrumento
+PASS Cerrar o cambiar proyecto libera las referencias MIDI antes de destruir el proyecto
+PASS Borde derecho de audio recorta sin cambiar inicio, offset, periodo ni fundido
+PASS El audio conservado antes y despues del recorte coincide muestra a muestra dentro de 0,00001
+PASS Alargar el audio recupera su final con la fuente intacta
+PASS El punto de fundido sigue funcionando por separado del borde derecho
+PASS Recortar dos clips MIDI contiguos conserva las notas, la fase y el clip siguiente
+PASS El dibujo MIDI conserva el inicio y oculta solo las repeticiones recortadas
+PASS Alargar de nuevo recupera las mismas notas dibujadas de las dos vueltas
+PASS Deshacer el estiramiento recupera el recorte
+PASS Rehacer recupera la duracion completa
+PASS Alt permite recortar entre divisiones sin perder el punto de agarre
+PASS Guardar proyecto con recorte
+PASS Reabrir conserva el recorte MIDI, la secuencia y los offsets de ambos clips
+PASS Ctrl+L cambia y activa el loop aunque antes estuviera activado
+PASS Repetir Ctrl+L sobre el mismo tramo desactiva el loop
+PASS Ctrl+L sobre clip usa sus limites y descarta el rango anterior
+PASS Ctrl+L sin seleccion alterna el loop existente
+PASS Z ajusta el zoom a los clips seleccionados
+PASS X restaura la vista previa al zoom
+PASS Z ajusta exactamente el tramo temporal seleccionado
+PASS La tecla mas respeta el caracter de la distribucion del teclado
+PASS Los atajos no interceptan un campo de texto
+PASS Ctrl+J consolida solo el tramo MIDI y mantiene ambos extremos
+PASS Consolidar recorta notas en ambos limites y mantiene MIDI
+PASS Un Deshacer recupera el clip MIDI entero
+PASS Rehacer recupera los tres fragmentos MIDI
+PASS Ctrl+J renderiza dos segundos y preserva audio exterior
+PASS El extremo derecho conserva el offset tras consolidar
+PASS Deshacer consolidacion de audio restaura el original
+PASS Reabrir conserva el audio consolidado y sus extremos
+PASS Ctrl+Alt+4 cambia de Clip a Dispositivo sin ocultar el panel
+PASS Repetir Ctrl+Alt+4 oculta la vista activa y devuelve foco al Arrangement
+PASS Alt+3 muestra y enfoca el piano
+PASS Alt+2 devuelve el foco al Arrangement
+PASS Ctrl+Alt+O libera la altura de la vista general
+PASS Ctrl+Alt+O recupera la geometria al volver a mostrar la vista general
+PASS Ocultar retorno conserva el canal y su ruta
+PASS Mostrar retornos recupera la misma pista
+PASS Ctrl+Alt+I/S ocultan controles I/O y envios y desactivan sus areas de raton
+PASS Alternar visibilidad I/O y envios conserva destino, ganancia y controles
+PASS Plegar y desplegar cabecera normal conserva altura elegida
+PASS Flecha izquierda en cabecera pliega la pista
+PASS Alt+U recupera la altura de pistas plegadas
+PASS Alt+mas de teclado local ajusta la altura de la cabecera
+PASS Solo afecta a todas las cabeceras seleccionadas
+PASS Mayus+S aplica Solo sin tocar una nota con teclado MIDI activo
+PASS Ctrl+F10 y Ctrl+F11 ajustan extremos del loop sin pantalla completa
+PASS Solo F11 sin modificadores alterna pantalla completa
+PASS R invierte el audio seleccionado
+PASS Ctrl+Alt+F crea un fundido con la longitud seleccionada
+PASS Ctrl+Alt+Retroceso borra fundidos sin borrar el clip
+PASS Fader y panorama visibles con pista de 36 px, editor cerrado y ambos laterales abiertos a 1280
+PASS El fader de la propia cabecera responde al arrastre horizontal incluso a 36 px
+PASS Los controles permanentes modifican ganancia y panorama de la pista
+PASS El primer envio al 50 % crea retorno A con la pista de origen seleccionada
+PASS Envio B independiente desde el control grafico
+PASS Mover fader de master mantiene el editor cerrado y modifica el master
+PASS Fader del master independiente de la pista y sin ruta de retorno circular
+PASS El rotativo porcentual de retorno controla el mismo nivel que el fader en dB
+PASS Cambiar de canal recupera los valores reales de la mezcla
+PASS El mayor pico estereo de amplitud 0,5 indica -6,0 dBFS y no satura
+PASS Un pico de amplitud 1,25 da +1,9 dBFS y activa el indicador de saturacion
+PASS El maximo permanece y se oculta la cifra tras dos segundos
+PASS Repetir exactamente el pico no vuelve a encender la cifra
+PASS Superar el maximo muestra el nuevo pico
+PASS Silencio y reinicio del picometro no producen un falso pico
+PASS Arbol real abre Drums/Kicks y entrega el WAV seleccionado
+PASS La reproduccion llega a los lectores numericos de pista y salida master
+PASS Retornos A B y etiquetas sin repetir al superar Z
+PASS Crear retorno deja visibles los potenciometros de envio
+PASS Envio 50 por ciento equivale a la mitad de amplitud real
+PASS Arrastrar margen cambia solo la altura de esa pista y recoloca la siguiente
+PASS Deshacer altura recupera el tamaÃ±o anterior
+PASS Rehacer altura recupera el tamaÃ±o ampliado
+PASS Guardar tamaÃ±os independientes
+PASS Reabrir conserva altura por pista
+PASS Potenciometro A arrastrado llega a 100 por ciento y modifica el envio
+PASS Potenciometro A a cero silencia el envio
+PASS W alterna ancho completo y vista anterior
+PASS H recupera las alturas independientes anteriores
+PASS Arrastre vertical de regla amplÃ­a sin editar clips
+PASS Ctrl Alt arrastrar desplaza arrangement
+PASS Clic en MIDI coloca transporte al inicio del clip
+PASS Ctrl U cuantiza notas del piano roll a la rejilla
+PASS Z con foco en piano roll encuadra las notas
+PASS X recupera el zoom del piano roll sin cambiar arrangement
+PASS Borde derecho alarga nota libre con Alt manteniendo inicio
+PASS Borde izquierdo acorta nota manteniendo final
+PASS Cursor MIDI avanza y seguimiento mantiene visible la posicion
+PASS Fixtures loop corto y golpe suelto
+PASS Loop 160 BPM menor de dos segundos se adapta a 140 BPM y entra en rejilla
+PASS Fixture grabacion sin BPM ni nombre de loop
+PASS El BPM por defecto del clip no se confunde con metadatos de una grabacion
+PASS Kick one-shot conserva duracion y tono sin estirado automatico
+PASS Preescucha loop corto se renderiza y reproduce al tempo del proyecto
+PASS Repetir clic detiene preescucha sin dejar trabajo pendiente
+PASS Clic en audio coloca transporte al inicio del clip
+PASS VST3 real de regresion descubierto por el formato JUCE
+PASS VST3 externo instanciado con parametros del procesador
+PASS Parametro automatizable expuesto por el VST3 en el host
+PASS Notificacion manual del VST3 selecciona carril y llega al parametro de PVLSE
+PASS Curva del host devuelve el valor interpolado al parametro VST3
+PASS Lectura de automatizacion no se confunde con un movimiento manual
+PASS Parametro habilitado despues de cargar aparece con su nombre actualizado
+PASS Actualizar parametros conserva referencias, carriles y curvas existentes
+PASS Parametro habilitado dinamicamente recibe movimientos posteriores
+PASS Audio procesado por el VST3 cambia de nivel siguiendo la curva
+PASS Reabrir proyecto recupera instancia VST3
+PASS Reabrir recupera curva VST3 y referencia de carril por ID
+PASS Eliminar plugin con un cambio pendiente no deja parametro colgante
+PASS VST3 se inserta en Master y abre controles con transporte activo
+PASS Cambio VST3 del Master selecciona su area de automatizacion
+PASS Escritura de automatizacion captura gestos VST3 durante reproduccion en Master
+PASS Proyecto conserva automatizacion grabada del VST3 en Master
+PASS Eliminar VST3 del Master libera editor y procesador
+PASS Reconoce TR5 de IK Multimedia
+PASS Reconoce TR6 de IK Multimedia
+PASS Otros efectos mantienen su apertura habitual
+PASS La peticion de E/S de un VST3 desde prepareToPlay se atiende sin preparar recursivamente
+PASS El fallo de un VST3 en preparacion queda en el proceso de comprobacion
+PASS Un VST3 bloqueado agota el plazo y el hilo de interfaz sigue respondiendo
+PASS Insertar el efecto en master deja la cadena intacta durante la comprobacion
+PASS El VST3 comprobado entra en el master durante la reproduccion
+PASS T-RackS espera apertura explicita del editor y conserva su DSP en el master
+PASS Refrescar la cadena conserva el panel de la instancia seleccionada
+PASS La vista de parametros de un rack grande limita los controles visibles y edita el parametro correcto al cambiar de pagina
+PASS Cambiar de proyecto cancela la insercion pendiente
+PASS Cancelar una tarea de render antes de su inicio nunca la deja en la cola de audio
+PASS El separador baja de 220 a 73 pixeles sin saltos al mover su propio componente
+PASS El Arrangement ocupa toda la altura util y el tirador inferior sigue accesible
+PASS Reabrir la configuracion conserva el panel plegado y su altura anterior
+PASS Insertar un efecto mantiene el espacio elegido para el Arrangement
+PASS Captura del Arrangement con el separador en el borde inferior
+PASS El doble clic recupera la altura anterior
+PASS Arrastrar hacia arriba desde el borde recupera el editor a la altura exacta
+PASS Un segundo efecto no agranda el panel de dispositivos
+PASS El extremo superior del separador conserva regla, master y desplazamiento
+PASS Cambiar el tamano de ventana conserva la altura preferida dentro del espacio disponible
+PASS El boton CLIP / FX tambien recupera el panel plegado
+PASS Master insercion y editor durante reproduccion / Utility
+PASS Master conserva procesador y editor al cambiar canal / Utility
+PASS Master elimina efecto sin parar transporte / Utility
+PASS Master insercion y editor durante reproduccion / EQ 8
+PASS Master conserva procesador y editor al cambiar canal / EQ 8
+PASS Master elimina efecto sin parar transporte / EQ 8
+PASS Master insercion y editor durante reproduccion / Limiter
+PASS Master conserva procesador y editor al cambiar canal / Limiter
+PASS Master elimina efecto sin parar transporte / Limiter
+PASS Master insercion y editor durante reproduccion / Saturator
+PASS Master conserva procesador y editor al cambiar canal / Saturator
+PASS Master elimina efecto sin parar transporte / Saturator
+PASS Master insercion y editor durante reproduccion / Loudness
+PASS Master conserva procesador y editor al cambiar canal / Loudness
+PASS Master elimina efecto sin parar transporte / Loudness
+PASS Master insercion y editor durante reproduccion / LOOPEERK
+PASS Master conserva procesador y editor al cambiar canal / LOOPEERK
+PASS Master elimina efecto sin parar transporte / LOOPEERK
+PASS Master insercion y editor durante reproduccion / CHOP SUEY!
+PASS Master conserva procesador y editor al cambiar canal / CHOP SUEY!
+PASS Master elimina efecto sin parar transporte / CHOP SUEY!
+PASS Master insercion y editor durante reproduccion / My Clipper
+PASS Master conserva procesador y editor al cambiar canal / My Clipper
+PASS Master elimina efecto sin parar transporte / My Clipper
+PASS Master insercion y editor durante reproduccion / Peerk SpanK
+PASS Master conserva procesador y editor al cambiar canal / Peerk SpanK
+PASS Master elimina efecto sin parar transporte / Peerk SpanK
+PASS Master insercion y editor durante reproduccion / Peerk Racks
+PASS Master conserva procesador y editor al cambiar canal / Peerk Racks
+PASS Master elimina efecto sin parar transporte / Peerk Racks
+PASS Master insercion y editor durante reproduccion / PEERK MASK
+PASS Master conserva procesador y editor al cambiar canal / PEERK MASK
+PASS Master elimina efecto sin parar transporte / PEERK MASK
+PASS Master insercion y editor durante reproduccion / Pul Peerk
+PASS Master conserva procesador y editor al cambiar canal / Pul Peerk
+PASS Master elimina efecto sin parar transporte / Pul Peerk
+PASS Master insercion y editor durante reproduccion / Ghost Kick
+PASS Master conserva procesador y editor al cambiar canal / Ghost Kick
+PASS Master elimina efecto sin parar transporte / Ghost Kick
+PASS Master insercion y editor durante reproduccion / PEERK DOOM
+PASS Master conserva procesador y editor al cambiar canal / PEERK DOOM
+PASS Master elimina efecto sin parar transporte / PEERK DOOM
+PASS Master insercion y editor durante reproduccion / SoundCraft 0
+PASS Master conserva procesador y editor al cambiar canal / SoundCraft 0
+PASS Master elimina efecto sin parar transporte / SoundCraft 0
+PASS Master insercion y editor durante reproduccion / SoundCraft 1
+PASS Master conserva procesador y editor al cambiar canal / SoundCraft 1
+PASS Master elimina efecto sin parar transporte / SoundCraft 1
+PASS Master insercion y editor durante reproduccion / SoundCraft 2
+PASS Master conserva procesador y editor al cambiar canal / SoundCraft 2
+PASS Master elimina efecto sin parar transporte / SoundCraft 2
+PASS Master insercion y editor durante reproduccion / SoundCraft 3
+PASS Master conserva procesador y editor al cambiar canal / SoundCraft 3
+PASS Master elimina efecto sin parar transporte / SoundCraft 3
+PASS Master insercion y editor durante reproduccion / SoundCraft 4
+PASS Master conserva procesador y editor al cambiar canal / SoundCraft 4
+PASS Master elimina efecto sin parar transporte / SoundCraft 4
+PASS Master insercion y editor durante reproduccion / SoundCraft 5
+PASS Master conserva procesador y editor al cambiar canal / SoundCraft 5
+PASS Master elimina efecto sin parar transporte / SoundCraft 5
+PASS Master insercion y editor durante reproduccion / SoundCraft 6
+PASS Master conserva procesador y editor al cambiar canal / SoundCraft 6
+PASS Master elimina efecto sin parar transporte / SoundCraft 6
+PASS Master insercion y editor durante reproduccion / SoundCraft 7
+PASS Master conserva procesador y editor al cambiar canal / SoundCraft 7
+PASS Master elimina efecto sin parar transporte / SoundCraft 7
+PASS Master insercion y editor durante reproduccion / SoundCraft 8
+PASS Master conserva procesador y editor al cambiar canal / SoundCraft 8
+PASS Master elimina efecto sin parar transporte / SoundCraft 8
+PASS Master insercion y editor durante reproduccion / SoundCraft 9
+PASS Master conserva procesador y editor al cambiar canal / SoundCraft 9
+PASS Master elimina efecto sin parar transporte / SoundCraft 9
+PASS Master insercion y editor durante reproduccion / SoundCraft 10
+PASS Master conserva procesador y editor al cambiar canal / SoundCraft 10
+PASS Master elimina efecto sin parar transporte / SoundCraft 10
+PASS Master insercion y editor durante reproduccion / SoundCraft 11
+PASS Master conserva procesador y editor al cambiar canal / SoundCraft 11
+PASS Master elimina efecto sin parar transporte / SoundCraft 11
+PASS Master insercion y editor durante reproduccion / SoundCraft 12
+PASS Master conserva procesador y editor al cambiar canal / SoundCraft 12
+PASS Master elimina efecto sin parar transporte / SoundCraft 12
+PASS Master insercion y editor durante reproduccion / SoundCraft 13
+PASS Master conserva procesador y editor al cambiar canal / SoundCraft 13
+PASS Master elimina efecto sin parar transporte / SoundCraft 13
+PASS Master insercion y editor durante reproduccion / SoundCraft 14
+PASS Master conserva procesador y editor al cambiar canal / SoundCraft 14
+PASS Master elimina efecto sin parar transporte / SoundCraft 14
+PASS Master insercion y editor durante reproduccion / SoundCraft 15
+PASS Master conserva procesador y editor al cambiar canal / SoundCraft 15
+PASS Master elimina efecto sin parar transporte / SoundCraft 15
+PASS Master insercion y editor durante reproduccion / SoundCraft 16
+PASS Master conserva procesador y editor al cambiar canal / SoundCraft 16
+PASS Master elimina efecto sin parar transporte / SoundCraft 16
+PASS Master insercion y editor durante reproduccion / SoundCraft 17
+PASS Master conserva procesador y editor al cambiar canal / SoundCraft 17
+PASS Master elimina efecto sin parar transporte / SoundCraft 17
+PASS Master insercion y editor durante reproduccion / SoundCraft 18
+PASS Master conserva procesador y editor al cambiar canal / SoundCraft 18
+PASS Master elimina efecto sin parar transporte / SoundCraft 18
+PASS Master insercion y editor durante reproduccion / SoundCraft 19
+PASS Master conserva procesador y editor al cambiar canal / SoundCraft 19
+PASS Master elimina efecto sin parar transporte / SoundCraft 19
+PASS Master insercion y editor durante reproduccion / SoundCraft 20
+PASS Master conserva procesador y editor al cambiar canal / SoundCraft 20
+PASS Master elimina efecto sin parar transporte / SoundCraft 20
+PASS Master insercion y editor durante reproduccion / SoundCraft 21
+PASS Master conserva procesador y editor al cambiar canal / SoundCraft 21
+PASS Master elimina efecto sin parar transporte / SoundCraft 21
+PASS Master insercion y editor durante reproduccion / SoundCraft 22
+PASS Master conserva procesador y editor al cambiar canal / SoundCraft 22
+PASS Master elimina efecto sin parar transporte / SoundCraft 22
+PASS Master insercion y editor durante reproduccion / SoundCraft 23
+PASS Master conserva procesador y editor al cambiar canal / SoundCraft 23
+PASS Master elimina efecto sin parar transporte / SoundCraft 23
+PASS Master insercion y editor durante reproduccion / SoundCraft 24
+PASS Master conserva procesador y editor al cambiar canal / SoundCraft 24
+PASS Master elimina efecto sin parar transporte / SoundCraft 24
+PASS Master insercion y editor durante reproduccion / SoundCraft 25
+PASS Master conserva procesador y editor al cambiar canal / SoundCraft 25
+PASS Master elimina efecto sin parar transporte / SoundCraft 25
+PASS Master insercion y editor durante reproduccion / SoundCraft 26
+PASS Master conserva procesador y editor al cambiar canal / SoundCraft 26
+PASS Master elimina efecto sin parar transporte / SoundCraft 26
+PASS Master insercion y editor durante reproduccion / SoundCraft 27
+PASS Master conserva procesador y editor al cambiar canal / SoundCraft 27
+PASS Master elimina efecto sin parar transporte / SoundCraft 27
+PASS Master insercion y editor durante reproduccion / SoundCraft 28
+PASS Master conserva procesador y editor al cambiar canal / SoundCraft 28
+PASS Master elimina efecto sin parar transporte / SoundCraft 28
+PASS Master recupera cadena y editor al reabrir
+PASS Ignite retirado del catalogo y de la creacion de dispositivos nuevos
+PASS Proyecto antiguo reconoce la referencia a Ignite
+PASS Ignite retirado deja pasar el audio y conserva el numero de canales
+PASS Guardar y reabrir preserva el orden, los ID, el estado y la automatizacion del dispositivo retirado
+PASS Automatizacion del host llega al DSP sin reenviarse como movimiento de usuario
+PASS Movimiento del plugin sigue llegando al host tras eliminar el eco
+PASS Posicion del host publicada sin compartir estructuras mutables
+PASS Cambio de estado bloqueado emite silencio sin esperar al hilo de interfaz
+PASS Reanudar DSP limpia notas tras cambio de estado
+PASS Procesador suspendido no recibe callbacks de audio
+PASS Arrastrar dispositivo cambia el orden del Master antes del medidor
+PASS Reordenar conserva procesador, editor y referencia del parametro
+PASS Reordenar conserva parametros y automatizacion
+PASS Deshacer restaura el orden anterior en un paso
+PASS Rehacer recupera el orden elegido
+PASS Reabrir conserva orden y automatizacion del Master
+PASS El orden elegido cambia la senal real exportada, no solo la interfaz
+PASS Orden libre de FX en pista
+PASS Orden libre de FX en bus
+PASS Orden libre de FX en retorno
+PASS Geometria de pintado preserva alturas variables y desplazamiento
+PASS Exportar SMF desde otro compas conserva 16 notas, silencios y longitud hasta el final
+PASS Cursor de Arrangement situado en el mismo pixel que el transporte
+PASS Detener transporte retira el cursor de lectura
+PASS Redibujar franjas con audio y MIDI conserva el cuadro completo dentro de un nivel por canal
+PASS Proyecto inicial con cuatro pistas
+PASS Ctrl+T crea pista de audio
+PASS Ctrl+Shift+T crea pista MIDI
+PASS Ctrl+Shift+M inserta clip MIDI
+PASS Ctrl+D duplica clip
+PASS Ctrl+E divide clip
+PASS Ctrl+4 desactiva rejilla
+PASS Shift+Arriba transpone una octava en piano roll
+PASS Ctrl+L activa loop
+PASS Ctrl+J consolida clips MIDI conservando 32 notas
+PASS Peerk Kick Engine DSP finito / estado 7191 bytes / pico 0.52483
+PASS Peerk Kick Engine interfaz original construida
+PASS Peerk Acid Engine DSP finito / estado 122922 bytes / pico 0.24865
+PASS Peerk Acid Engine interfaz original construida
+PASS Peerk Snare Engine DSP finito / estado 411 bytes / pico 0.61383
+PASS Peerk Snare Engine interfaz original construida
+PASS Peerk WAVE DSP finito / estado 12294 bytes / pico 0.23710
+PASS Peerk WAVE interfaz original construida
+PASS Peerk 90s Generator DSP finito / estado 13806 bytes / pico 0.00000
+PASS Peerk 90s Generator interfaz original construida
+PASS Peerksphera DSP finito / estado 433520 bytes / pico 0.12361
+PASS Peerksphera interfaz original construida
+PASS PEERK BASS 01 DSP finito / estado 1180 bytes / pico 0.28096
+PASS PEERK BASS 01 interfaz original construida
+PASS Peerk Rave DSP finito / estado 10128 bytes / pico 0.14849
+PASS Peerk Rave interfaz original construida
+PASS PEERK STATION 1 DSP finito / estado 31849 bytes / pico 0.17845
+PASS PEERK STATION 1 interfaz original construida
+PASS Hardgroove Machine DSP finito / estado 4644 bytes / pico 0.00000
+PASS Hardgroove Machine interfaz original construida
+PASS LOOPEERK DSP finito / estado 374 bytes / pico 0.10000
+PASS LOOPEERK interfaz original construida
+PASS CHOP SUEY! DSP finito / estado 1219 bytes / pico 0.00000
+PASS CHOP SUEY! interfaz original construida
+PASS My Clipper DSP finito / estado 256 bytes / pico 0.10000
+PASS My Clipper interfaz original construida
+PASS Peerk SpanK DSP finito / estado 16 bytes / pico 0.10000
+PASS Peerk SpanK interfaz original construida
+PASS Peerk Racks DSP finito / estado 806 bytes / pico 0.10000
+PASS Peerk Racks interfaz original construida
+PASS PEERK MASK DSP finito / estado 124 bytes / pico 0.10000
+PASS PEERK MASK interfaz original construida
+PASS Pul Peerk DSP finito / estado 415 bytes / pico 0.10000
+PASS Pul Peerk interfaz original construida
+PASS Ghost Kick DSP finito / estado 394 bytes / pico 0.07959
+PASS Ghost Kick interfaz original construida
+PASS PEERK DOOM DSP finito / estado 88 bytes / pico 0.10000
+PASS PEERK DOOM interfaz original construida
+PASS Kick integrado en pista sin VST3 externo
+PASS ADG crea dispositivo nativo dentro de la pista
+PASS Guardar proyecto
+PASS Exportacion offline WAV 48k / 24bit
+PASS Audio exportado finito y audible; pico 0.646073
+PASS Reabrir conserva pistas
+PASS Reabrir recupera Kick nativo
+PASS Reabrir recupera Acid nativo
+PASS Reabrir conserva el valor modificado del instrumento
+PASS Reabrir conserva XML y macros del rack
+PASS Importacion de audio real
+PASS Captura de interfaz real
+PASS Captura de Master y seccion de efectos
+FAILURES 0

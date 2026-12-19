@@ -1,0 +1,5 @@
+OpenRB-338, Copyright (C) 2026 the OpenRB-338 authors. GPL-3.0-only.
+https://github.com/pingw33n/OpenRB-338
+Revisión 0015d5041f2a2426b1b9e37b94f3920788b7ed2c.
+Peerk Circuit 338 0.1.0, adaptación para PVLSE, 22-11-2026. Código del instrumento bajo GPL v3. Distribuir con los fuentes correspondientes de PVLSE 0.5.22.
+VST is a registered trademark of Steinberg Media Technologies GmbH.

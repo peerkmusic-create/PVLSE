@@ -1,0 +1,21 @@
+PASS Detecta 100 BPM en audio sin etiqueta, con canales en contrafase: 100
+PASS Lee BPM decimal sin la palabra BPM y acepta loops con Kick en el nombre
+PASS Encuentra golpes desplazados en un loop
+PASS One-shot conserva duracion con BPM en el nombre
+PASS BPM explicito antes y despues del numero
+PASS Detecta el silencio inicial de 25 ms
+PASS Cuantiza tambien el primer ataque
+PASS Arrastre coloca ocho pulsos en la rejilla, incluso con snap de edicion apagado
+PASS Mantiene el primer fotograma de audio al acelerar el loop
+PASS Guarda el original y cuantiza los transitorios en una copia
+PASS Mantiene ocho pulsos a 140 BPM
+PASS Exporta el loop a 140 BPM
+PASS Mantiene ocho pulsos a 155 BPM
+PASS Exporta el loop a 155 BPM
+PASS Mantiene ocho pulsos a 95 BPM
+PASS Exporta el loop a 95 BPM
+PASS La preescucha sin etiquetas conserva los ocho pulsos
+PASS El loop reabre a tempo
+PASS El instrumento Sampler guarda el BPM de su capa
+PASS Renderiza el Sampler MIDI a 150
+PASS Renderiza el Sampler MIDI a 100
