@@ -65,13 +65,19 @@ void Main::runAudioExportTests(const File& dir,std::function<void(bool,String)> 
     for(int c=0;c<2;++c)for(int i=10560;i<10656;++i)impulse.setSample(c,i,.5f);
     editing::write(pulseFile,impulse,48000);wave=t->insertWaveClip("Pulso",pulseFile,{{TP(0),TP(.25)},TD(0)},false);wave->setAutoTempo(false);
     auto fx=edit->getPluginCache().createNewPlugin(te::DelayPlugin::xmlTypeName,{});
-    auto* delay=dynamic_cast<te::DelayPlugin*>(raw(fx));delay->lengthMs=80;delay->mixProportion->setParameter(.5f,sendNotification);t->pluginList.insertPlugin(fx,0,nullptr);
+    auto* delay=dynamic_cast<te::DelayPlugin*>(raw(fx));
+    // ExtendedDelay reads its automatable Time L control, not the legacy lengthMs.
+    if (auto time = delay->getAutomatableParameterByID("pvDelay0"))
+        time->setParameter(80.f, sendNotification);
+    else
+        delay->lengthMs = 80;
+    delay->mixProportion->setParameter(.5f,sendNotification);t->pluginList.insertPlugin(fx,0,nullptr);
     auto first=dir.getChildFile("export-first.wav"),second=dir.getChildFile("export-loop.wav");
     result=writeAudioExport(o,{TP(0),TP(.25)},{nullptr},first,statusText);
     o.loop=true;auto loopResult=writeAudioExport(o,{TP(0),TP(.25)},{nullptr},second,statusText);
     auto b1=samples(first),b2=samples(second);
     check(result.wasOk()&&loopResult.wasOk()&&b2.getNumSamples()==12000&&b1.getNumSamples()==12000
-        &&b1.getMagnitude(0,4800)<.00001&&b2.getMagnitude(0,4800)>.02,"Render como loop escribe la segunda pasada con el eco del final al principio / "+loopResult.getErrorMessage());
+        &&b1.getMagnitude(0,4800)<.00001&&b2.getMagnitude(2400,96)>.02,"Render como loop escribe la segunda pasada con el eco del final al principio / "+loopResult.getErrorMessage());
     fx=nullptr;wave=nullptr;
     newProject(false);stopTimer();selectTrack(0);t=track();
     auto missing=dir.getChildFile("fuente-reenlazada-"+Uuid().toString()+".wav");source.copyFileTo(missing);

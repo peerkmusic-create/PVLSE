@@ -18,7 +18,7 @@ check(installed && installed->processor->getName() == "Peerk Circuit 338",
 if (installed) {
     // Leave the arrangement clip free of notes; this is the instrument's own sequencer.
     auto clip = track()->insertMIDIClip("Circuit 338", te::TimeRange(TP(0), TP(4)), nullptr);
-    juce::ignoreUnused(clip);
+    clip = nullptr; // Release the test reference before load() destroys its owning Edit.
     installed->params[3]->parameter->setParameter(.83f, sendNotification);
     installed->flushPluginStateToValueTree();
     auto file = dir.getChildFile("Circuit338.pvlse");

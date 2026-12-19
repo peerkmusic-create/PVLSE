@@ -10,7 +10,15 @@ g='namespace arrangementGuides {'+a[a.index('struct Scale {'):a.index('inline ju
 p=(root/'Source/Harmony.cpp.h').read_text()
 p=p[p.index('int Piano::pitchAt'):p.index('Piano::Piano(')]
 s=r'''
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <cmath>
+#include <cstdint>
+#include <iostream>
+#include <limits>
+#include <random>
+#include <vector>
 using namespace std;
 using int16=short;using int64=long long;
 namespace Steinberg{using int16=short;constexpr int kResultTrue=0;
