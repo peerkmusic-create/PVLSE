@@ -32,6 +32,28 @@ El destino del motor es `build/PVLSE_artefacts/Release/PVLSE.exe`. La compilaci�
 
 Este proyecto compila el motor. Los bancos de sonido, presets de distribución, paquetes externos de voces, modelos, codificadores y plugins independientes se distribuyen por separado. Algunas funciones requieren los recursos instalados con la versión completa. Los avisos históricos de dependencias describen también componentes de ese instalador.
 
+## macOS experimental · Apple Silicon
+
+La aplicación incluye el motor 1.5.0. El reparador 1.5.2 y el monitor externo de recuperación son específicos de Windows. Usa copias de tus proyectos durante las pruebas.
+
+Abre Terminal en la raíz del repositorio desde una sesión nativa ARM64 con las herramientas de Xcode, Python 3 y rustup instalados. CMake 3.22 o posterior y Ninja son obligatorios. La prueba de exportación requiere LAME de Homebrew. Para compilar solo la aplicación puedes omitir LAME y ejecutar `./build-macos.sh` sin argumentos.
+
+```sh
+brew install cmake ninja lame
+rustup toolchain install 1.90.0 --profile minimal
+export RUSTUP_TOOLCHAIN=1.90.0
+shasum -a 256 -c --quiet SHA256SUMS
+python3 QA/regression.py
+./build-macos.sh --test
+./package-macos.sh
+```
+
+Sin la variable `RUSTUP_TOOLCHAIN`, el script usa Rust estable (mínimo 1.90). Ajusta `CMAKE_BUILD_PARALLEL_LEVEL` si necesitas limitar los cuatro trabajos simultáneos. La app queda en `build-arm64/PVLSE_artefacts/Release/PVLSE.app`. El segundo script monta y comprueba la imagen, después guarda el DMG y su huella SHA-256 en `build-arm64/`. Abre el DMG y arrastra PVLSE a Aplicaciones. La firma local no incluye certificado Developer ID ni notarización de Apple.
+
+- **Compatibilidad.** El objetivo de compilación del motor es macOS 13. El mínimo del codificador MP3 depende de las versiones instaladas de LAME y mpg123. Consulta `vtool -show-build` para cada binario antes de distribuir. Los bancos externos, el reconocimiento de voz de Windows y el entorno de separación de stems no se empaquetan.
+- **Pruebas.** La opción `--test` compila el VST3 Automation Probe sin instalarlo. Los informes de Circuit 338, exportación y transporte quedan en `build-arm64/qa.*/`, con preferencias independientes. El transporte usa bloques simulados a 48 kHz. Antes de publicar, comprueba en un Mac de destino la entrada de micrófono, la salida de audio, MIDI, los plugins de terceros y la reapertura de una copia de una sesión.
+- **JUCE.** El cambio local de `createNSWindowSnapshot` en `juce_Windowing_mac.mm` captura la vista de contenido con AppKit. Evita la API retirada en el SDK de macOS 15 y excluye el marco de la ventana. Revisa este cambio al actualizar JUCE.
+
 ## Compilar el parche 1.5.2
 
 Se necesitan Windows x64, .NET Framework 4.8, PowerShell, curl.exe y 7-Zip en su ruta predeterminada. El script descarga el instalador oficial 1.5 de unos 916 MiB, comprueba su SHA-256 y extrae el motor como datos sin ejecutar el instalador. Compila el reparador y las pruebas, verifica el motor y genera el paquete de reparación en una carpeta temporal nueva. Reserva espacio para la descarga y la extracción.
