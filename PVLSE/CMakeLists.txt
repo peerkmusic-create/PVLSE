@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(PVLSE VERSION 1.5.0 LANGUAGES C CXX)
+project(PVLSE VERSION 1.5.3 LANGUAGES C CXX)
 option(PVLSE_UPDATE_ONLY "Build the host without the separate factory banks" ON)
 if(NOT PVLSE_UPDATE_ONLY)
 set(PVLSE_BANK_NAME "Peerk_Kick_Builder_22.bank")

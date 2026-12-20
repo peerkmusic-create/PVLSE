@@ -1,0 +1,40 @@
+name: PVLSE 1.5.3 Windows x64
+on:
+  push:
+    branches: [codigo-1.5.3]
+permissions:
+  contents: read
+jobs:
+  motor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    env:
+      CMAKE_BUILD_PARALLEL_LEVEL: 3
+      CCACHE_DIR: /home/runner/ccache
+      CCACHE_MAXSIZE: 1600M
+      RUSTUP_TOOLCHAIN: 1.90.0
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends g++-mingw-w64-x86-64-posix ninja-build ccache libasound2-dev libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxcomposite-dev libfreetype-dev libfontconfig1-dev libgl1-mesa-dev
+          rustup toolchain install 1.90.0 --profile minimal --target x86_64-pc-windows-gnu
+      - uses: actions/cache/restore@v4
+        with:
+          path: /home/runner/ccache
+          key: pvlse153-${{ github.run_id }}
+          restore-keys: pvlse153-
+      - name: Compilar Windows x64
+        run: |
+          export CMAKE_CXX_COMPILER_LAUNCHER=ccache CMAKE_C_COMPILER_LAUNCHER=ccache
+          cmake -S PVLSE -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE="$PWD/PVLSE/Packaging/mingw-toolchain.cmake" -DPVLSE_UPDATE_ONLY=ON -DCMAKE_CXX_FLAGS_RELEASE="-O2 -DNDEBUG" -DCMAKE_EXE_LINKER_FLAGS=-s
+          ninja -C build -j3 -k 6 PVLSE
+      - if: always()
+        run: ccache -s
+      - if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: /home/runner/ccache
+          key: pvlse153-${{ github.run_id }}
