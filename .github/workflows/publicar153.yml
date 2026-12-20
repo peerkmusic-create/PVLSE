@@ -46,6 +46,8 @@ jobs:
           SHA-256 del instalador
           $EXPECTED
           EOF
-          gh release create v1.5.3 "$FILE" --target "$SOURCE" --title "PVLSE 1.5.3" --notes-file notes.txt --latest
+          # Tag the publishing revision only if its source files match the tested tree.
+          gh api "repos/$GH_REPO/compare/$SOURCE...$GITHUB_SHA" | jq -e '.status=="ahead" and (.files|length>0) and all(.files[]; .filename|startswith(".github/workflows/"))'
+          gh release create v1.5.3 "$FILE" --target "$GITHUB_SHA" --title "PVLSE 1.5.3" --notes-file notes.txt --latest
           curl --retry 5 --retry-all-errors -fsSL "https://github.com/$GH_REPO/releases/download/v1.5.3/$FILE" -o downloaded.exe
           echo "$EXPECTED  downloaded.exe" | sha256sum --check
