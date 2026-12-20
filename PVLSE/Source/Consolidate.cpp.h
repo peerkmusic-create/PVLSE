@@ -30,7 +30,7 @@ void Main::consolidateArrangement() {
         bool anyMidi=false,anyAudio=false;
         for (auto* c:rows[row]->getClips()) {
             const double a=c->getPosition().getStart().inSeconds(), b=c->getPosition().getEnd().inSeconds();
-            if (ranged ? (b<=p.a || a>=p.b) : !selected.contains(c)) continue;
+            if (ranged ? (jmin(b,p.b)-jmax(a,p.a)<.5/editSampleRate()) : !selected.contains(c)) continue;
             if (!dynamic_cast<te::MidiClip*>(c) && !dynamic_cast<te::WaveAudioClip*>(c)) {
                 setStatus("Consolidar: tipo de clip no admitido");return;
             }
@@ -119,6 +119,8 @@ void Main::consolidateArrangement() {
                 wave->setTimeStretchMode(te::TimeStretcher::soundtouchBetter);
                 wave->setAutoTempo(true);
                 wave->setLoopRangeBeats({BP(0),BD(p.sourceBeats)});
+                wave->setEnd(TP(p.b),true);
+                wave->setOffset(TD(0));
                 result = wave;
             }
         }
@@ -129,11 +131,11 @@ void Main::consolidateArrangement() {
         }
         for(auto c:p.clips){
             if(ranged){
-                if(c->getPosition().getEnd()>TP(p.b) && !p.track->splitClip(*c,TP(p.b))){
+                if(c->getPosition().getEnd().inSeconds()-p.b>=.5/editSampleRate() && !p.track->splitClip(*c,TP(p.b))){
                     results.clear();result=nullptr;edit->getUndoManager().undoCurrentTransactionOnly();cleanup();
                     refreshEditing();setStatus("No se pudo conservar el extremo final; operacion revertida");return;
                 }
-                if(c->getPosition().getStart()<TP(p.a)){
+                if(p.a-c->getPosition().getStart().inSeconds()>=.5/editSampleRate()){
                     auto right=p.track->splitClip(*c,TP(p.a));
                     if(!right){
                         results.clear();result=nullptr;edit->getUndoManager().undoCurrentTransactionOnly();cleanup();

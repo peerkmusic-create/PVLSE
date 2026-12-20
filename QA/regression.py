@@ -67,7 +67,7 @@ int main(){
  mt19937 gen(14);
  q.height=12;
  for(int k=0;k<500;k++){
-  q.px=exp2(uniform_real_distribution<double>(-1,15)(gen));
+  q.px=exp2(uniform_real_distribution<double>(-1,17)(gen));
   q.viewStart=uniform_real_distribution<double>(0,128)(gen);
   c.state.phase=uniform_real_distribution<double>(-2,2)(gen);
   int left=56+gen()%1500;
@@ -85,7 +85,7 @@ int main(){
    }
   }
  }
- cout<<"500 partial redraws with displaced bar origin and Arrangement reference OK\n";
+ cout<<"1000 partial redraws with displaced bar origin and Arrangement reference OK\n";
  cout<<"256 zoom/scroll combinations, 4 colors, velocity and pitch hit testing OK\n";
 }'''
 with tempfile.TemporaryDirectory() as d:

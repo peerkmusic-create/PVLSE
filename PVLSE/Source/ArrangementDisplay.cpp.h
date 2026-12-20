@@ -52,7 +52,7 @@ void Main::updateTransportDisplay(double beat, bool playing, bool recording)
 {
     const auto previousLeft = leftBeat;
     if (follow && !followPaused && playing && (xAt(beat) > contentWidth() - 30 || beat < leftBeat))
-        leftBeat = jmax(0., beat - 2);
+        leftBeat = jmax(0., beat - jmin(2.,0.15*contentWidth()/pxBeat));
 
     const auto second = static_cast<int64_t>(std::floor(jmax(0.0, edit->getTransport().getPosition().inSeconds())));
     if (lastClockSecond != second) {

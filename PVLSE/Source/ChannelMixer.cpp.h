@@ -109,7 +109,8 @@ void ChannelMixer::refresh() {
     }
 }
 void ChannelMixer::resized() {
-    int width=getWidth();panX=jlimit(135,235,width/3);sendsX=panX+78+(busGain.isVisible()?72:0);
+    int width=getWidth();panX=jlimit(135,235,width/3);const int controlsEnd=panX+78+(busGain.isVisible()?72:0);
+    sendsX=jmax(controlsEnd,width-48-88*sends.size());
     app.volume.setBounds(6,20,panX-12,34);app.pan.setBounds(panX,13,66,getHeight()-14);
     busGain.setBounds(panX+72,13,66,getHeight()-14);
     sendView.setBounds(sendsX,3,jmax(0,width-sendsX-48),getHeight()-5);
@@ -126,7 +127,7 @@ void ChannelMixer::paint(Graphics& g) {
     
     g.drawText("PAN",panX,1,66,15,Justification::centred);
     if(busGain.isVisible())g.drawText("BUS %",panX+72,1,66,15,Justification::centred);
-    if(!sends.isEmpty()){
+    if(sendView.isVisible()){
         g.setColour(palette::line);g.drawVerticalLine(sendsX-4,4.f,float(getHeight()-4));
         g.setColour(palette::dim);g.setFont(9);
         g.drawText(String::fromUTF8("ENVÍOS"),getWidth()-47,8,44,17,Justification::centred);

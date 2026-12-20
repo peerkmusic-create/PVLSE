@@ -30,7 +30,7 @@ void Timeline::paint(Graphics& g){auto& a=app;auto layout=a.buildTrackLayout();S
  {
  Graphics::ScopedSaveState trackClip(g);
  g.reduceClipRegion(0,topEdge,cw,jmax(0,limit-topEdge));
- for(int row=firstRow;row<visible.size();row++){int i=visible[row],y=a.trackY(i),rh=a.trackBaseHeight(i);if(y>=limit)break;if(y+a.trackHeight(i)<=topEdge)continue;auto* t=all[i];if(!a.masterSelected&&a.selectedTracks.contains(t->itemID)){g.setColour(palette::selectedLane);g.fillRect(0,y,cw,rh);guides.paint(g,{0,y,cw,rh},false,true);}g.setColour(palette::line);g.drawHorizontalLine(y+rh-1,0,float(cw));for(auto* c:t->getClips()){auto r=a.clipRect(*c,i);if(r.getRight()<0||r.getX()>cw)continue;Graphics::ScopedSaveState clipBounds(g);if(!g.reduceClipRegion(r.toNearestInt()))continue;Colour colour=t->getColour();if(colour.isTransparent())colour=dynamic_cast<te::MidiClip*>(c)?palette::accent:palette::orange;g.setColour(colour.withAlpha(c->isMuted()?.18f:.82f));g.fillRect(r);g.setColour(palette::bg.withAlpha(.82f));g.fillRect(r.withTrimmedTop(23));guides.paint(g,r.withTrimmedTop(23).toNearestInt(),true);g.setColour(palette::bg);g.setFont(Font(12,Font::bold));g.drawText(c->getName(),r.reduced(6,2).withHeight(19),Justification::centredLeft,true);g.setColour(colour);if(auto* audio=dynamic_cast<te::WaveAudioClip*>(c)){auto area = r.toNearestInt().withTrimmedTop(26).withTrimmedBottom(3);
+ for(int row=firstRow;row<visible.size();row++){int i=visible[row],y=a.trackY(i),rh=a.trackBaseHeight(i);if(y>=limit)break;if(y+a.trackHeight(i)<=topEdge)continue;auto* t=all[i];if(!a.masterSelected&&a.selectedTracks.contains(t->itemID)){g.setColour(palette::selectedLane);g.fillRect(0,y,cw,rh);guides.paint(g,{0,y,cw,rh},false,true);}g.setColour(palette::line);g.drawHorizontalLine(y+rh-1,0,float(cw));for(auto* c:t->getClips()){auto r=a.clipRect(*c,i);if(r.getRight()<0||r.getX()>cw)continue;Graphics::ScopedSaveState clipBounds(g);if(!g.reduceClipRegion(r.getIntersection(Rectangle<float>(0.f,float(topEdge),float(cw),float(limit-topEdge))).getSmallestIntegerContainer()))continue;Colour colour=t->getColour();if(colour.isTransparent())colour=dynamic_cast<te::MidiClip*>(c)?palette::accent:palette::orange;g.setColour(colour.withAlpha(c->isMuted()?.18f:.82f));g.fillRect(r);g.setColour(palette::bg.withAlpha(.82f));g.fillRect(r.withTrimmedTop(23));guides.paint(g,r.withTrimmedTop(23).getIntersection(Rectangle<float>(0.f,float(topEdge),float(cw),float(limit-topEdge))).toNearestInt(),true);g.setColour(palette::bg);g.setFont(Font(12,Font::bold));g.drawText(c->getName(),r.reduced(6,2).withHeight(19),Justification::centredLeft,true);g.setColour(colour);if(auto* audio=dynamic_cast<te::WaveAudioClip*>(c)){auto area = r.getIntersection(Rectangle<float>(0.f,r.getY(),float(cw),r.getHeight())).toNearestInt().withTrimmedTop(26).withTrimmedBottom(3);
  area = area.getIntersection({0,area.getY(),cw,area.getHeight()});
  if(g.clipRegionIntersects(area))clipwave::draw(g,*audio,a.thumbnail(*audio),area,
     [&](int x){return a.seconds(a.beatAt(float(x)));},
@@ -45,6 +45,22 @@ void Timeline::paint(Graphics& g){auto& a=app;auto layout=a.buildTrackLayout();S
  if(a.automation&&!a.rowFolded(*t)){if(i==a.trackIndex&&!a.masterSelected&&a.autoParam&&a.autoParam->getTrack()==t)a.paintAutomation(g,{a.autoParam,{0,float(y),float(cw),float(rh)},i,-1});auto lanes=a.automationLanes(i);for(int n=0;n<lanes.size();++n)a.paintAutomation(g,{lanes[n],{0,float(y+rh+n*78),float(cw),78},i,n});}}
 
  if(a.selectionIsRange&&a.selB>a.selA){for(int row=a.rangeFirst;row<=a.rangeLast&&row<all.size();++row){if(row<0||!visible.contains(row))continue;Rectangle<float> selection(a.xAt(a.selA),float(a.trackY(row)),a.xAt(a.selB)-a.xAt(a.selA),float(a.trackBaseHeight(row)));g.setColour(palette::selection.withAlpha(.74f));g.fillRect(selection);g.setColour(palette::blue);g.drawRect(selection,1.5f);}}
+ // Draw boundaries after selection and automation. Measure each end independently.
+ for(int row=firstRow;row<visible.size();++row){
+    const int ti=visible[row],y=a.trackY(ti),h=a.trackBaseHeight(ti);
+    if(y>=limit)break;
+    if(y+h<=topEdge||!g.clipRegionIntersects({0,y,cw,h}))continue;
+    for(auto* clip:all[ti]->getClips()){
+        auto pos=clip->getPosition();
+        for(auto point:{pos.getStart(),pos.getEnd()}){
+            float edge=a.xAt(a.beats(point));
+            if(edge < -1 || edge>cw+1)continue;
+            int x=roundToInt(edge);
+            g.setColour(Colour(0xff090a0d));g.fillRect(x-1,y+2,2,h-5);
+            g.setColour(palette::text.withAlpha(.76f));g.fillRect(x,y+2,1,jmin(19,h-5));
+        }
+    }
+ }
  }
  for(int row=firstRow;row<visible.size();++row){
  int i=visible[row],y=a.trackY(i),rh=a.trackBaseHeight(i);if(y>=limit)break;
@@ -107,7 +123,7 @@ void Timeline::paint(Graphics& g){auto& a=app;auto layout=a.buildTrackLayout();S
  g.setColour(palette::line);g.drawHorizontalLine(limit,0,float(getWidth()));
  g.setColour(palette::dim);g.setFont(12);
  g.drawText("Suelta archivos y dispositivos",0,limit,cw,Main::dropHeight,Justification::centred);
- g.drawText("+ RETORNO",cw+10,limit,a.headerWidth-20,Main::dropHeight,Justification::centredLeft);
+ 
 
  paintTimeRuler(g);
  limit=a.masterTop();
@@ -149,7 +165,7 @@ void Timeline::mouseDown(const MouseEvent& e){auto& a=app;grabKeyboardFocus();do
  resizeTrack=-1;navigationDrag=0;sendTarget=nullptr;resizeHeights.clear();
  if(a.flLayout&&a.fl->beginGesture(e))return;
  if(a.onDropArea(e.y)){
-     if(e.x>=a.contentWidth() && !e.mods.isPopupMenu())a.createReturn();
+     // Return creation is in the send strip beside Main.
      return;
  }
  if(e.x>=a.contentWidth() && !e.mods.isPopupMenu()){
@@ -178,7 +194,7 @@ void Timeline::mouseDown(const MouseEvent& e){auto& a=app;grabKeyboardFocus();do
  }
  if(a.onTimeStrip(e.y)){
      if(e.x<a.contentWidth() && e.y<a.timeRulerTop()+Main::timeRulerHeight && !e.mods.isPopupMenu()){
-         a.marker=jmax(0.,a.arrangementGrid.quantize(a.beatAt(e.position.x),a.pxBeat,e.mods.isAltDown()));
+         a.marker=a.selectionBeat(e.position.x,e.mods.isAltDown());
          a.edit->getTransport().setPosition(TP(a.seconds(a.marker)));repaint();
      }
      return;
@@ -193,7 +209,7 @@ void Timeline::mouseDown(const MouseEvent& e){auto& a=app;grabKeyboardFocus();do
  if(auto area=a.automationAt(e.position);area.parameter){
   if(e.x>=a.contentWidth()&&area.lane>=0){a.autoParam=area.parameter;PopupMenu menu;menu.addItem(1,"Ocultar este carril");menu.addItem(2,"Carriles y automatizacion...");int choice=pvlseui::showMenu(menu);if(choice==1)a.removeAutomationLane(area.track,area.lane);if(choice==2)a.automationMenu(area.track);return;}
   if(e.x<a.contentWidth()){a.autoParam=area.parameter;a.autoPoint=-1;a.focus=Main::envelopes;automationBounds=area.bounds;automationDrag=area.parameter;auto& curve=automationDrag->getCurve();float best=9;for(int n=0;n<curve.getNumPoints();++n){float distance=Point<float>(a.xAt(a.beats(curve.getPointTime(n))),automationY(*automationDrag,area.bounds,curve.getPointValue(n))).getDistanceFrom(e.position);if(distance<best){best=distance;automationPoint=n;}}
-   double beat=jmax(0.,a.arrangementGrid.quantize(a.beatAt(e.position.x),a.pxBeat,e.mods.isAltDown()));a.marker=beat;a.autoPoint=automationPoint;
+   double beat=a.selectionBeat(e.position.x,e.mods.isAltDown());a.marker=beat;a.autoPoint=automationPoint;
    if(e.mods.isPopupMenu()){PopupMenu menu;menu.addItem(1,"Eliminar punto",automationPoint>=0);menu.addItem(2,"Copiar tramo   Ctrl+C",a.selB>a.selA);menu.addItem(3,"Pegar automatizacion   Ctrl+V",a.automationClipboard.isValid());menu.addItem(4,"Eliminar tramo   Supr",a.selB>a.selA);menu.addItem(5,"Duplicar tramo   Ctrl+D",a.selB>a.selA);menu.addItem(6,"Carriles y automatizacion...");int result=pvlseui::showMenu(menu);if(result==1){curve.removePoint(automationPoint);a.autoPoint=-1;}if(result==2)a.automationEdit(1);if(result==3)a.automationEdit(3);if(result==4)a.automationEdit(5);if(result==5)a.automationEdit(4);if(result==6)a.automationMenu(area.track);automationDrag=nullptr;repaint();return;}
    if(e.mods.isShiftDown()){automationRange=true;automationStart=beat;a.selA=a.selB=beat;return;}
    if(e.mods.isAltDown()&&automationPoint<0){automationPoint=curve.indexBefore(TP(a.seconds(beat)));if(automationPoint>=0&&automationPoint+1<curve.getNumPoints()){automationCurve=true;originalCurve=curve.getPointCurve(automationPoint);return;}}
@@ -210,7 +226,7 @@ void Timeline::mouseDown(const MouseEvent& e){auto& a=app;grabKeyboardFocus();do
  case HeaderRoute::none:break;
  }}else if(y>=55&&y<80){controlDrag=x<115?1:2;controlStart=controlDrag==1?a.channelVolume()->getVolumeDb():a.channelVolume()->getPan();}
  else if(y>=80&&y<103)a.openInstrument();
- else if(y>=104){int bus=sendHit(index,x,y);if(bus>=0)for(auto* ret:a.tracksList())if(ret->state.hasProperty("pvlseReturn")&&int(ret->state["pvlseReturn"])==bus){sendTarget=ret;controlDrag=3;auto* send=a.track()->getAuxSendPlugin(bus);controlStart=send?channelui::percent(send->getGainDb()):0;break;}}repaint();return;}double beat=jmax(0.,a.arrangementGrid.quantize(a.beatAt(e.position.x),a.pxBeat,e.mods.isAltDown()));if(e.y<36){auto loop=a.edit->getTransport().getLoopRange();loopA=a.beats(loop.getStart());loopB=a.beats(loop.getEnd());if(e.y>=22&&e.x>=a.xAt(loopA)-6&&e.x<=a.xAt(loopB)+6){a.loopFocused=true;if(!loop.isEmpty()&&!e.mods.isPopupMenu()){a.marker=loopA;repaint();}loopDrag=std::abs(e.x-a.xAt(loopA))<8?1:std::abs(e.x-a.xAt(loopB))<8?2:3;return;}if(e.mods.isPopupMenu()){a.gridMenu(false);return;}a.marker=beat;a.edit->getTransport().setPosition(TP(a.seconds(beat)));return;}if(index>=0)a.selectTrack(index);a.focus=Main::arrangement;auto hit=clipedges::hit(a,e.position);if(auto* c=hit.clip){
+ else if(y>=104){int bus=sendHit(index,x,y);if(bus>=0)for(auto* ret:a.tracksList())if(ret->state.hasProperty("pvlseReturn")&&int(ret->state["pvlseReturn"])==bus){sendTarget=ret;controlDrag=3;auto* send=a.track()->getAuxSendPlugin(bus);controlStart=send?channelui::percent(send->getGainDb()):0;break;}}repaint();return;}double beat=a.selectionBeat(e.position.x,e.mods.isAltDown());if(e.y<36){auto loop=a.edit->getTransport().getLoopRange();loopA=a.beats(loop.getStart());loopB=a.beats(loop.getEnd());if(e.y>=22&&e.x>=a.xAt(loopA)-6&&e.x<=a.xAt(loopB)+6){a.loopFocused=true;if(!loop.isEmpty()&&!e.mods.isPopupMenu()){a.marker=loopA;repaint();}loopDrag=std::abs(e.x-a.xAt(loopA))<8?1:std::abs(e.x-a.xAt(loopB))<8?2:3;return;}if(e.mods.isPopupMenu()){a.gridMenu(false);return;}a.marker=beat;a.edit->getTransport().setPosition(TP(a.seconds(beat)));return;}if(index>=0)a.selectTrack(index);a.focus=Main::arrangement;auto hit=clipedges::hit(a,e.position);if(auto* c=hit.clip){
  bool wantsStretch=hit.side&&e.mods.isShiftDown()&&dynamic_cast<te::WaveAudioClip*>(c);
  if(!wantsStretch&&!e.mods.isPopupMenu()&&a.selectionIsRange&&a.selB>a.selA&&a.rangeFirst==index&&a.rangeLast==index&&a.selected.size()==1&&a.selected.contains(c)&&a.beatAt(e.position.x)>=a.selA&&a.beatAt(e.position.x)<a.selB&&e.y<a.trackY(index)+26){
     sliceStart=jmax(a.seconds(a.selA),c->getPosition().getStart().inSeconds());
@@ -242,8 +258,8 @@ void Timeline::mouseDown(const MouseEvent& e){auto& a=app;grabKeyboardFocus();do
 void Timeline::mouseDrag(const MouseEvent& e){auto& a=app;
  if(a.flLayout&&a.fl->flGesture){a.fl->paintPattern(e);return;}
  if(resizeTrack>=0){for(auto item:resizeHeights)a.setTrackBaseHeight(item.first,item.second+e.y-int(down.y));repaint();return;}
- if(navigationDrag){if(navigationDrag==1){double anchor=navLeft+down.x/navScale;a.pxBeat=jlimit(1.,1600.,navScale*std::pow(2.,(e.y-down.y)/100.));a.leftBeat=jmax(0.,anchor-e.x/a.pxBeat);}else{a.leftBeat=jmax(0.,navLeft-(e.x-down.x)/navScale);a.scrollVertical(navVertical-(e.y-down.y));}a.navigator.repaint();repaint();return;}
-if(a.takeMouseDrag(e))return;if((!dragging.isEmpty()||fadeClip)&&!a.clipsEditable())return;if(automationDrag){auto& curve=automationDrag->getCurve();double beat=jmax(0.,a.arrangementGrid.quantize(a.beatAt(e.position.x),a.pxBeat,e.mods.isAltDown()));if(automationRange){a.selA=jmin(automationStart,beat);a.selB=jmax(automationStart,beat);}else if(automationCurve&&automationPoint>=0){curve.setCurveValue(automationPoint,jlimit(-1.f,1.f,originalCurve+(down.y-e.position.y)/100.f));}else if(automationPoint>=0){float level=jlimit(0.f,1.f,(automationBounds.getBottom()-8-e.position.y)/(automationBounds.getHeight()-16));double time=a.seconds(beat),minimum=automationPoint>0?curve.getPointTime(automationPoint-1).inSeconds()+.000001:0,maximum=automationPoint+1<curve.getNumPoints()?curve.getPointTime(automationPoint+1).inSeconds()-.000001:1.e9;time=jmax(minimum,jmin(maximum,time));automationPoint=curve.movePoint(automationPoint,TP(time),automationDrag->valueRange.convertFrom0to1(level),false);a.autoPoint=automationPoint;}repaint();return;}if(fadeDrag){
+ if(navigationDrag){if(navigationDrag==1){double anchor=navLeft+down.x/navScale;a.pxBeat=jlimit(1.,Main::arrangementMaxZoom,navScale*std::pow(2.,(e.y-down.y)/100.));a.leftBeat=jmax(0.,anchor-e.x/a.pxBeat);}else{a.leftBeat=jmax(0.,navLeft-(e.x-down.x)/navScale);a.scrollVertical(navVertical-(e.y-down.y));}a.navigator.repaint();repaint();return;}
+if(a.takeMouseDrag(e))return;if((!dragging.isEmpty()||fadeClip)&&!a.clipsEditable())return;if(automationDrag){auto& curve=automationDrag->getCurve();double beat=a.selectionBeat(e.position.x,e.mods.isAltDown());if(automationRange){a.selA=jmin(automationStart,beat);a.selB=jmax(automationStart,beat);}else if(automationCurve&&automationPoint>=0){curve.setCurveValue(automationPoint,jlimit(-1.f,1.f,originalCurve+(down.y-e.position.y)/100.f));}else if(automationPoint>=0){float level=jlimit(0.f,1.f,(automationBounds.getBottom()-8-e.position.y)/(automationBounds.getHeight()-16));double time=a.seconds(beat),minimum=automationPoint>0?curve.getPointTime(automationPoint-1).inSeconds()+.000001:0,maximum=automationPoint+1<curve.getNumPoints()?curve.getPointTime(automationPoint+1).inSeconds()-.000001:1.e9;time=jmax(minimum,jmin(maximum,time));automationPoint=curve.movePoint(automationPoint,TP(time),automationDrag->valueRange.convertFrom0to1(level),false);a.autoPoint=automationPoint;}repaint();return;}if(fadeDrag){
     if(auto* clip=dynamic_cast<te::WaveAudioClip*>(fadeClip.get())){
         const auto bounds=clip->getPosition();
         const double time=a.seconds(jmax(0.,a.beatAt(e.position.x)+grabBeatOffset));
@@ -270,7 +286,7 @@ if(a.takeMouseDrag(e))return;if((!dragging.isEmpty()||fadeClip)&&!a.clipsEditabl
  float movement=std::abs(dx)>=std::abs(delta)?dx:delta;
  float position=float(mixfader::position(controlStart))+movement/(e.mods.isShiftDown()?900.f:90.f);
  a.channelVolume()->setVolumeDb(float(mixfader::db(jlimit(0.f,1.f,position))));
- }else a.channelVolume()->setPan(jlimit(-1.f,1.f,controlStart+float(e.x-down.x)*(e.mods.isShiftDown()?.001f:.01f)));a.syncing=true;a.volume.setValue(a.channelVolume()->getVolumeDb(),dontSendNotification);a.pan.setValue(a.channelVolume()->getPan(),dontSendNotification);a.syncing=false;repaint();return;}if(loopDrag){double delta=(e.x-down.x)/a.pxBeat,start=loopA,end=loopB,min=a.arrangementGrid.quantum(a.pxBeat);if(loopDrag==1)start=jlimit(0.,end-min,a.arrangementGrid.quantize(loopA+delta,a.pxBeat,e.mods.isAltDown()));else if(loopDrag==2)end=jmax(start+min,a.arrangementGrid.quantize(loopB+delta,a.pxBeat,e.mods.isAltDown()));else{start=jmax(0.,a.arrangementGrid.quantize(loopA+delta,a.pxBeat,e.mods.isAltDown()));end=start+loopB-loopA;}a.edit->getTransport().setLoopRange({TP(a.seconds(start)),TP(a.seconds(end))});a.marker=start;repaint();return;}if(headerDrag>=0)return;if(rangeDrag){double priorA=a.selA,priorB=a.selB;int priorFirst=a.rangeFirst,priorLast=a.rangeLast;double beat=jmax(0.,a.arrangementGrid.quantize(a.beatAt(e.position.x),a.pxBeat,e.mods.isAltDown()));a.selA=jmin(beat,origBeat);a.selB=jmax(beat,origBeat);int last=a.trackAtY(e.y);if(last<0)last=e.y<36?0:a.tracksList().size()-1;a.rangeFirst=jmax(0,jmin(rangeTrack,last));a.rangeLast=jmin(a.tracksList().size()-1,jmax(rangeTrack,last));
+ }else a.channelVolume()->setPan(jlimit(-1.f,1.f,controlStart+float(e.x-down.x)*(e.mods.isShiftDown()?.001f:.01f)));a.syncing=true;a.volume.setValue(a.channelVolume()->getVolumeDb(),dontSendNotification);a.pan.setValue(a.channelVolume()->getPan(),dontSendNotification);a.syncing=false;repaint();return;}if(loopDrag){double delta=(e.x-down.x)/a.pxBeat,start=loopA,end=loopB,min=a.arrangementGrid.quantum(a.pxBeat);if(loopDrag==1)start=jlimit(0.,end-min,a.arrangementGrid.quantize(loopA+delta,a.pxBeat,e.mods.isAltDown()));else if(loopDrag==2)end=jmax(start+min,a.arrangementGrid.quantize(loopB+delta,a.pxBeat,e.mods.isAltDown()));else{start=jmax(0.,a.arrangementGrid.quantize(loopA+delta,a.pxBeat,e.mods.isAltDown()));end=start+loopB-loopA;}a.edit->getTransport().setLoopRange({TP(a.seconds(start)),TP(a.seconds(end))});a.marker=start;repaint();return;}if(headerDrag>=0)return;if(rangeDrag){double priorA=a.selA,priorB=a.selB;int priorFirst=a.rangeFirst,priorLast=a.rangeLast;double beat=a.selectionBeat(e.position.x,e.mods.isAltDown());a.selA=jmin(beat,origBeat);a.selB=jmax(beat,origBeat);int last=a.trackAtY(e.y);if(last<0)last=e.y<36?0:a.tracksList().size()-1;a.rangeFirst=jmax(0,jmin(rangeTrack,last));a.rangeLast=jmin(a.tracksList().size()-1,jmax(rangeTrack,last));
  if(priorA!=a.selA||priorB!=a.selB||priorFirst!=a.rangeFirst||priorLast!=a.rangeLast){
   int l=jmax(0,int(a.xAt(jmin(priorA,a.selA)))-4),r=jmin(a.contentWidth(),int(a.xAt(jmax(priorB,a.selB)))+5);
   repaint(l,0,jmax(0,r-l),a.trackAreaBottom());
@@ -352,7 +368,10 @@ void Timeline::mouseWheelMove(const MouseEvent& e,const MouseWheelDetails& wheel
  if(a.onReturnDock(e.y)&&!e.mods.isCtrlDown()&&!e.mods.isAltDown()&&!e.mods.isShiftDown()){
      a.returnScroll=a.returnScrollPosition()-roundToInt(wheel.deltaY*130);a.returnScroll=a.returnScrollPosition();repaint();return;
  }
- if(e.mods.isCtrlDown()){a.zoomBy(std::pow(1.3,wheel.deltaY*3));a.followPaused=true;}
+ if(e.mods.isCtrlDown()){const double x=jlimit(0.,double(jmax(0,a.contentWidth())),double(e.position.x));
+    const double b=a.leftBeat+x/a.pxBeat;
+    a.pxBeat=jlimit(1.,Main::arrangementMaxZoom,a.pxBeat*std::pow(1.3,wheel.deltaY*3));
+    a.leftBeat=jmax(0.,b-x/a.pxBeat);a.followPaused=true;}
  else if(e.mods.isAltDown()){
   int index=a.trackAtY(e.y);if(index>=0){a.transaction();Array<int> targets;
    if(a.selectionIsRange&&a.selB>a.selA){for(int i=a.rangeFirst;i<=a.rangeLast;++i)targets.add(i);}else{for(auto* t:a.selectedTrackObjects())targets.add(a.tracksList().indexOf(t));if(!targets.contains(index)){targets.clear();targets.add(index);}}

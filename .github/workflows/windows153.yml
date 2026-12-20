@@ -30,6 +30,7 @@ jobs:
         run: |
           export CMAKE_CXX_COMPILER_LAUNCHER=ccache CMAKE_C_COMPILER_LAUNCHER=ccache
           cmake -S PVLSE -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE="$PWD/PVLSE/Packaging/mingw-toolchain.cmake" -DPVLSE_UPDATE_ONLY=ON -DCMAKE_CXX_FLAGS_RELEASE="-O2 -DNDEBUG" -DCMAKE_EXE_LINKER_FLAGS=-s
+          python3 QA/regression.py
           ninja -C build -j3 -k 6 PVLSE
       - if: always()
         run: ccache -s
@@ -38,3 +39,112 @@ jobs:
         with:
           path: /home/runner/ccache
           key: pvlse153-${{ github.run_id }}
+      - name: Conservar motor para validación
+        uses: actions/upload-artifact@v4
+        with:
+          name: Motor153
+          path: build/PVLSE_artefacts/Release/PVLSE.exe
+          if-no-files-found: error
+          retention-days: 7
+  installer:
+    needs: motor
+    runs-on: windows-2022
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: Motor153
+          path: Update
+      - name: Compilar instalador y analizar con Defender
+        working-directory: Update
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (!(Test-Path $iscc)) {
+            choco install innosetup -y --no-progress
+            if ($LASTEXITCODE) {throw 'Inno Setup'}
+          }
+          $hash = (Get-FileHash PVLSE.exe).Hash.ToLowerInvariant()
+          Write-Host "Motor: $hash"
+          & $iscc "/DNewHash=$hash" Update.iss
+          if ($LASTEXITCODE) {throw 'Compilación de la actualización'}
+          $exe = (Resolve-Path .\out\PVLSE_1.5.3_Actualizacion.exe).Path
+          $dest = "$env:USERPROFILE\Downloads\PVLSE_1.5.3_Actualizacion.exe"
+          New-Item -ItemType Directory -Force (Split-Path $dest) | Out-Null
+          Copy-Item $exe $dest
+          $engine = Join-Path (Split-Path $dest) 'PVLSE.exe'
+          Copy-Item PVLSE.exe $engine
+          Get-MpComputerStatus | Format-List AntivirusSignatureAge,AntivirusSignatureVersion
+          foreach($file in @($engine,$dest)){
+            $res = & "$env:ProgramFiles\Windows Defender\MpCmdRun.exe" -Scan -ScanType 3 -File $file -DisableRemediation
+            $res
+            if ($LASTEXITCODE -ne 0 -or "$res" -notmatch 'found no threats') { throw 'Defender no concluyente' }
+          }
+          if ((Get-FileHash $dest).Hash -ne (Get-FileHash $exe).Hash) {throw 'Error de integridad'}
+          (Get-FileHash $exe).Hash | Set-Content out\SHA256.txt -Encoding ascii
+          Get-FileHash $exe | Format-List
+      - name: Prueba de rechazo, actualización real de 1.5 y reinstalación
+        working-directory: Update
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $exe = (Resolve-Path .\out\PVLSE_1.5.3_Actualizacion.exe).Path
+          $testDir = Join-Path $env:LOCALAPPDATA 'Programs\PVLSE'
+          New-Item -ItemType Directory -Force $testDir | Out-Null
+          $target = Join-Path $testDir 'PVLSE.exe'
+          'No sobrescribir' | Set-Content $target
+          'Prueba' | Set-Content "$testDir\prueba.pvlse"
+          function Invoke-SetupTest {
+            $p=Start-Process $exe -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /LOG=prueba.log' -PassThru -Wait
+            Write-Host "Código instalador: $($p.ExitCode)"
+            if(Test-Path prueba.log){Get-Content prueba.log -Tail 10|Out-Host}
+            return $p.ExitCode
+          }
+          if ((Invoke-SetupTest) -eq 0 -or (Get-Content $target) -ne 'No sobrescribir') {throw 'Se aceptó un archivo desconocido'}
+          curl.exe -fsSL --retry 2 -o base.exe https://github.com/peerkmusic-create/PVLSE/releases/download/v1.5/PVLSE_1.5.exe
+          if ($LASTEXITCODE -or (Get-FileHash base.exe).Hash -ne 'dfdad35ec612ae0059c6859d8b58968feb59bcec59b93ba605c7bc9251165f55') {throw 'Instalador 1.5 inesperado'}
+          & 'C:\Program Files\7-Zip\7z.exe' e base.exe "-o$testDir" '-y' '$PLUGINSDIR/payload/PVLSE.exe'
+          if ($LASTEXITCODE -or (Get-FileHash $target).Hash -ne '7563efaf45eea453f80e8896da11ff3ded3880fd5f2ca7a1777252ab64e25c63') {throw 'Motor base inesperado'}
+          foreach ($n in 1,2){
+            if ((Invoke-SetupTest) -ne 0 -or (Get-FileHash $target).Hash -ne (Get-FileHash PVLSE.exe).Hash -or (Get-Content "$testDir\prueba.pvlse") -ne 'Prueba') {throw 'Instalación fallida'}
+          }
+      - name: Probar motor instalado en Windows
+        working-directory: Update
+        shell: pwsh
+        run: |
+          $env:PVLSE_QA_153='1'
+          $target = Join-Path $env:LOCALAPPDATA 'Programs\PVLSE\PVLSE.exe'
+          $qaDir = Join-Path $env:RUNNER_TEMP 'Pruebas153'
+          $p=Start-Process $target -ArgumentList "--qa-headless $qaDir" -PassThru
+          if (!$p.WaitForExit(150000)) {throw 'Tiempo agotado'}
+          Write-Host "Código de pruebas: $($p.ExitCode)"
+          Get-Content "$qaDir\validation.txt"
+          if($p.ExitCode -ne 0 -or !(Select-String -Path "$qaDir\validation.txt" -Pattern 'golpe 4')){throw 'Fallo en el motor'}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Instalador153
+          path: Update/out/
+          retention-days: 7
+          if-no-files-found: error
+  clamav:
+    needs: installer
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Motor153
+          path: scan
+      - uses: actions/download-artifact@v4
+        with:
+          name: Instalador153
+          path: scan
+      - name: Verificar instalador y motor con ClamAV
+        run: |
+          cd scan
+          test "$(sha256sum PVLSE_1.5.3_Actualizacion.exe | cut -d' ' -f1)" = "$(tr -d '\r\n' <SHA256.txt | tr A-F a-f)"
+          docker run --rm --network none --cap-drop ALL -v "$PWD:/examen:ro" --entrypoint clamscan clamav/clamav:stable --recursive --max-filesize=120M --max-scansize=220M /examen

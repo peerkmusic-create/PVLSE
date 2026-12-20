@@ -26,8 +26,17 @@ bool renderWarpAudio(const juce::File& source,const juce::File& destination,
  // Percussive mode preserves an un-stretched grain at every interior anchor.
  // Rubber Band handles the surrounding material; cosine edges join the grain.
  if(mode==0){std::vector<std::pair<size_t,size_t>> points{{0,0}};for(auto pair:map)points.push_back(pair);
+  // Protect the very first transient too, including the body of a kick.
+  if(points.size()>1 && channels<=2){
+     int r=int(std::min(reader->sampleRate*.075,.40*double(std::min(points[1].first,points[1].second))));
+     if(r>=2){
+        ProtectedAttack a;a.at=0;a.radius=r;a.audio.setSize(channels,2*r+1);a.audio.clear();
+        if(!reader->read(&a.audio,r,r+1,0,true,true))return false;
+        attacks.push_back(std::move(a));
+     }
+  }
   for(size_t i=1;i+1<points.size();++i){auto [in,out]=points[i];auto before=points[i-1],after=points[i+1];
-   int radius=int(std::min(double(reader->sampleRate*.025),.4*double(std::min({in-before.first,after.first-in,out-before.second,after.second-out}))));
+   int radius=int(std::min(double(reader->sampleRate*.075),.4*double(std::min({in-before.first,after.first-in,out-before.second,after.second-out}))));
    if(radius<2)continue;ProtectedAttack attack;attack.at=int64_t(out);attack.radius=radius;attack.audio.setSize(channels,2*radius+1);
    if(!reader->read(&attack.audio,0,2*radius+1,int64_t(in)-radius,true,true))return false;attacks.push_back(std::move(attack));
   }

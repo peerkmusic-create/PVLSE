@@ -1073,10 +1073,10 @@ public:
         else
             resamplerReader->setSpeedRatio (blockSpeedRatio);
 
-        setPosition (tr.getStart());
-
+        // Reset before seeking so latency from the previous block cannot move the attack.
         if (! isContiguous)
             reset();
+        setPosition (tr.getStart());
 
         return readSamples (destBuffer);
     }
@@ -1422,6 +1422,7 @@ public:
                 const auto dest = destBuffer.getIterator (channel).sample;
 
                 auto& resampler = resamplers[(size_t) channel];
+                if (! isContiguous) resampler.reset();
                 resampler.process (resamplerRatio, src, dest, (int) numFrames);
             }
             else
@@ -1769,7 +1770,15 @@ void WaveNode::processSection (ProcessContext& pc, juce::Range<int64_t> timeline
             const auto dest = destBuffer.getIterator (channel).sample;
 
             auto& state = *channelState->getUnchecked ((int) channel);
-            state.resampler.processAdding (ratio, src, dest, (int) numFrames, gains[channel & 1]);
+            if (! getPlayHeadState().isContiguousWithPreviousBlock() || sectionEditTime.getStart() <= editPosition.getStart())
+            {
+                state.resampler.reset();
+                state.lastSample = 0.0f;
+            }
+            if (numFileSamples == (int) numFrames && audioFileSampleRate == outputSampleRate && originalSpeedRatio == 1.0)
+                juce::FloatVectorOperations::addWithMultiply (dest, src, gains[channel & 1], (int) numFrames);
+            else
+                state.resampler.processAdding (ratio, src, dest, (int) numFrames, gains[channel & 1]);
 
             if (lastSampleFadeLength > 0)
             {
@@ -2286,7 +2295,7 @@ void WaveNodeRealTime::processSection (ProcessContext& pc)
         pitchAdjustReader->setKey (getKeyToSyncTo (sectionEditTime.getStart()));
 
     // Read through the audio stack
-    const auto isContiguous = getPlayHeadState().isContiguousWithPreviousBlock();
+    const auto isContiguous = ! sectionContainsStartOfClip && ! isFirstBlock && getPlayHeadState().isContiguousWithPreviousBlock();
     uint32_t lastSampleFadeLength = (isFirstBlock && ! sectionContainsStartOfClip) ? std::min (numFrames, 10u) : 0;
     isFirstBlock = false;
 

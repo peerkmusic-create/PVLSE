@@ -14,7 +14,7 @@ inline juce::File directory() {
 }
 inline void crash(void*) {
     // Best effort only: a damaged process may not be able to produce a trace.
-    crashFile.replaceWithText("PVLSE 1.5   / CIERRE INESPERADO\n"
+    crashFile.replaceWithText("PVLSE 1.5.3   / CIERRE INESPERADO\n"
         + juce::Time::getCurrentTime().toISO8601(true) + "\n"
         + "Accion: " + juce::String(currentAction.load()) + "\n" + juce::SystemStats::getStackBacktrace());
 }
@@ -24,7 +24,7 @@ inline std::unique_ptr<juce::FileLogger> start() {
     if(file.existsAsFile())file.copyFileTo(folder.getChildFile("previous-session.log"));
     file.deleteFile();
     crashFile=folder.getChildFile("last-crash.log");
-    auto logger=std::make_unique<juce::FileLogger>(file,"PVLSE 1.5   / "
+    auto logger=std::make_unique<juce::FileLogger>(file,"PVLSE 1.5.3   / "
         +juce::SystemStats::getOperatingSystemName(),1024*1024);
     juce::Logger::setCurrentLogger(logger.get());
     juce::SystemStats::setApplicationCrashHandler(crash);

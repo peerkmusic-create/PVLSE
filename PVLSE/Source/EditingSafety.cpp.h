@@ -145,7 +145,11 @@ void Main::erase() {
         selected.clear();
         Logger::writeToLog("DELETE RANGE " + String(selA,6) + " " + String(selB,6)
                            + " TRACKS " + String(first) + " " + String(last));
-        for (int i = first; i <= last; ++i) rows[i]->deleteRegion(range, nullptr);
+        for (int i = first; i <= last; ++i){
+            Array<te::Clip::Ptr> affected;
+            for (auto* c:rows[i]->getClips()) if(c->getPosition().time.overlaps(range))affected.add(c);
+            for (auto c:affected)te::deleteRegion(*c,range);
+        }
         setStatus("Tramo eliminado; el resto del arrangement conserva su posicion. Ctrl+Z: deshacer");
     } else {
         auto clips = selected;

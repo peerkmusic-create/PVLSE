@@ -21,12 +21,13 @@ bool Main::editTime(int action,bool showDialog){
     if(!edit||edit->getTransport().isRecording()){setStatus("Deten la grabacion antes de editar tiempo");return false;}
     double from=selA,to=selB;if(!(to>from)){from=marker;to=from+4;}
     if(action==1&&showDialog&&!(selB>selA)){AlertWindow dialog("Insertar silencio","Duracion en negras",AlertWindow::NoIcon);dialog.addTextEditor("beats","4","Negras");dialog.addButton("Insertar",1);dialog.addButton("Cancelar",0);if(dialog.runModalLoop()!=1)return false;from=marker;to=from+dialog.getTextEditorContents("beats").getDoubleValue();}
-    if(!std::isfinite(from)||!std::isfinite(to)||from<0||to-from<GridSettings::minimum||to-from>1000000)return false;
+    if(!std::isfinite(from)||!std::isfinite(to)||from<0||(action==2 ? seconds(to)-seconds(from)<0.5/editSampleRate() : to-from<GridSettings::minimum)||to-from>1000000)return false;
     if(action==2||action==3||action==5){
         ValueTree copied("PVLSE_TIME_CLIPBOARD");copied.setProperty("length",to-from,nullptr);copied.setProperty("project",project.getFullPathName(),nullptr);
         auto temporary=te::createEmptyEdit(engine,File());temporary->tempoSequence.copyFrom(edit->tempoSequence);auto target=temporary->insertNewAudioTrack(te::TrackInsertPoint::getEndOfTracks(*temporary),nullptr);
         for(auto* track:tracksList()){ValueTree row("ROW");row.setProperty("track",track->itemID.toString(),nullptr);row.setProperty("name",track->getName(),nullptr);
             for(auto* clip:track->getClips()){double begin=beats(clip->getPosition().getStart()),end=beats(clip->getPosition().getEnd());if(end<=from||begin>=to)continue;
+                if(seconds(jmin(end,to))-seconds(jmax(begin,from))<.5/editSampleRate())continue;
                 auto state=clip->state.createCopy();te::EditItemID::remapIDs(state,nullptr,*temporary);auto* trimmed=target->insertClipWithState(state);if(!trimmed)return false;
                 if(auto* wave=dynamic_cast<te::WaveAudioClip*>(trimmed))wave->getSourceFileReference().setToDirectFileReference(dynamic_cast<te::WaveAudioClip*>(clip)->getSourceFileReference().getFile(),false);
                 if(begin<from)trimmed->setStart(TP(seconds(from)),true,false);if(end>to)trimmed->setEnd(TP(seconds(to)),true);
@@ -74,14 +75,14 @@ bool Main::arrangementSelection(double& from,double& to)const{
 void Main::zoomSelection(){followPaused=true;
  double a=0,b=0;if(!arrangementSelection(a,b)||contentWidth()<=0)return;
  zoomHistory.push_back({leftBeat,pxBeat});if(zoomHistory.size()>64)zoomHistory.erase(zoomHistory.begin());
- leftBeat=a;pxBeat=jlimit(1.,1600.,contentWidth()/(b-a));timeline.repaint();navigator.repaint();
+ leftBeat=a;pxBeat=jlimit(1.,Main::arrangementMaxZoom,contentWidth()/(b-a));timeline.repaint();navigator.repaint();
 }
 void Main::zoomBack(){if(zoomHistory.empty()){fit();return;}auto previous=zoomHistory.back();zoomHistory.pop_back();leftBeat=previous.first;pxBeat=previous.second;timeline.repaint();navigator.repaint();}
 void Main::zoomBy(double factor){followPaused=true;
  double a=0,b=0;const bool hasRange=arrangementSelection(a,b);
  const double anchor=hasRange?(a+b)*.5:marker;
  const double x=jlimit(0.,double(jmax(1,contentWidth())),(anchor-leftBeat)*pxBeat);
- pxBeat=jlimit(1.,1600.,pxBeat*factor);leftBeat=jmax(0.,anchor-x/pxBeat);
+ pxBeat=jlimit(1.,Main::arrangementMaxZoom,pxBeat*factor);leftBeat=jmax(0.,anchor-x/pxBeat);
  timeline.repaint();navigator.repaint();
 }
 void Main::loopCommand(int command){auto range=edit->getTransport().getLoopRange();double start=beats(range.getStart()),end=beats(range.getEnd()),length=end-start,step=arrangementGrid.quantum(pxBeat);if(length<=0)return;

@@ -5,7 +5,7 @@
 namespace sampletempo {
 struct Hit { double seconds; float strength; };
 struct Analysis {
-    double bpm = 0, beats = 0, rate = 0;
+    double bpm = 0, beats = 0, rate = 0, renderedBpm = 0;
     int64_t frames = 0, leadingSilence = 0;
     juce::String method;
     std::vector<Hit> hits;
@@ -253,6 +253,13 @@ inline bool render(const juce::File& source,const juce::File& destination,
                    const Analysis& a,double grid,double tempo,const std::function<bool()>& cancel) {
     auto map=anchors(a,grid);
     if(map.empty())map={{0,0},{size_t(a.frames),size_t(a.frames)}};
+    // Protect on-grid hits as well when only tempo changes.
+    if(map.size()==2 && std::abs(a.bpm-tempo)>.01){
+        for(auto hit:a.hits){
+            const auto frame=size_t(std::llround(hit.seconds*a.rate));
+            if(frame>0 && frame<size_t(a.frames)) map[frame]=frame;
+        }
+    }
     const int64_t skip=headShift(a,grid);
     juce::TemporaryFile trimmed(".wav");
     auto input=source;

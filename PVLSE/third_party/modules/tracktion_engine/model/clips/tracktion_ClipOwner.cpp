@@ -604,6 +604,18 @@ juce::Array<Clip*> deleteRegion (Clip& c, TimeRange range)
 
     auto pos = c.getPosition();
 
+    // Ignore round-trip errors between seconds, beats and samples. Keep one-frame tails.
+    const auto rate = c.edit.engine.getDeviceManager().getSampleRate();
+    const auto halfFrame = TimeDuration::fromSeconds (0.5 / (rate > 0 ? rate : 48000.0));
+    if (range.getEnd() <= pos.getStart() || range.getStart() >= pos.getEnd())
+        return newClips;
+    if (range.getStart() - pos.getStart() < halfFrame && pos.getEnd() - range.getEnd() < halfFrame)
+        range = pos.time;
+    else if (range.getStart() - pos.getStart() < halfFrame)
+        range = range.withStart (pos.getStart());
+    else if (pos.getEnd() - range.getEnd() < halfFrame)
+        range = range.withEnd (pos.getEnd());
+
     if (range.contains (pos.time))
     {
         c.removeFromParent();
@@ -658,7 +670,9 @@ Clip* split (Clip& clip, const TimePosition time)
     if (auto track = dynamic_cast<Track*> (parent))
         track->setFrozen (false, Track::groupFreeze);
 
-    if (clip.getPosition().time.reduced (0.001s).contains (time)
+    const double hz = edit.engine.getDeviceManager().getSampleRate();
+    const auto guard = TimeDuration::fromSeconds (0.5 / (hz > 0 ? hz : 48000.0));
+    if (time - clip.getPosition().getStart() >= guard && clip.getPosition().getEnd() - time >= guard
          && ! clip.isGrouped())
     {
         auto newClipState = clip.state.createCopy();

@@ -236,7 +236,9 @@ void Main::installSampler(const File& file, const String& name, double duration,
 bool Main::stretchClip(te::WaveAudioClip& clip,double sourceBpm){
     if(isFrozen(dynamic_cast<te::AudioTrack*>(clip.getTrack())) || !std::isfinite(sourceBpm) || sourceBpm<20 || sourceBpm>999)return false;
     auto af=clip.getAudioFile();
-    const double lengthBeats=af.getLength()*sourceBpm/60.;
+    double lengthBeats=af.getLength()*sourceBpm/60.;
+    const double exact=std::round(lengthBeats*2.)/2.;
+    if(exact>0 && std::abs(lengthBeats-exact)*60./sourceBpm < 1./16000.)lengthBeats=exact;
     auto& info=clip.getLoopInfo();
     info.setInMarker(0);info.setOutMarker(-1);info.setNumerator(4);info.setDenominator(4);info.setNumBeats(lengthBeats);
     clip.setSyncType(te::Clip::syncBarsBeats);clip.setUsesProxy(false);
@@ -291,14 +293,22 @@ double Main::importBeat(double beat)const {
     const double step=arrangementGrid.quantum(pxBeat);
     return jmax(0.,quantizeImport?std::round(beat/step)*step:beat);
 }
-File Main::prepareSample(const File& original,const File& media,double reference,sampletempo::Analysis& analysis){
+File Main::prepareSample(const File& original,const File& media,double reference,sampletempo::Analysis& analysis,bool arrangementImport){
     if(!warpLoops)return media;
     analysis=sampletempo::analyse(engine,format,original,reference);
     const double grid=arrangementGrid.quantum(pxBeat);
-    if(!quantizeImport || !analysis.bpm || sampletempo::anchors(analysis,grid).empty())return media;
+    if(!quantizeImport || !analysis.bpm)return media;
+    const bool drums=arrangementImport && analysis.hits.size()>=3 && analysis.frames>0 && analysis.rate>0
+                    && analysis.frames/analysis.rate<=60 && reference>0
+                    && std::abs(analysis.bpm/reference-1.)<=.15;
+    if(sampletempo::anchors(analysis,grid).empty() && (!drums || std::abs(analysis.bpm-reference)<.01))return media;
+    const double target=drums ? reference : analysis.bpm;
     auto folder=project.getParentDirectory().getChildFile(project.getFileNameWithoutExtension()+"_Media");
     if(folder.createDirectory().failed())return media;
     auto output=folder.getNonexistentChildFile(original.getFileNameWithoutExtension()+"_Q",".wav");
-    if(sampletempo::render(media,output,analysis,grid,analysis.bpm,[]{return false;}))return output;
+    if(sampletempo::render(media,output,analysis,grid,target,[]{return false;})){
+        analysis.renderedBpm=target;
+        return output;
+    }
     return media;
 }
