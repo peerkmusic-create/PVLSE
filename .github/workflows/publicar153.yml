@@ -1,0 +1,51 @@
+name: Publicar PVLSE 1.5.3 verificada
+on:
+  push:
+    branches: [codigo-1.5.3]
+    paths: ['.github/workflows/publicar153.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: peerkmusic-create/PVLSE
+      RUN: '50621283193'
+      SOURCE: 3642e9b8ad6dc82a36bde99de3a8faadfd05ca2f
+      EXPECTED: c3d5745498eb8fcea0dfc98d9373754d6fd386d64221c3bbe13cd1afd91afe27
+      FILE: PVLSE_1.5.3_Actualizacion.exe
+    steps:
+      - name: Comprobar procedencia, versión y resultados
+        run: |
+          set -euo pipefail
+          gh api "repos/$GH_REPO/actions/runs/$RUN" | jq -e --arg sha "$SOURCE" '.conclusion=="success" and .head_sha==$sha and .head_branch=="codigo-1.5.3" and .event=="push"'
+          gh api "repos/$GH_REPO/actions/runs/$RUN/jobs" | jq -e '[.jobs[] | select(.conclusion=="success") | .name] | sort == ["clamav","installer","motor"]'
+          gh run download "$RUN" -n Instalador153
+          echo "$EXPECTED  $FILE" | sha256sum --check
+          curl --retry 3 -fsSL "https://github.com/$GH_REPO/archive/$SOURCE.zip" -o source.zip
+          unzip -tq source.zip
+          sha256sum source.zip
+          stat -c '%s bytes' source.zip
+          unzip -Z1 source.zip | grep -E '/Update/Update.iss$'
+      - name: Publicar y verificar la descarga
+        run: |
+          set -euo pipefail
+          cat > notes.txt <<EOF
+          Actualización de PVLSE para Windows x64. Requiere la instalación completa 1.5. Guarda el proyecto, cierra PVLSE y ejecuta $FILE. Pulsa Instalar. El asistente localiza la instalación automáticamente y sustituye únicamente el motor.
+
+          - Zoom de Arrangement de hasta 131.072 píxeles por negra con Ctrl + rueda y selección a muestras con Alt cuando la rejilla está activa.
+          - Separadores de clips y controles de envíos junto a Main.
+          - Ajustes al borrar, duplicar y consolidar fragmentos.
+          - Reinicio de la interpolación al reposicionar la reproducción y protección del ataque al ajustar loops rítmicos al tempo.
+
+          Análisis del instalador y el motor con Microsoft Defender y ClamAV sin detecciones en el momento de publicación. Sin firma digital de editor. No ejecutes el actualizador retirado 1.5.1. Si hay una alerta, detén la instalación.
+
+          SHA-256 del instalador
+          $EXPECTED
+          EOF
+          gh release create v1.5.3 "$FILE" --target "$SOURCE" --title "PVLSE 1.5.3" --notes-file notes.txt --latest
+          curl --retry 5 --retry-all-errors -fsSL "https://github.com/$GH_REPO/releases/download/v1.5.3/$FILE" -o downloaded.exe
+          echo "$EXPECTED  downloaded.exe" | sha256sum --check

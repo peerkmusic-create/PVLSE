@@ -2,6 +2,7 @@ name: PVLSE 1.5.3 Windows x64
 on:
   push:
     branches: [codigo-1.5.3]
+    paths: ['PVLSE/**', 'Update/**', 'QA/**']
 permissions:
   contents: read
 jobs:
