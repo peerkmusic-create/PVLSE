@@ -1,0 +1,132 @@
+name: PVLSE 1.6.1 con GOPNIK · Windows x64
+on:
+  push:
+    branches: ['publicar/gopnik-161']
+    paths: ['.github/workflows/actualizacion161.yml']
+permissions: {}
+env:
+  SUM: 'cf04bccdcbae71920e639f38a1c4d99ad42bc97b80128ef0e4985adf78dab8af'
+  BIN: PVLSE_1.6.1_Actualizacion.exe
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verificar instalador y versión anterior
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for sha in af6f1b8e7895ee895e569f10156737d77baa55bf cc12f258213b4b29773e2e5e9b57537967b6ef61 e5999ee0a553494a3e1c2551c40474d13eabd10c ead419d808438fe41bef87de6ecc1cf7bb47ea6b d5bc2a235c1978007c6b288acd3c9489cf4602ab 3091271fa16dab50f915335c6da4ae3dad539fa0; do
+            gh api "repos/$GITHUB_REPOSITORY/git/blobs/$sha" --jq .content | base64 -d > "$RUNNER_TEMP/part"
+            test "$(git hash-object "$RUNNER_TEMP/part")" = "$sha"
+            cat "$RUNNER_TEMP/part" >> "$RUNNER_TEMP/$BIN"
+          done
+          cd "$RUNNER_TEMP"
+          echo "$SUM  $BIN" | sha256sum -c -
+          test "$(stat -c%s "$BIN")" = "25675825"
+          gh release view v1.6 -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | grep -Fx PVLSE_1.6.exe
+      - name: Probar las descargas y el manual en escritorio y móvil
+        run: |
+          set -euo pipefail
+          grep -Fq "$SUM" index.html
+          node --check manual.js
+          node --check chapters.js
+          python -m pip install -q playwright
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import threading, functools, os, shutil
+          from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+          class Handler(SimpleHTTPRequestHandler):
+              def log_message(self,*args):pass
+          server=ThreadingHTTPServer(('127.0.0.1',0),Handler)
+          threading.Thread(target=server.serve_forever,daemon=True).start()
+          site="http://127.0.0.1:"+str(server.server_port)+"/"
+          os.makedirs("qa",exist_ok=True)
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(executable_path=shutil.which("google-chrome"))
+              for width,height in [(1440,940),(1024,840),(390,844),(320,725)]:
+                  page=browser.new_page(viewport={'width':width,'height':height},reduced_motion="reduce")
+                  page.route("https://**/*",lambda route:route.abort())
+                  page.on("pageerror",lambda e: print(str(e)[:150]))
+                  page.goto(site+"index.html",wait_until='domcontentloaded')
+                  page.evaluate('document.fonts.ready')
+                  page.wait_for_function('document.querySelector("#preview img").naturalWidth>0',timeout=12000)
+                  assert page.locator('#preview img').get_attribute('src')=='GOPNIK-161.png'
+                  for path in ["v1.6.1/PVLSE_1.6.1_Actualizacion.exe","v1.6/PVLSE_1.6.exe"]:
+                      assert page.locator('a[href="https://github.com/peerkmusic-create/PVLSE/releases/download/'+path+'"]').count()==3
+                  if width in (1440,390):
+                      page.screenshot(path=f'qa/Portada-{width}.png')
+                      page.locator('#descargas').screenshot(path=f'qa/Descargas-{width}.png')
+                  for sel in ['#install','#patch','.full16 .dl','.patch161 .dl']:
+                      box=page.locator(sel).bounding_box()
+                      assert box and box['x']>=-1 and box['x']+box['width']<=width+1,(width,sel,box)
+                  page.goto(site+"manual.html#novedades")
+                  assert page.locator('#article h1').inner_text()=='PVLSE 1.6.1'
+                  assert "GOPNIK" in page.locator('#article').inner_text()
+                  assert "1.6.1" in page.locator('#edition').inner_text()
+                  page.goto(site+"manual.html#p3")
+                  page.wait_for_function('document.querySelector("#article").innerText.includes("GOPNIK")')
+                  print('PASS',width,'Descargas, vista de GOPNIK y manual')
+                  page.close()
+              browser.close()
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Web161
+          path: qa/*.png
+          retention-days: 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ActualizacionWindows
+          path: ${{ runner.temp }}/PVLSE_1.6.1_Actualizacion.exe
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 1
+  publicar:
+    needs: comprobar
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ActualizacionWindows
+      - name: Publicar actualización y verificar la descarga pública completa
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          echo "$SUM  $BIN" | sha256sum -c -
+          cat > notas.md <<'END'
+          **Actualización acumulativa para Windows 10 y 11 de 64 bits.** Requiere PVLSE 1.6 o una 1.6.1 anterior. Si empiezas desde cero, instala primero [PVLSE 1.6](https://github.com/peerkmusic-create/PVLSE/releases/download/v1.6/PVLSE_1.6.exe).
+
+          Guarda el proyecto, cierra PVLSE y ejecuta `PVLSE_1.6.1_Actualizacion.exe`. No hace falta desinstalar. El instalador conserva tus proyectos y presets.
+
+          - GOPNIK se abre como copia de trabajo con 13 pistas y 185 clips MIDI. Ctrl + N abre una sesión vacía.
+          - Puedes marcar el próximo inicio sin interrumpir la reproducción y saltar a él con Play.
+          - Al arrastrar un VST3, se abre su editor flotante. Al cerrarlo queda el módulo compacto.
+          - Ctrl + D duplica el efecto seleccionado. Ctrl + arrastre copia el efecto a otro canal. Arrastrar sin Ctrl lo mueve.
+          - Mejoras en el arranque de audio, la previsualización de muestras, Delay, Reverb y Echo. Los envíos A y B se oyen con la pista en Solo.
+
+          [Manual de usuario](https://peerkmusic-create.github.io/PVLSE/manual.html#novedades) · [Descargas](https://peerkmusic-create.github.io/PVLSE/#descargas)
+
+          Instalador sin firma digital. SHA-256 `cf04bccdcbae71920e639f38a1c4d99ad42bc97b80128ef0e4985adf78dab8af`
+          END
+          repo="$GITHUB_REPOSITORY"
+          if gh release view v1.6.1 -R "$repo" >/dev/null 2>&1; then
+            echo "La versión ya existe. Se mantiene sin modificar."
+            exit 1
+          fi
+          gh release create v1.6.1 "$BIN" -R "$repo" --target 'a44dc311c809a48b659e10c89e317f9f5c04e682' --title 'PVLSE 1.6.1 · Actualización acumulativa con GOPNIK' --notes-file notas.md --latest
+          unset GH_TOKEN
+          curl --retry 5 --retry-all-errors --retry-delay 4 --proto '=https' -fsSL "https://github.com/$repo/releases/download/v1.6.1/$BIN" -o comprobacion.exe
+          echo "$SUM  comprobacion.exe" | sha256sum -c -
