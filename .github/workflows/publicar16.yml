@@ -1,0 +1,104 @@
+name: PVLSE 1.6 para Windows x64
+on:
+  push:
+    branches: ['publicar/1.6*']
+    paths: ['.github/workflows/publicar16.yml']
+permissions: {}
+jobs:
+  recibir:
+    if: github.repository == 'peerkmusic-create/PVLSE'
+    runs-on: ubuntu-latest
+    timeout-minutes: 21
+    permissions:
+      contents: read
+    steps:
+      - name: Preparar certificado temporal de recepción
+        run: |
+          umask 077
+          openssl req -x509 -newkey rsa:3072 -nodes -days 1 -subj '/CN=PVLSE-1.6' -keyout "$RUNNER_TEMP/key.pem" -out certificate.pem 2>/dev/null
+          openssl x509 -in certificate.pem -outform DER | sha256sum
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Receptor160
+          path: certificate.pem
+          retention-days: 1
+      - name: Recibir el instalador, verificar nombre, tamaño y SHA-256
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          umask 077
+          cd "$RUNNER_TEMP"
+          trap 'rm -f key.pem entrega.der entrega.b64 origen binario.zip' EXIT
+          for i in {1..120}; do
+            if gh api "repos/$GITHUB_REPOSITORY/contents/entrega-$GITHUB_RUN_ID.b64?ref=$GITHUB_REF_NAME" --jq .content > entrega.b64 2>/dev/null; then
+              base64 -d < entrega.b64 | base64 -d > entrega.der
+              openssl cms -decrypt -binary -inform DER -in entrega.der -recip "$GITHUB_WORKSPACE/certificate.pem" -inkey key.pem -out origen
+              break
+            fi
+            sleep 7
+          done
+          test -s origen
+          unset GH_TOKEN
+          python - <<'PY'
+          from urllib.parse import urlsplit
+          import zipfile, shutil, subprocess
+          url=open('origen').read().strip()
+          h=urlsplit(url)
+          assert h.scheme=='https' and h.hostname.endswith(('.blob.core.windows.net','.actions.githubusercontent.com','.githubusercontent.com'))
+          status=subprocess.call(['curl','-fs','--proto','=https','--retry','2','--max-time','210','-o','binario.zip',url],stderr=subprocess.DEVNULL)
+          if status: raise RuntimeError('Descarga del instalador, código '+str(status))
+          with zipfile.ZipFile('binario.zip') as z:
+            fn='PVLSE_1.6.exe'
+            assert z.namelist()==[fn] and z.getinfo(fn).file_size==958821319
+            with z.open(fn) as src, open(fn,'wb') as dest:
+              shutil.copyfileobj(src,dest,1024*1024)
+          PY
+          echo '7e99cffc3930ec6327e791f9599d6c9fb4081c09562b8cab87f37c00d3ca6194  PVLSE_1.6.exe' | sha256sum -c -
+          mv PVLSE_1.6.exe "$GITHUB_WORKSPACE"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Distribucion160
+          path: PVLSE_1.6.exe
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 1
+  publicar:
+    needs: recibir
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Distribucion160
+      - name: Publicar el instalador completo y comprobar la descarga pública
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          echo '7e99cffc3930ec6327e791f9599d6c9fb4081c09562b8cab87f37c00d3ca6194  PVLSE_1.6.exe' | sha256sum -c -
+          repo="$GITHUB_REPOSITORY"
+          cat > notas.md <<'NOTAS'
+          **Instalador completo para Windows 10 y 11 de 64 bits.** Descarga PVLSE_1.6.exe. Guarda tu proyecto y cierra PVLSE. Si ya lo tienes instalado, confirma la carpeta del programa.
+
+          Incluye los bancos, presets, ejemplos, dispositivos de fábrica, separación de stems, voz y recuperación de proyectos. La suite opcional de Modulawave está en Extras.
+
+          - 7 instrumentos y 21 efectos y herramientas de [Lemon Studio](https://github.com/ItsAlphaNeon/Lemon-Studio). Acceso desde el navegador general y F Loops → LEMON.
+          - Mejoras de F Loops, edición de patrones, grabación MIDI, preescucha, mezclador, guardado y exportación WAV.
+
+          [Manual](https://peerkmusic-create.github.io/PVLSE/manual.html#novedades) · [Dispositivos](https://peerkmusic-create.github.io/PVLSE/vst.html#lemon)
+
+          SHA-256 `7e99cffc3930ec6327e791f9599d6c9fb4081c09562b8cab87f37c00d3ca6194`
+          NOTAS
+          if gh release view v1.6 -R "$repo" >/dev/null 2>&1; then
+            echo "La versión ya existe. Se mantiene sin modificar."
+            exit 1
+          fi
+          gh release create v1.6 PVLSE_1.6.exe -R "$repo" --target 'd18ad4afbe7c4a67c01641147b65f7e413e84696' --title 'PVLSE 1.6 · Instalador completo para Windows x64' --notes-file notas.md --latest
+          unset GH_TOKEN
+          curl --retry 4 --retry-all-errors --retry-delay 4 --proto '=https' -fsSL "https://github.com/$repo/releases/download/v1.6/PVLSE_1.6.exe" -o comprobacion.exe
+          echo '7e99cffc3930ec6327e791f9599d6c9fb4081c09562b8cab87f37c00d3ca6194  comprobacion.exe' | sha256sum -c -
+
