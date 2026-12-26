@@ -1,0 +1,40 @@
+name: Comprobar la web publicada de PVLSE 1.6
+on:
+  push:
+    branches: ['publicar/1.6*']
+    paths: ['.github/workflows/desplegado16.yml']
+permissions: {}
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Validar la web pública, el enlace único y el manual
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import urllib.request as req, urllib.parse as up, time, re
+          base='https://peerkmusic-create.github.io/PVLSE/'
+          def get(path):
+            with req.urlopen(base+path,timeout=22) as r:
+              assert r.status==200
+              return r.read().decode()
+          for n in range(24):
+            try:
+              root=get('' if n<2 else '?v=160-'+str(n))
+              if '7e99cffc3930ec6327e791f9599d6c9fb4081c09562b8cab87f37c00d3ca6194' in root:
+                hrefs=re.findall(r'href="([^"]+\.exe)"',root)
+                assert len(hrefs)==3 and set(hrefs)=={'https://github.com/peerkmusic-create/PVLSE/releases/download/v1.6/PVLSE_1.6.exe'},hrefs
+                assert 'Actualizacion.exe' not in root and 'id="patch"' not in root
+                assert 'devices.js?v=160' in get('vst.html?v=160')
+                assert 'Lemon Trio' in get('devices.js?v=160')
+                assert 'manual.js?v=160' in get('manual.html?v=160')
+                assert 'PVLSE_1.6.exe' in get('manual.js?v=160')
+                assert 'Instalar PVLSE 1.6' in get('chapters.js?v=160')
+                print('Verificados instalador completo, huella, catálogo y manual en '+base)
+                break
+            except Exception as e:
+              print('A la espera del despliegue',type(e).__name__)
+            time.sleep(11)
+          else: raise SystemExit('Revisar el despliegue público')
+          PY
