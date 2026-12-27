@@ -1,4 +1,4 @@
-name: PVLSE · Comprobar la web publicada en Navidad
+name: PVLSE · Validar la web sin enlaces al código de PVLSE
 on:
   push:
     branches: ['publicar/navidad-2026']
@@ -25,12 +25,19 @@ jobs:
                   return result.read()
           for _ in range(18):
               try:
-                  for name in ['index.html','manual.html','vst.html','navidad.css','navidad.js']:
+                  for name in ['index.html','manual.html','vst.html','navidad.css','navidad.js','devices.js']:
                       path = '' if name=='index.html' else name
-                      if name.endswith(('.css','.js')): path += '?v=1'
+                      if name.startswith('navidad.'): path += '?v=2'
+                      if name=='devices.js': path += '?v=160a'
                       data = fetch(path)
                       assert data == Path(name).read_bytes(), name
+                      if name.endswith('.html'):
+                          assert b'navidad.js?v=2' in data and b'navidad.css?v=2' in data
+                      if name=='navidad.js': assert b'noel-flight' in data and b'nv-deer' in data
+                      if name=='devices.js': assert b'peerkmusic-create/PVLSE' not in data
                       if name=='index.html':
+                          assert b'/archive/' not in data and b'/tree/' not in data and b'PVLSE-codigo' not in data
+                          assert 'código fuente' not in data.decode().lower()
                           base = 'https://github.com/peerkmusic-create/PVLSE/releases/download/'
                           for u in ['v1.6/PVLSE_1.6.exe','v1.6.2/PVLSE_1.6.2_Actualizacion.exe']:
                               assert data.count((base+u).encode())==3, u
