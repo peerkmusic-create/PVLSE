@@ -7,7 +7,7 @@ const cats={all:'Todos',lemon:'Lemon Studio',todo:'VST3',peerk:'Peerk',synth:'In
 let chosen='all',visible=[],active=-1;
 const gh='https://github.com/';
 const makers=[
- ['Peerk','PVLSE DAW · Instrumentos, efectos y dispositivos MIDI',{'Instagram':'https://www.instagram.com/peerk_pvlse/','YouTube':'https://www.youtube.com/@peerkmusic','SoundCloud':'https://soundcloud.com/kreep360','Facebook':'https://www.facebook.com/Peerk-438330193002303/','Beatport':'https://www.beatport.com/artist/peerk/490034','PVLSE':'https://www.beatport.com/label/pvlse/162996','RIFT.':'https://www.beatport.com/label/rift/118255','GitHub':gh+'peerkmusic-create','PVLSE DAW':gh+'peerkmusic-create/PVLSE'}],
+ ['Peerk','PVLSE DAW · Instrumentos, efectos y dispositivos MIDI',{'Instagram':'https://www.instagram.com/peerk_pvlse/','YouTube':'https://www.youtube.com/@peerkmusic','SoundCloud':'https://soundcloud.com/kreep360','Facebook':'https://www.facebook.com/Peerk-438330193002303/','Beatport':'https://www.beatport.com/artist/peerk/490034','PVLSE':'https://www.beatport.com/label/pvlse/162996','RIFT.':'https://www.beatport.com/label/rift/118255','GitHub':gh+'peerkmusic-create','PVLSE DAW':'./'}],
 
 ];
 
