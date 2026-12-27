@@ -1,0 +1,105 @@
+name: PVLSE · Comprobar la web de Navidad
+on:
+  push:
+    branches: ['publicar/navidad-2026']
+    paths:
+      - '.github/workflows/navidad-2026.yml'
+      - 'navidad.js'
+      - 'navidad.css'
+      - 'index.html'
+      - 'manual.html'
+      - 'vst.html'
+permissions:
+  contents: read
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Probar portada, descargas, manual y dispositivos en Chrome
+        run: |
+          set -euo pipefail
+          node --check navidad.js
+          python -m pip install -q playwright
+          python - <<'PY'
+          from datetime import datetime, timezone
+          from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+          from pathlib import Path
+          import shutil, threading
+          from playwright.sync_api import sync_playwright
+
+          class Quiet(SimpleHTTPRequestHandler):
+              def log_message(self, *args):
+                  pass
+
+          server = ThreadingHTTPServer(('127.0.0.1', 0), Quiet)
+          threading.Thread(target=server.serve_forever, daemon=True).start()
+          site = f'http://127.0.0.1:{server.server_port}/'
+          Path('qa').mkdir(exist_ok=True)
+          checks = [('index.html', 'Portada'), ('manual.html', 'Manual'), ('vst.html', 'Dispositivos')]
+          base = 'https://github.com/peerkmusic-create/PVLSE/releases/download/'
+          downloads = ['v1.6/PVLSE_1.6.exe', 'v1.6.2/PVLSE_1.6.2_Actualizacion.exe']
+          errors = []
+          def check(ok, *details):
+              if not ok:
+                  print('ERROR:', *details)
+                  errors.append(details)
+          def load(page, path, active):
+              page.goto(site + path, wait_until='domcontentloaded')
+              page.evaluate('document.fonts.ready')
+              check(page.evaluate("document.documentElement.classList.contains('navidad')") == active,
+                    path, 'estado de Navidad', active)
+              return page.evaluate('document.documentElement.scrollWidth')
+          with sync_playwright() as pw:
+              browser = pw.chromium.launch(executable_path=shutil.which('google-chrome'))
+              for w,h in [(1440,940), (390,844), (768,1024), (1024,768), (320,725)]:
+                  page = browser.new_page(viewport={'width': w, 'height': h}, timezone_id='Europe/Madrid',
+                                          reduced_motion='reduce' if w in (320, 768) else 'no-preference')
+                  page.set_default_timeout(10000)
+                  page.route('https://**/*', lambda route: route.abort())
+                  page.on('pageerror', lambda e: check(False, w, page.url, str(e)[:250]))
+                  page.clock.set_fixed_time(datetime(2027, 2, 1, 12, tzinfo=timezone.utc))
+                  baseline = {path:load(page, path, False) for path, _ in checks}
+                  page.clock.set_fixed_time(datetime(2026, 12, 27, 12, tzinfo=timezone.utc))
+                  for path, name in checks:
+                      sw = load(page, path, True)
+                      check(sw <= max(w,baseline[path])+1, path, w, 'ancho previo', baseline[path], 'actual', sw)
+                      if name == 'Portada':
+                          page.wait_for_function('document.querySelector("#preview img").naturalWidth > 0')
+                          for target in downloads:
+                              check(page.locator(f'a[href="{base}{target}"]').count() == 3, w, target)
+                      elif name == 'Manual':
+                          check('1.6.2' in page.locator('#edition').inner_text(), w, 'versión del manual')
+                          check(page.locator('#article h1').count() > 0, w, 'capítulo del manual')
+                      else:
+                          check(page.locator('.deck > *').count() > 0, w, 'catálogo')
+                      if name == 'Portada' or w in (1440,390):
+                          page.screenshot(path=f'qa/{name}-{w}.png')
+                      if name == 'Portada':
+                          if w in (1440,390):
+                              page.locator('#descargas').screenshot(path=f'qa/Descargas-{w}.png')
+                          for sel in ['#install', '#patch', '.full16 .dl', '.patch161 .dl']:
+                              link = page.locator(sel)
+                              box = link.bounding_box()
+                              check(box and box['x'] >= -1 and box['x']+box['width'] <= w+1, w, sel, box)
+                              try:
+                                  link.click(trial=True, timeout=3000)
+                              except Exception as e:
+                                  check(False, w, sel, str(e)[:500])
+                      else:
+                          page.locator('#query' if name == 'Manual' else '#search').click(trial=True)
+                  print('Ancho comprobado:', w, 'Errores acumulados:', len(errors))
+                  page.close()
+              browser.close()
+          assert not errors, errors
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: PVLSE-Navidad
+          path: qa/*.png
+          if-no-files-found: error
+          retention-days: 2
