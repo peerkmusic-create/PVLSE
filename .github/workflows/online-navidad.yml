@@ -1,0 +1,48 @@
+name: PVLSE · Comprobar la web publicada en Navidad
+on:
+  push:
+    branches: ['publicar/navidad-2026']
+    paths: ['.github/workflows/online-navidad.yml']
+permissions:
+  contents: read
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Comprobar la portada, el manual y los dispositivos en GitHub Pages
+        run: |
+          python - <<'PY'
+          import hashlib, time, urllib.request
+          from pathlib import Path
+          origin = 'https://peerkmusic-create.github.io/PVLSE/'
+          def fetch(path):
+              sep = '&' if '?' in path else '?'
+              with urllib.request.urlopen(origin+path+sep+'navidad='+str(time.time_ns()),timeout=15) as result:
+                  return result.read()
+          for _ in range(18):
+              try:
+                  for name in ['index.html','manual.html','vst.html','navidad.css','navidad.js']:
+                      path = '' if name=='index.html' else name
+                      if name.endswith(('.css','.js')): path += '?v=1'
+                      data = fetch(path)
+                      assert data == Path(name).read_bytes(), name
+                      if name=='index.html':
+                          base = 'https://github.com/peerkmusic-create/PVLSE/releases/download/'
+                          for u in ['v1.6/PVLSE_1.6.exe','v1.6.2/PVLSE_1.6.2_Actualizacion.exe']:
+                              assert data.count((base+u).encode())==3, u
+                          assert b'5688bf74bba899ed26c70119e98a4a755f563b1f9e1b4c2bb63bea466bbec990' in data
+                      print('OK',name,len(data),hashlib.sha256(data).hexdigest(),flush=True)
+                  break
+              except Exception as e:
+                  print('En espera de GitHub Pages',str(e)[:100],flush=True)
+                  time.sleep(10)
+          else: raise SystemExit('Publicación no confirmada')
+          PY
+      - name: Verificar que la actualización 1.6.2 sigue disponible
+        run: |
+          curl --retry 3 -fsSL --proto '=https' 'https://github.com/peerkmusic-create/PVLSE/releases/download/v1.6.2/PVLSE_1.6.2_Actualizacion.exe' -o PVLSE.exe
+          echo '5688bf74bba899ed26c70119e98a4a755f563b1f9e1b4c2bb63bea466bbec990  PVLSE.exe' | sha256sum -c -
