@@ -35,7 +35,7 @@
   menu.insertAdjacentHTML('beforebegin', `<span class="noel-band" aria-hidden="true">
     <svg ${art} viewBox="-280 0 560 58" preserveAspectRatio="xMidYMid slice">
       <g transform="translate(0 39)" stroke="${red}" stroke-width="2.2">${wave}</g>
-      ${fir(-74,44,.53, gold)}${fir(0,51,1,mint)}${fir(95,46,.65,red)}
+      ${fir(0,51,1,mint)}<g class="noel-side">${fir(-74,44,.53,gold)}${fir(95,46,.65,red)}</g>
       <g fill="${ice}">${[-162,-106,-41,36,65,136,188].map((x,i) =>
         `<path transform="translate(${x} ${14+(i*7)%14}) scale(${i%2?.55:1})" d="M0-5l1 4 4 1-4 1-1 4-1-4-4-1 4-1Z"/>`).join('')}</g>
     </svg></span>`);

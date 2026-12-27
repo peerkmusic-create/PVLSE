@@ -9,6 +9,8 @@
   flex: 1 1 0;
   min-width: 0;
   height: 54px;
+  container-type: inline-size;
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
   max-width: 520px;
   overflow: hidden;
 }
@@ -17,6 +19,15 @@
   height: 100%;
   width: 100%;
   inset: 0;
+}
+@container (max-width: 235px) {
+  @media (min-width: 901px) { .noel-band .noel-side { display: none } }
+}
+@container (max-width: 156px) {
+  .noel-band .noel-side { display: none }
+}
+@container (max-width: 62px) {
+  .noel-band svg { visibility: hidden }
 }
 .navidad .mast {
   position: relative;
@@ -44,13 +55,13 @@
   width: calc(100% + 96px);
   bottom: 0;
   height: calc(100% + 312px);
-  opacity: .63;
+  opacity: .56;
 }
 .noel-sky svg + svg {
   bottom: -123px;
   height: calc(100% + 435px);
   left: -76px;
-  opacity: .31;
+  opacity: .26;
 }
 .noel-records {
   position: absolute;
@@ -65,7 +76,7 @@
   isolation: isolate;
   overflow: hidden;
 }
-.noel-seal {
+.navidad #descargas article > .noel-seal {
   position: absolute;
   width: clamp(120px, 13vw, 208px);
   right: -3%;
@@ -75,7 +86,7 @@
   color: #ffcc8f;
   transform: rotate(15deg);
 }
-.navidad .patch161 .noel-seal {
+.navidad #descargas article.patch161 > .noel-seal {
   color: #81ffc4;
   transform: rotate(-15deg);
 }
@@ -104,11 +115,13 @@
 }
 @media (max-width:650px) {
   .noel-band { height: 35px; max-width: 245px; margin-left: 12px }
-  .noel-records { right: 1%; width: 40vw; top: 0 }
+  .navidad .system { gap: 8px; letter-spacing: .035em }
+  .noel-records { right: 1%; width: min(40vw, calc(100% - 212px)) }
   .navidad .mast .noel-records { width: 69px }
 }
 @media (max-width:370px) {
-  .noel-records { width: calc(100% - 198px); right: 0 }
+  .navidad .system { gap: 6px; font-size: 10px; letter-spacing: .025em }
+  .noel-records { width: calc(100% - 190px); right: 0 }
   .navidad .mast .noel-records { width: 56px }
 }
 @media (prefers-reduced-motion:no-preference) {

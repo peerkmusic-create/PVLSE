@@ -76,11 +76,23 @@ jobs:
                           check(page.locator('#article h1').count() > 0, w, 'capítulo del manual')
                       else:
                           check(page.locator('.deck > *').count() > 0, w, 'catálogo')
+                      check(page.locator('.noel-sky svg').first.evaluate('el => getComputedStyle(el).animationName') == ('none' if w in (320,768) else 'nv-snow'), w, 'movimiento')
+                      if name == 'Portada':
+                          check(page.evaluate("""() => {
+                            const a = document.querySelector('.system'), range = document.createRange();
+                            range.selectNodeContents(a);
+                            const b = document.querySelector('.noel-records').getBoundingClientRect();
+                            return range.getBoundingClientRect().right <= b.left || range.getBoundingClientRect().top > b.bottom;
+                          }"""), w, 'espacio sobre el título')
+                          check(page.locator('#descargas .noel-seal').evaluate_all("els => els.length===2 && els.every(el => getComputedStyle(el).position === 'absolute')"),w,'posición de copos')
                       if name == 'Portada' or w in (1440,390):
+                          page.wait_for_timeout(1950)
                           page.screenshot(path=f'qa/{name}-{w}.png')
                       if name == 'Portada':
                           if w in (1440,390):
-                              page.locator('#descargas').screenshot(path=f'qa/Descargas-{w}.png')
+                              page.evaluate('document.querySelector("#descargas").scrollIntoView({behavior: "instant"})')
+                              page.wait_for_timeout(380)
+                              page.screenshot(path=f'qa/Descargas-{w}.png')
                           for sel in ['#install', '#patch', '.full16 .dl', '.patch161 .dl']:
                               link = page.locator(sel)
                               box = link.bounding_box()
@@ -91,6 +103,10 @@ jobs:
                                   check(False, w, sel, str(e)[:500])
                       else:
                           page.locator('#query' if name == 'Manual' else '#search').click(trial=True)
+                  if w==390:
+                      for m,d,active in [(1,6,True),(1,7,False),(11,30,False),(12,1,True)]:
+                          page.clock.set_fixed_time(datetime(2027,m,d,12,tzinfo=timezone.utc))
+                          load(page, 'index.html', active)
                   print('Ancho comprobado:', w, 'Errores acumulados:', len(errors))
                   page.close()
               browser.close()
