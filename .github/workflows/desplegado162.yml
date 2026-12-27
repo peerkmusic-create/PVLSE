@@ -1,0 +1,40 @@
+name: Comprobar PVLSE 1.6.2 en la web
+on:
+  push:
+    branches: ['publicar/master-162']
+    paths: ['.github/workflows/desplegado162.yml']
+permissions: {}
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Confirmar web pública, manual y captura de GOPNIK
+        run: |
+          python - <<'PY'
+          import hashlib,urllib.request as req,time
+          base='https://peerkmusic-create.github.io/PVLSE/'
+          def fetch(path):
+              return req.urlopen(base+path+('&' if '?' in path else '?')+'build=162-'+str(i),timeout=15).read()
+          for i in range(14):
+              try:
+                  html=fetch('').decode()
+                  assert '5688bf74bba899ed26c70119e98a4a755f563b1f9e1b4c2bb63bea466bbec990' in html and 'GOPNIK-161' in html and '7e99cffc3930ec6327e791f9599d6c9fb4081c09562b8cab87f37c00d3ca6194' in html, 'Portada'
+                  downloads="https://github.com/peerkmusic-create/PVLSE/releases/download/"
+                  for url in ('v1.6/PVLSE_1.6.exe','v1.6.2/PVLSE_1.6.2_Actualizacion.exe'):
+                      assert html.count(downloads+url)==3, url
+                  manual=fetch('manual.html')
+                  for f in ('manual.js?v=162','chapters.js?v=162'):
+                      assert f.encode() in manual and b'GOPNIK' in fetch(f) and b'EFECTOS' in fetch(f),f
+                  assert hashlib.sha256(fetch('GOPNIK-161.png')).hexdigest()=='bbce7e46ec3dc1c2fce8bed457832753d1d021692c2fcdafbf6ca157fd4969e0','Captura'
+                  print('PASS Página pública, las dos descargas, el manual y la captura')
+                  break
+              except Exception as e:
+                  print('Reintento',i,str(e)[:80],flush=True)
+                  time.sleep(11)
+          else: raise SystemExit('Despliegue pendiente')
+          PY
+      - name: Verificar los bytes del instalador anunciado
+        run: |
+          curl -fsSL --retry 4 --retry-all-errors --proto '=https' 'https://github.com/peerkmusic-create/PVLSE/releases/download/v1.6.2/PVLSE_1.6.2_Actualizacion.exe' -o instalador.exe
+          echo '5688bf74bba899ed26c70119e98a4a755f563b1f9e1b4c2bb63bea466bbec990  instalador.exe' | sha256sum -c -
