@@ -1,10 +1,11 @@
-name: PVLSE · Comprobar la web de Navidad
+name: PVLSE · Comprobar el trineo y los enlaces de descarga
 on:
   push:
     branches: ['publicar/navidad-2026']
     paths:
       - '.github/workflows/navidad-2026.yml'
       - 'navidad.js'
+      - 'devices.js'
       - 'navidad.css'
       - 'index.html'
       - 'manual.html'
@@ -23,6 +24,7 @@ jobs:
         run: |
           set -euo pipefail
           node --check navidad.js
+          node --check devices.js
           python -m pip install -q playwright
           python - <<'PY'
           from datetime import datetime, timezone
@@ -52,6 +54,11 @@ jobs:
               page.evaluate('document.fonts.ready')
               check(page.evaluate("document.documentElement.classList.contains('navidad')") == active,
                     path, 'estado de Navidad', active)
+              check(page.locator('.noel-flight').count()==int(active),path,'trineo',active)
+              check(not page.evaluate("""() => [...document.links].some(a =>
+                a.href.toLowerCase().startsWith("https://github.com/peerkmusic-create/pvlse") &&
+                !a.href.includes("/releases/download/"))"""), path, 'enlace al código fuente')
+              check('código fuente' not in page.content().lower(),path,'código fuente')
               return page.evaluate('document.documentElement.scrollWidth')
           with sync_playwright() as pw:
               browser = pw.chromium.launch(executable_path=shutil.which('google-chrome'))
@@ -69,6 +76,8 @@ jobs:
                       check(sw <= max(w,baseline[path])+1, path, w, 'ancho previo', baseline[path], 'actual', sw)
                       if name == 'Portada':
                           page.wait_for_function('document.querySelector("#preview img").naturalWidth > 0')
+                          check(page.locator('#list .file a[href$=".exe"]').count()==3,w,'tres verificaciones EXE')
+                          check(page.locator('#codigo').count()==0,w,'sin ZIP de código')
                           for target in downloads:
                               check(page.locator(f'a[href="{base}{target}"]').count() == 3, w, target)
                       elif name == 'Manual':
@@ -85,11 +94,20 @@ jobs:
                             return range.getBoundingClientRect().right <= b.left || range.getBoundingClientRect().top > b.bottom;
                           }"""), w, 'espacio sobre el título')
                           check(page.locator('#descargas .noel-seal').evaluate_all("els => els.length===2 && els.every(el => getComputedStyle(el).position === 'absolute')"),w,'posición de copos')
+                      flight = page.locator('.noel-flight svg')
+                      check(flight.locator('use[href="#nv-deer"]').count()==2, path, w, 'renos')
+                      check(flight.evaluate("el => getComputedStyle(el).pointerEvents==='none'"), path, w,'clics')
+                      check(page.locator('.noel-flight').evaluate('el => getComputedStyle(el).animationName') == ('none' if w in (320,768) else 'nv-cross'), path, w, 'trineo')
                       if name == 'Portada' or w in (1440,390):
-                          page.wait_for_timeout(1950)
+                          page.wait_for_timeout(1550)
+                          x0 = flight.bounding_box()['x']
+                          page.wait_for_timeout(360)
+                          x1 = flight.bounding_box()['x']
+                          check(abs(x1-x0)<1 if w in (320,768) else x1-x0>2, path,w,'desplazamiento',x0,x1)
                           page.screenshot(path=f'qa/{name}-{w}.png')
                       if name == 'Portada':
                           if w in (1440,390):
+                              page.screenshot(path=f'qa/Trineo-{w}.png', clip={'x':0, 'y':0, 'width':w, 'height':160})
                               page.evaluate('document.querySelector("#descargas").scrollIntoView({behavior: "instant"})')
                               page.wait_for_timeout(380)
                               page.screenshot(path=f'qa/Descargas-{w}.png')
@@ -115,7 +133,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: PVLSE-Navidad
+          name: PVLSE-Trineo
           path: qa/*.png
           if-no-files-found: error
           retention-days: 2

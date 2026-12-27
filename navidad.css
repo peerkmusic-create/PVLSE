@@ -49,7 +49,7 @@
   z-index: -1;
   background: radial-gradient(ellipse at 20% 5%, #0c403251, transparent 55%);
 }
-.noel-sky svg {
+.noel-sky > svg {
   position: absolute;
   left: -48px;
   width: calc(100% + 96px);
@@ -57,7 +57,7 @@
   height: calc(100% + 312px);
   opacity: .56;
 }
-.noel-sky svg + svg {
+.noel-sky > svg + svg {
   bottom: -123px;
   height: calc(100% + 435px);
   left: -76px;
@@ -125,8 +125,8 @@
   .navidad .mast .noel-records { width: 56px }
 }
 @media (prefers-reduced-motion:no-preference) {
-  .noel-sky svg { animation: nv-snow 18s linear infinite }
-  .noel-sky svg + svg { animation-duration: 30s }
+  .noel-sky > svg { animation: nv-snow 18s linear infinite }
+  .noel-sky > svg + svg { animation-duration: 30s }
 }
 @keyframes nv-snow {
   0% { transform: translate(0,0) }
@@ -135,4 +135,50 @@
 }
 @media print {
   .noel-band, .noel-sky, .noel-records, .noel-seal { display: none }
+}
+
+/* El recorrido queda recortado al cielo, debajo de los adornos y del contenido. */
+.noel-flight {
+  --team: clamp(148px, 14vw, 198px);
+  --period: 21s;
+  --start: -7.5s;
+  position: absolute;
+  top: 3px;
+  left: calc(-1 * var(--team));
+  width: calc(100% + var(--team));
+  transform: translateX(52%);
+  opacity: .8;
+}
+.noel-flight svg { display: block; width: var(--team); height: auto }
+.navidad .mast { padding-top: clamp(48px, 4vw, 65px) }
+@media (max-width: 900px) {
+  .navidad .intro { padding-top: 46px }
+  .noel-flight {
+    --team: clamp(126px, 28vw, 148px);
+    --period: 16s;
+    --start: -3.4s;
+    transform: translateX(34%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .noel-flight { animation: nv-cross var(--period) linear var(--start) infinite }
+  .noel-flight svg { animation: nv-lift 4.8s ease-in-out infinite alternate }
+  .nv-front, .nv-rear {
+    transform-box: fill-box;
+    transform-origin: 50% 0%;
+    animation: nv-stride .56s ease-in-out infinite alternate;
+  }
+  .nv-rear { animation-direction: alternate-reverse }
+}
+@keyframes nv-cross {
+  0% { transform: translateX(0) }
+  74%, 100% { transform: translateX(100%) }
+}
+@keyframes nv-lift {
+  from { transform: translateY(0) rotate(-1deg) }
+  to { transform: translateY(5px) rotate(1deg) }
+}
+@keyframes nv-stride {
+  from { transform: rotate(-12deg) }
+  to { transform: rotate(12deg) }
 }
